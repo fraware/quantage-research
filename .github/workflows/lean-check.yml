@@ -1,0 +1,40 @@
+name: Lean check
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/lean-check.yml"
+      - "formal/**"
+      - "lean-toolchain"
+      - "lakefile.toml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/lean-check.yml"
+      - "formal/**"
+      - "lean-toolchain"
+      - "lakefile.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Compile the pinned theorem and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -o "$RUNNER_TEMP/RydbergCounts.olean" formal/RydbergCounts.lean \
+            | tee "$RUNNER_TEMP/lean-check.txt"
+          grep -F "'QuantAge.RydbergCounts.numerator_le_sites_mul_shots' does not depend on any axioms" \
+            "$RUNNER_TEMP/lean-check.txt"

@@ -1,4 +1,4 @@
 # The existing formal/RydbergCounts.lean theorem is checked explicitly in CI.
 # A standalone file is intentional until the formalization has a library API.
-name = "quantage-formal"
+name = "quantage_formal"
 version = "0.1.0"

@@ -7,14 +7,14 @@ Run from a clean, trusted Codex checkout after installing Codex CLI and configur
 After authorization:
 
 ```bash
-QUANTAGE_CONFIRM_PAID_RUN=yes bash scripts/run_read_only_gate.sh
+QUANTAGE_MODEL=gpt-6.2-sol QUANTAGE_CONFIRM_PAID_RUN=yes bash scripts/run_read_only_gate.sh
 ```
 
 The launcher also requires `qpu_submission_enabled: false`, a positive policy `seconds_per_cycle` no greater than 7,200 seconds, and a clean Git worktree. A process-group supervisor enforces this wall-time bound. To shorten it further, set `QUANTAGE_MAX_WALL_SECONDS=300` (the override never increases the policy limit). A timeout produces exit code 124, `run-status.txt=timeout`, and any partial execution logs. This is a best-effort POSIX process-group bound, **not an API spending cap**. Use project-level provider spending limits in addition to this mechanism.
 
 The repository's `AGENTS.md` also forbids external spending. Before any paid run, explicitly reconcile that instruction and `config/policy.json` in a separately reviewed authorization change; do not treat a positive numeric policy value as sufficient scientific or financial authorization.
 
-`QUANTAGE_MODEL` may select a model available in the configured Codex account. Absent that variable, Codex's selected model is inherited.
+`QUANTAGE_MODEL` is required. Set it to the exact model identifier available in your Codex account and approved in your research protocol. The value is recorded with the starting commit and Codex version; a model name alone does not pin provider-side weights or deployment revisions.
 
 The run creates `.research-harness/output/<timestamp>-<sha>-<pid>/` with a metadata file, full event stream, stderr, the Codex exit code, a separate run-status file and the final report. All output is Git-ignored and created with restrictive local permissions. Review it for secrets and sensitive material before sharing it. Read-only sandboxing prevents filesystem edits by the agent but is **not** a confidentiality boundary; sensitive or prospective held-out answers should not be present in its workspace. **Important:** Codex's read-only filesystem sandbox does not itself prevent write operations through configured MCP servers, apps or plugins. Use a reviewed Codex profile with no write-capable external integrations and keep protected evaluation answers and unrelated credentials outside the agent workspace. Separate agent contexts do not constitute an independent human scientific referee.
 

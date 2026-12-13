@@ -8,7 +8,10 @@ on:
       - "README-RESEARCH-GATE.md"
       - "campaigns/00-read-only-gate.md"
       - "scripts/run_read_only_gate.sh"
+      - "scripts/limit_agent_runtime.py"
       - "tests/test_research_gate_launcher.py"
+      - "config/policy.json"
+      - "AGENTS.md"
   push:
     branches: [main]
     paths:
@@ -17,7 +20,10 @@ on:
       - "README-RESEARCH-GATE.md"
       - "campaigns/00-read-only-gate.md"
       - "scripts/run_read_only_gate.sh"
+      - "scripts/limit_agent_runtime.py"
       - "tests/test_research_gate_launcher.py"
+      - "config/policy.json"
+      - "AGENTS.md"
   workflow_dispatch:
 
 permissions:

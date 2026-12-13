@@ -1,0 +1,95 @@
+name: One-time QuantAge Codex scientific gate
+
+# A single explicitly authorized research review on an isolated branch.
+# This workflow cannot trigger from pull requests or default-branch changes.
+on:
+  push:
+    branches:
+      - experiments/20261213-codex-gate
+    paths:
+      - .github/workflows/codex-scientific-gate.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quantage-codex-gate-20261213
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      github.repository == 'fraware/quantage-research' &&
+      github.actor == 'fraware' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'experiment: execute one authorized read-only Codex scientific gate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout trusted branch with no persistent git credential
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify authorized experiment, secret availability and specialist roles
+        shell: bash
+        env:
+          HAS_OPENAI_SECRET: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: |
+          set -euo pipefail
+          test "$HAS_OPENAI_SECRET" = true || {
+            echo "Missing OPENAI_API_KEY in GitHub Actions SECRETS. Do not use a plain Actions variable." >&2
+            exit 2
+          }
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          policy = json.loads(Path("config/policy.json").read_text())
+          assert policy["qpu_submission_enabled"] is False
+          assert policy["external_spend_eur"] == 3
+          assert 1 <= policy["max_parallel_agents"] <= 4
+          assert Path("campaigns/00-live-readonly-gate.md").is_file()
+          for role in ["prior-art", "physics", "formal", "evaluation"]:
+              assert Path(f".codex/agents/{role}.toml").is_file()
+          assert "pilote Codex du 13 décembre 2026" in Path("AGENTS.md").read_text()
+          print("Authorized read-only research gate. Policy is branch-scoped; no QPU jobs or code writes.")
+          PY
+
+      - name: Run bounded Codex research-gate review
+        id: codex
+        uses: openai/codex-action@7c536bb5d85a1862fb9196883f1e73ac7f857114 # v1, pinned commit
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          codex-version: '0.172.0'
+          prompt-file: campaigns/00-live-readonly-gate.md
+          output-file: ${{ runner.temp }}/quantage-scientific-gate.md
+          permission-profile: ':read-only'
+          safety-strategy: drop-sudo
+          model: gpt-6.2-sol
+          effort: low
+
+      - name: Confirm and summarize report
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="${{ runner.temp }}/quantage-scientific-gate.md"
+          test -s "$report"
+          echo "Read-only scientific review written; neither a kernel proof nor new experimental evidence."
+          echo "Report SHA-256: $(sha256sum "$report" | cut -d' ' -f1)"
+          {
+            echo "## QuantAge Codex review"
+            echo "Model: `gpt-6.2-sol` (low reasoning)."
+            echo "Mode: read-only, no QPU access, no GitHub write permissions."
+            echo "Report SHA-256: `$(sha256sum "$report" | cut -d' ' -f1)`"
+            echo "See the retained artifact for the report."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain final report for audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quantage-scientific-gate-report
+          path: ${{ runner.temp }}/quantage-scientific-gate.md
+          if-no-files-found: warn
+          retention-days: 7

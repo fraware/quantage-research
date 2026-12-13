@@ -60,6 +60,7 @@ Path(os.environ['FAKE_CODEX_CALLED']).write_text('yes')
 assert args[0] == 'exec' and '--json' in args and '--sandbox' in args
 assert '--strict-config' in args
 assert args[args.index('--sandbox') + 1] == 'read-only'
+assert '--model' in args and args[args.index('--model') + 1] == 'gpt-6.2-sol'
 assert args[-1] == '-'
 assert sys.stdin.read().startswith('Read-only')
 mode = os.environ.get('FAKE_CODEX_MODE', 'success')
@@ -78,6 +79,7 @@ print('{"type":"turn.completed"}')
             **os.environ,
             "PATH": f"{bin_dir}:{os.environ['PATH']}",
             "FAKE_CODEX_CALLED": str(self.called),
+            "QUANTAGE_MODEL": "gpt-6.2-sol",
         }
         self.git("init", "-q")
         self.git("config", "user.name", "CI Test")
@@ -147,6 +149,13 @@ print('{"type":"turn.completed"}')
         (output,) = self.outputs()
         self.assertEqual((output / "run-status.txt").read_text().strip(), "timeout")
         self.assertEqual((output / "exit-code.txt").read_text().strip(), "124")
+
+    def test_missing_model_identifier_blocks(self):
+        self.authorize()
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes", QUANTAGE_MODEL="")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("set QUANTAGE_MODEL explicitly", result.stderr)
+        self.assertFalse(self.called.exists())
 
     def test_missing_acknowledgment_blocks(self):
         self.authorize()

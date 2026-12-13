@@ -1,0 +1,39 @@
+name: Rydberg native handoff probes
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/rydberg-native-handoff.yml"
+      - "quantage/rydberg_*.py"
+      - "tests/test_rydberg_handoff.py"
+      - "requirements-rydberg-local.txt"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rydberg-native-handoff.yml"
+      - "quantage/rydberg_*.py"
+      - "tests/test_rydberg_handoff.py"
+      - "requirements-rydberg-local.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-handoff:
+    name: Pinned Pulser development fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-rydberg-local.txt
+      - name: Install pinned local scientific dependencies
+        run: python -m pip install -r requirements-rydberg-local.txt
+      - name: Run native handoff witness checks
+        run: python -m unittest discover -s tests -p test_rydberg_handoff.py -v
+      - name: Run existing Rydberg boundary regressions
+        run: python -m unittest discover -s tests -p test_rydberg_prototype.py -v

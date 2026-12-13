@@ -1,8 +1,8 @@
 # Read-only research-gate campaign
 
-This campaign implements the first read-only part of [upstream issue #2](https://github.com/karimelhoudaigui/quantage-research/issues/2). It assumes that the project-scoped Codex roles from PR #3 have been merged. It does not run new LLM benchmarks, modify research results, or exercise quantum hardware.
+This campaign implements the first read-only part of [upstream issue #2](https://github.com/karimelhoudaigui/quantage-research/issues/2). It requires the four project-scoped Codex specialist definitions under `.codex/agents/` to be installed in the checkout. Merge the review-agent contribution before this launcher. It does not run new LLM benchmarks, modify research results, or exercise quantum hardware.
 
-Run from a clean checkout after installing Codex CLI and configuring your own account credentials. The repository currently has `external_spend_eur: 0`. Before any API-billed run, obtain explicit authorization and update that value in a separate reviewed policy change. Configure billing limits externally; this launcher cannot enforce a hard upper bound on provider charges.
+Run from a clean, trusted Codex checkout after installing Codex CLI and configuring your own account credentials. Before authorizing a paid run, verify that Codex recognizes the intended project-scoped agents. The launcher checks for their files but cannot prove they were loaded by a particular Codex installation. The repository currently has `external_spend_eur: 0`. Before any API-billed run, obtain explicit authorization and update that value in a separate reviewed policy change. Configure billing limits externally; this launcher cannot enforce a hard upper bound on provider charges.
 
 After authorization:
 

@@ -7,6 +7,7 @@ on:
       - "formal/**"
       - "lean-toolchain"
       - "lakefile.toml"
+      - "lake-manifest.json"
   push:
     branches: [main]
     paths:
@@ -14,6 +15,7 @@ on:
       - "formal/**"
       - "lean-toolchain"
       - "lakefile.toml"
+      - "lake-manifest.json"
   workflow_dispatch:
 
 permissions:

@@ -30,6 +30,11 @@ class ResearchGateLauncherTests(unittest.TestCase):
             "campaigns/00-read-only-gate.md": "Read-only review.",
             "config/policy.json": json.dumps({"external_spend_eur": 0}),
             ".research-harness/output/.gitignore": "*\n!.gitignore\n",
+            ".codex/config.toml": "[agents]\nenabled = true\n",
+            ".codex/agents/prior-art.toml": 'name = "prior_art"',
+            ".codex/agents/physics.toml": 'name = "physics"',
+            ".codex/agents/formal.toml": 'name = "formal"',
+            ".codex/agents/evaluation.toml": 'name = "evaluation"',
         }
         for path, data in fixture_files.items():
             dest = self.repo / path
@@ -118,6 +123,16 @@ print('{"type":"turn.completed"}')
         (self.repo / "AGENTS.md").write_text("Modified")
         result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes")
         self.assertEqual(result.returncode, 2)
+        self.assertFalse(self.called.exists())
+
+    def test_missing_specialist_configuration_blocks_before_model_execution(self):
+        self.authorize()
+        (self.repo / ".codex/agents/physics.toml").unlink()
+        self.git("add", "-A")
+        self.git("commit", "-qm", "test fixture with missing role")
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("missing Codex agent configuration", result.stderr)
         self.assertFalse(self.called.exists())
 
     def test_success_records_report_and_remains_git_clean(self):

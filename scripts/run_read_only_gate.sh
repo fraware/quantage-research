@@ -42,6 +42,7 @@ print(maximum)
 PY
 )" || fail 'spending, QPU policy, or wall-time limit does not authorize this run'
 [[ "${QUANTAGE_CONFIRM_PAID_RUN:-}" == 'yes' ]] || fail 'set QUANTAGE_CONFIRM_PAID_RUN=yes after approving the actual API budget'
+[[ -n "${QUANTAGE_MODEL:-}" ]] || fail 'set QUANTAGE_MODEL explicitly to record the inference model used'
 
 # A campaign that names unavailable specialists would spend tokens on a false setup.
 for role_file in \
@@ -63,14 +64,11 @@ mkdir -p "$out"
     printf 'sandbox=read-only\n'
     printf 'wall_limit_seconds=%s\n' "$wall_limit"
     printf 'campaign=campaigns/00-read-only-gate.md\n'
-    printf 'model=%s\n' "${QUANTAGE_MODEL:-inherited-from-codex}"
+    printf 'model=%s\n' "$QUANTAGE_MODEL"
 } > "$out/metadata.txt"
 
-args=(exec --strict-config --sandbox read-only --json --output-last-message "$out/report.md")
-if [[ -n "${QUANTAGE_MODEL:-}" ]]; then
-    args+=(--model "$QUANTAGE_MODEL")
-fi
-args+=(-)
+args=(exec --strict-config --sandbox read-only --json --output-last-message "$out/report.md"
+    --model "$QUANTAGE_MODEL" -)
 set +e
 (cd "$root" && python3 -B -m scripts.limit_agent_runtime \
     "$wall_limit" "$out/events.jsonl" "$out/stderr.log" \

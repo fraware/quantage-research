@@ -52,9 +52,14 @@ code=$?
 set -e
 printf '%s\n' "$code" > "$out/exit-code.txt"
 if [[ "$code" -ne 0 ]]; then
+    printf 'codex_error\n' > "$out/run-status.txt"
     printf 'Codex failed (exit %d); see %s\n' "$code" "$out" >&2
     exit "$code"
 fi
-[[ -s "$out/report.md" ]] || fail "Codex produced no final report; see $out"
+if [[ ! -s "$out/report.md" ]]; then
+    printf 'missing_final_report\n' > "$out/run-status.txt"
+    fail "Codex produced no final report; see $out"
+fi
+printf 'complete\n' > "$out/run-status.txt"
 printf 'Report: %s/report.md\n' "$out"
 printf 'This report is agent-generated and still needs scientific review.\n'

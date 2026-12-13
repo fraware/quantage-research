@@ -12,7 +12,9 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "run_read_only_gate.sh"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "run_read_only_gate.sh"
+SUPERVISOR = ROOT / "scripts" / "limit_agent_runtime.py"
 
 
 class ResearchGateLauncherTests(unittest.TestCase):
@@ -28,7 +30,7 @@ class ResearchGateLauncherTests(unittest.TestCase):
             "AGENTS.md": "# Research instructions",
             "research/state.md": "# Research state",
             "campaigns/00-read-only-gate.md": "Read-only review.",
-            "config/policy.json": json.dumps({"external_spend_eur": 0}),
+            "config/policy.json": json.dumps({"external_spend_eur": 0, "qpu_submission_enabled": False, "seconds_per_cycle": 60}),
             ".research-harness/output/.gitignore": "*\n!.gitignore\n",
             ".codex/config.toml": "[agents]\nenabled = true\n",
             ".codex/agents/prior-art.toml": 'name = "prior_art"',
@@ -43,6 +45,7 @@ class ResearchGateLauncherTests(unittest.TestCase):
         launcher = self.repo / "scripts/run_read_only_gate.sh"
         launcher.parent.mkdir(exist_ok=True)
         shutil.copyfile(SCRIPT, launcher)
+        shutil.copyfile(SUPERVISOR, launcher.parent / "limit_agent_runtime.py")
 
         fake = bin_dir / "codex"
         fake.write_text("""#!/usr/bin/env python3
@@ -55,12 +58,16 @@ if args == ['--version']:
     sys.exit(0)
 Path(os.environ['FAKE_CODEX_CALLED']).write_text('yes')
 assert args[0] == 'exec' and '--json' in args and '--sandbox' in args
+assert '--strict-config' in args
 assert args[args.index('--sandbox') + 1] == 'read-only'
 assert args[-1] == '-'
 assert sys.stdin.read().startswith('Read-only')
 mode = os.environ.get('FAKE_CODEX_MODE', 'success')
 if mode == 'error':
     sys.exit(17)
+if mode == 'timeout':
+    import time
+    time.sleep(3)
 if mode == 'success':
     Path(args[args.index('--output-last-message') + 1]).write_text('Mock research gate report')
 print('{"type":"turn.completed"}')
@@ -86,7 +93,7 @@ print('{"type":"turn.completed"}')
 
     def authorize(self):
         (self.repo / "config/policy.json").write_text(
-            json.dumps({"external_spend_eur": 0.01}), encoding="utf-8"
+            json.dumps({"external_spend_eur": 0.01, "qpu_submission_enabled": False, "seconds_per_cycle": 60}), encoding="utf-8"
         )
         self.git("add", "config/policy.json")
         self.git("commit", "-qm", "test fixture budget")
@@ -107,9 +114,39 @@ print('{"type":"turn.completed"}')
     def test_zero_budget_blocks_before_model_execution(self):
         result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes")
         self.assertEqual(result.returncode, 2)
-        self.assertIn("not authorized", result.stderr)
+        self.assertIn("does not authorize", result.stderr)
         self.assertFalse(self.called.exists())
         self.assertFalse(self.outputs())
+
+    def test_qpu_enabled_policy_blocks(self):
+        self.authorize()
+        policy_path = self.repo / "config/policy.json"
+        policy = json.loads(policy_path.read_text())
+        policy["qpu_submission_enabled"] = True
+        policy_path.write_text(json.dumps(policy))
+        self.git("add", "config/policy.json")
+        self.git("commit", "-qm", "test fixture with QPU enabled")
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes")
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(self.called.exists())
+
+    def test_timeout_limit_must_not_exceed_policy(self):
+        self.authorize()
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes", QUANTAGE_MAX_WALL_SECONDS="bad")
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(self.called.exists())
+
+    def test_bounded_timeout_terminates_model(self):
+        self.authorize()
+        result = self.launch(
+            QUANTAGE_CONFIRM_PAID_RUN="yes",
+            QUANTAGE_MAX_WALL_SECONDS="1",
+            FAKE_CODEX_MODE="timeout",
+        )
+        self.assertEqual(result.returncode, 124, result.stderr)
+        (output,) = self.outputs()
+        self.assertEqual((output / "run-status.txt").read_text().strip(), "timeout")
+        self.assertEqual((output / "exit-code.txt").read_text().strip(), "124")
 
     def test_missing_acknowledgment_blocks(self):
         self.authorize()

@@ -28,6 +28,16 @@ if type(amount) not in (int, float) or not 0 < amount < float('inf'):
 PY
 [[ "${QUANTAGE_CONFIRM_PAID_RUN:-}" == 'yes' ]] || fail 'set QUANTAGE_CONFIRM_PAID_RUN=yes after approving the actual API budget'
 
+# A campaign that names unavailable specialists would spend tokens on a false setup.
+for role_file in \
+    .codex/config.toml \
+    .codex/agents/prior-art.toml \
+    .codex/agents/physics.toml \
+    .codex/agents/formal.toml \
+    .codex/agents/evaluation.toml; do
+    [[ -f "$root/$role_file" ]] || fail "missing Codex agent configuration: $role_file"
+done
+
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 base="$(git -C "$root" rev-parse --short=12 HEAD)"
 out="$root/.research-harness/output/${stamp}-${base}-$$"

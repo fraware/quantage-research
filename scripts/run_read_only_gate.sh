@@ -72,7 +72,7 @@ if [[ -n "${QUANTAGE_MODEL:-}" ]]; then
 fi
 args+=(-)
 set +e
-(cd "$root" && python3 -m scripts.limit_agent_runtime \
+(cd "$root" && python3 -B -m scripts.limit_agent_runtime \
     "$wall_limit" "$out/events.jsonl" "$out/stderr.log" \
     "$root/campaigns/00-read-only-gate.md" -- codex "${args[@]}")
 code=$?

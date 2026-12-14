@@ -24,8 +24,8 @@ theorem row_sum_le_length {Site : Type u} (w : Site × Bool → Nat)
   | nil => exact Nat.le_refl 0
   | cons row rest ih =>
     change w row + rowSum w rest ≤ rest.length + 1
-    have h := bounded row
-    omega
+    rw [Nat.add_comm rest.length 1]
+    exact Nat.add_le_add (bounded row) ih
 
 /-- Absent identifiers contribute zero, including on invalid registers. -/
 theorem site_weight_zero_of_absent {Site : Type u} [DecidableEq Site]
@@ -37,29 +37,31 @@ theorem site_weight_zero_of_absent {Site : Type u} [DecidableEq Site]
     have h : row.1 ≠ site := by
       intro eq
       apply absent
-      simp [← eq]
+      rw [← eq]
+      exact List.mem_cons_self
     have tailAbsent : site ∉ rest.map Prod.fst := by
       intro mem
       apply absent
       exact List.mem_cons_of_mem _ mem
     change (if row.1 = site ∧ row.2 = true then 1 else 0) + siteWeight site rest = 0
-    simp [h, ih tailAbsent]
+    rw [if_neg (fun yes => h yes.1), ih tailAbsent]
 
 /-- Distinct register identifiers ensure a binary named-site weight. -/
 theorem site_weight_le_one {Site : Type u} [DecidableEq Site]
     (site : Site) (rows : Outcome Site) (unique : (rows.map Prod.fst).Nodup) :
     siteWeight site rows ≤ 1 := by
   induction rows with
-  | nil => decide
+  | nil => exact Nat.zero_le 1
   | cons row rest ih =>
     have split := List.nodup_cons.mp (show (row.1 :: rest.map Prod.fst).Nodup from unique)
     change (if row.1 = site ∧ row.2 = true then 1 else 0) + siteWeight site rest ≤ 1
     by_cases h : row.1 = site
     · have absent : site ∉ rest.map Prod.fst := h ▸ split.1
       rw [site_weight_zero_of_absent site rest absent]
-      simp only [Nat.add_zero]
+      rw [Nat.add_zero]
       split <;> decide
-    · simpa [h] using ih split.2
+    · rw [if_neg (fun yes => h yes.1), Nat.zero_add]
+      exact ih split.2
 
 /-- The extra denominator factor used by the declarative estimator. -/
 def normalization {Site : Type u} (obs : Observable Site) (n : Nat) : Nat :=
@@ -89,30 +91,37 @@ A nonempty list of rows alone is insufficient. -/
 theorem shot_total_pos_iff {α : Type u} (rows : List (α × Nat)) :
     0 < shotTotal rows ↔ ∃ row ∈ rows, 0 < row.2 := by
   induction rows with
-  | nil => simp [shotTotal]
+  | nil =>
+    constructor
+    · intro h
+      exact False.elim (Nat.not_lt_zero 0 h)
+    · rintro ⟨entry, mem, _⟩
+      cases mem
   | cons row rest ih =>
     constructor
     · intro h
       change 0 < row.2 + shotTotal rest at h
       by_cases pos : 0 < row.2
       · exact ⟨row, List.mem_cons_self, pos⟩
-      · have tailPos : 0 < shotTotal rest := by omega
+      · have hz : row.2 = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_not_gt pos)
+        rw [hz, Nat.zero_add] at h
+        have tailPos : 0 < shotTotal rest := h
         obtain ⟨entry, mem, positive⟩ := ih.mp tailPos
         exact ⟨entry, List.mem_cons_of_mem _ mem, positive⟩
     · rintro ⟨entry, mem, pos⟩
       change 0 < row.2 + shotTotal rest
       rcases List.mem_cons.mp mem with eq | tailMem
       · subst entry
-        omega
+        exact Nat.lt_of_lt_of_le pos (Nat.le_add_right _ _)
       · have tailPos := ih.mpr ⟨entry, tailMem, pos⟩
-        omega
+        exact Nat.lt_of_lt_of_le tailPos (Nat.le_add_left _ _)
 
 /-- A bound on the numerator for any histogram of bounded weights. -/
 theorem weighted_numerator_le {α : Type u} (w : α → Nat) (scale : Nat)
     (rows : List (α × Nat)) (bounded : ∀ row ∈ rows, w row.1 ≤ scale) :
     weightedNumerator w rows ≤ scale * shotTotal rows := by
   induction rows with
-  | nil => simp [weightedNumerator, shotTotal]
+  | nil => exact Nat.zero_le _
   | cons row rest ih =>
     have h := bounded row List.mem_cons_self
     have tailBound : ∀ entry ∈ rest, w entry.1 ≤ scale :=
@@ -139,12 +148,12 @@ theorem normalized_bounds {Site : Type u} [DecidableEq Site]
   have sizePos : 0 < sites.length := by
     cases sites with
     | nil => exact False.elim (valid.1 rfl)
-    | cons _ _ => simp
+    | cons _ _ => exact Nat.zero_lt_succ _
   have scalePos : 0 < normalization obs sites.length := by
     cases obs with
     | density => exact sizePos
-    | population _ => decide
-    | coexcitation _ _ => decide
+    | population _ => exact Nat.zero_lt_succ 0
+    | coexcitation _ _ => exact Nat.zero_lt_succ 0
   have bound : ∀ row ∈ rows, observableWeight obs row.1 ≤ normalization obs sites.length := by
     intro row mem
     have eq := aligned row mem
@@ -152,7 +161,9 @@ theorem normalized_bounds {Site : Type u} [DecidableEq Site]
       rw [eq]
       exact valid.2
     have len : row.1.length = sites.length := by
-      simpa only [List.length_map] using congrArg List.length eq
+      have h := congrArg List.length eq
+      rw [List.length_map] at h
+      exact h
     rw [← len]
     exact observable_weight_le_normalization obs row.1 unique
   exact ⟨Nat.mul_pos scalePos positive, weighted_numerator_le _ _ rows bound⟩
@@ -164,7 +175,7 @@ def scaledCounts {α : Type u} (k : Nat) (rows : List (α × Nat)) : List (α ×
 theorem shot_total_scale {α : Type u} (k : Nat) (rows : List (α × Nat)) :
     shotTotal (scaledCounts k rows) = k * shotTotal rows := by
   induction rows with
-  | nil => simp [scaledCounts, shotTotal]
+  | nil => exact (Nat.mul_zero k).symm
   | cons row rest ih =>
     change k * row.2 + shotTotal (scaledCounts k rest) = k * (row.2 + shotTotal rest)
     rw [ih, Nat.mul_add]
@@ -173,12 +184,11 @@ theorem weighted_numerator_scale {α : Type u} (w : α → Nat) (k : Nat)
     (rows : List (α × Nat)) :
     weightedNumerator w (scaledCounts k rows) = k * weightedNumerator w rows := by
   induction rows with
-  | nil => simp [scaledCounts, weightedNumerator]
+  | nil => exact (Nat.mul_zero k).symm
   | cons row rest ih =>
     change w row.1 * (k * row.2) + weightedNumerator w (scaledCounts k rest) =
       k * (w row.1 * row.2 + weightedNumerator w rest)
-    rw [ih, Nat.mul_add]
-    ac_rfl
+    rw [ih, Nat.mul_add, Nat.mul_left_comm (w row.1) k row.2]
 
 /-- Positive scaling preserves rational value (cross-product equality) and
 positivity of the denominator. Zero scaling is intentionally excluded. -/
@@ -197,7 +207,11 @@ theorem normalized_scale {Site : Type u} [DecidableEq Site] (obs : Observable Si
   constructor
   · rw [← Nat.mul_assoc, Nat.mul_comm (normalization obs n) k, Nat.mul_assoc]
     exact Nat.mul_pos kPos denPos
-  · ac_rfl
+  · rw [← Nat.mul_assoc (normalization obs n) k (shotTotal rows),
+      Nat.mul_comm (normalization obs n) k, Nat.mul_assoc k (normalization obs n) (shotTotal rows),
+      ← Nat.mul_assoc (weightedNumerator (observableWeight obs) rows) k
+        (normalization obs n * shotTotal rows),
+      Nat.mul_comm (weightedNumerator (observableWeight obs) rows) k]
 
 end QuantAge.ObservableNormalization
 

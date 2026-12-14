@@ -40,3 +40,13 @@ jobs:
             | tee "$RUNNER_TEMP/lean-check.txt"
           grep -F "'QuantAge.RydbergCounts.numerator_le_sites_mul_shots' does not depend on any axioms" \
             "$RUNNER_TEMP/lean-check.txt"
+      - name: Compile observable probe theorems and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true -o "$RUNNER_TEMP/ObservableProbes.olean" formal/ObservableProbes.lean \
+            | tee "$RUNNER_TEMP/observable-probes.txt"
+          for theorem in two_shot_blind_spot exact_estimator_eq_of_basis; do
+            grep -Fx "'QuantAge.ObservableProbes.$theorem' does not depend on any axioms" \
+              "$RUNNER_TEMP/observable-probes.txt"
+          done

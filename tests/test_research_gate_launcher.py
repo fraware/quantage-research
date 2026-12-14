@@ -3,6 +3,7 @@
 The Codex executable is always replaced with a local stub. No API is called.
 """
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -80,6 +81,7 @@ print('{"type":"turn.completed"}')
             "PATH": f"{bin_dir}:{os.environ['PATH']}",
             "FAKE_CODEX_CALLED": str(self.called),
             "QUANTAGE_MODEL": "gpt-6.2-sol",
+            "QUANTAGE_CONFIRM_TRUSTED_ENVIRONMENT": "yes",
         }
         self.git("init", "-q")
         self.git("config", "user.name", "CI Test")
@@ -95,7 +97,10 @@ print('{"type":"turn.completed"}')
 
     def authorize(self):
         (self.repo / "config/policy.json").write_text(
-            json.dumps({"external_spend_eur": 0.01, "qpu_submission_enabled": False, "seconds_per_cycle": 60}), encoding="utf-8"
+            json.dumps({"external_spend_eur": 0.01, "qpu_submission_enabled": False, "seconds_per_cycle": 60,
+                        "research_gate_authorization": {"approval_ref": "test-only",
+                            "agents_sha256": hashlib.sha256((self.repo / "AGENTS.md").read_bytes()).hexdigest(),
+                            "trusted_environment_reviewed": True, "external_budget_reviewed": True}}), encoding="utf-8"
         )
         self.git("add", "config/policy.json")
         self.git("commit", "-qm", "test fixture budget")
@@ -162,6 +167,34 @@ print('{"type":"turn.completed"}')
         result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="no")
         self.assertEqual(result.returncode, 2)
         self.assertIn("QUANTAGE_CONFIRM_PAID_RUN", result.stderr)
+        self.assertFalse(self.called.exists())
+
+    def test_numeric_budget_alone_does_not_authorize_run(self):
+        self.authorize()
+        path = self.repo / "config/policy.json"
+        policy = json.loads(path.read_text())
+        del policy["research_gate_authorization"]
+        path.write_text(json.dumps(policy))
+        self.git("add", "config/policy.json")
+        self.git("commit", "-qm", "remove test authorization")
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes")
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(self.called.exists())
+
+    def test_changed_reviewed_instructions_block_run(self):
+        self.authorize()
+        (self.repo / "AGENTS.md").write_text("Changed reviewed instructions")
+        self.git("add", "AGENTS.md")
+        self.git("commit", "-qm", "change reviewed instructions")
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes")
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(self.called.exists())
+
+    def test_missing_trusted_environment_acknowledgment_blocks(self):
+        self.authorize()
+        result = self.launch(QUANTAGE_CONFIRM_PAID_RUN="yes", QUANTAGE_CONFIRM_TRUSTED_ENVIRONMENT="")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("QUANTAGE_CONFIRM_TRUSTED_ENVIRONMENT", result.stderr)
         self.assertFalse(self.called.exists())
 
     def test_dirty_checkout_blocks(self):

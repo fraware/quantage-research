@@ -28,10 +28,14 @@ theorem encode_parse_bit (c : Char) (b : Bool) (h : parseBit c = some b) :
     · rw [parseBit, if_neg h0, if_neg h1] at h
       cases h
 
-private def attach {Site : Type u} (site : Site) :
-    Option Bool → Option (Outcome Site) → Option (Outcome Site)
-  | some b, some tail => some ((site, b) :: tail)
-  | _, _ => none
+private def attach {Site : Type u} (site : Site)
+    (parsed : Option Bool) (decoded : Option (Outcome Site)) : Option (Outcome Site) :=
+  match parsed with
+  | none => none
+  | some b =>
+    match decoded with
+    | none => none
+    | some tail => some ((site, b) :: tail)
 
 private theorem attach_sound {Site : Type u} (site : Site)
     (parsed : Option Bool) (decoded : Option (Outcome Site)) (rows : Outcome Site)
@@ -52,11 +56,17 @@ private theorem attach_sound {Site : Type u} (site : Site)
 missing characters and any nonbinary character. Site validity is separate:
 this function does not certify that identifiers are unique or hardware order
 is correct. -/
-def decode {Site : Type u} : List Site → List Char → Option (Outcome Site)
-  | [], [] => some []
-  | site :: rest, c :: cs =>
-    attach site (parseBit c) (decode rest cs)
-  | _, _ => none
+def decode {Site : Type u} (sites : List Site) : List Char → Option (Outcome Site) :=
+  List.rec (motive := fun _ => List Char → Option (Outcome Site))
+    (fun chars =>
+      match chars with
+      | [] => some []
+      | _ :: _ => none)
+    (fun site _rest next chars =>
+      match chars with
+      | [] => none
+      | c :: cs => attach site (parseBit c) (next cs))
+    sites
 
 def encodeBits {Site : Type u} (rows : Outcome Site) : List Char :=
   rows.map (fun row => encodeBit row.2)
@@ -120,6 +130,8 @@ theorem decode_iff {Site : Type u} (sites : List Site) (chars : List Char)
 
 end QuantAge.MeasurementDecoder
 
+#print axioms QuantAge.MeasurementDecoder.decode
+#print axioms QuantAge.MeasurementDecoder.encodeBits
 #print axioms QuantAge.MeasurementDecoder.parse_encode_bit
 #print axioms QuantAge.MeasurementDecoder.encode_parse_bit
 #print axioms QuantAge.MeasurementDecoder.decode_sound

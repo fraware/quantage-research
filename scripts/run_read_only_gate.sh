@@ -17,8 +17,10 @@ root="$(git rev-parse --show-toplevel 2>/dev/null)" || fail 'not a Git worktree'
 # Policies must be explicitly changed and approved before running billed agents.
 # QUANTAGE_CONFIRM_PAID_RUN is an extra acknowledgement, not a billing ceiling.
 wall_limit="$(
-python3 - "$root/config/policy.json" "${QUANTAGE_MAX_WALL_SECONDS:-}" <<'PY'
+python3 - "$root/config/policy.json" "${QUANTAGE_MAX_WALL_SECONDS:-}" "$root/AGENTS.md" <<'PY'
+import hashlib
 import json
+from pathlib import Path
 import sys
 
 with open(sys.argv[1], encoding='utf-8') as file:
@@ -27,6 +29,17 @@ amount = policy.get('external_spend_eur', 0)
 if type(amount) not in (int, float) or not 0 < amount < float('inf'):
     raise SystemExit(1)
 if policy.get('qpu_submission_enabled') is not False:
+    raise SystemExit(1)
+# Bind explicit authorization to the reviewed AGENTS.md bytes. This is an
+# administrative gate, not a signature or a sandbox attestation.
+auth = policy.get('research_gate_authorization')
+if not isinstance(auth, dict):
+    raise SystemExit(1)
+if not isinstance(auth.get('approval_ref'), str) or not auth['approval_ref'].strip():
+    raise SystemExit(1)
+if auth.get('agents_sha256') != hashlib.sha256(Path(sys.argv[3]).read_bytes()).hexdigest():
+    raise SystemExit(1)
+if auth.get('trusted_environment_reviewed') is not True or auth.get('external_budget_reviewed') is not True:
     raise SystemExit(1)
 maximum = policy.get('seconds_per_cycle')
 if type(maximum) is not int or not 1 <= maximum <= 7200:
@@ -42,6 +55,7 @@ print(maximum)
 PY
 )" || fail 'spending, QPU policy, or wall-time limit does not authorize this run'
 [[ "${QUANTAGE_CONFIRM_PAID_RUN:-}" == 'yes' ]] || fail 'set QUANTAGE_CONFIRM_PAID_RUN=yes after approving the actual API budget'
+[[ "${QUANTAGE_CONFIRM_TRUSTED_ENVIRONMENT:-}" == yes ]] || fail 'confirm reviewed isolated environment and external budget via QUANTAGE_CONFIRM_TRUSTED_ENVIRONMENT=yes'
 [[ -n "${QUANTAGE_MODEL:-}" ]] || fail 'set QUANTAGE_MODEL explicitly to record the inference model used'
 
 # A campaign that names unavailable specialists would spend tokens on a false setup.
@@ -61,6 +75,8 @@ mkdir -p "$out"
 {
     printf 'base_commit=%s\n' "$(git -C "$root" rev-parse HEAD)"
     printf 'codex_version=%s\n' "$(codex --version)"
+    printf 'trusted_environment=operator_acknowledged_not_enforced\n'
+    printf 'policy_sha256=%s\n' "$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$root/config/policy.json")"
     printf 'sandbox=read-only\n'
     printf 'wall_limit_seconds=%s\n' "$wall_limit"
     printf 'campaign=campaigns/00-read-only-gate.md\n'

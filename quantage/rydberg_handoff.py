@@ -26,7 +26,26 @@ SCHEMA = "p2-native-handoff/1"
 COUNT_CONVENTION = "1=rydberg;left-to-right=register-qubit-ids"
 CALLBACK_ENTRYPOINT = "compute_observable"
 TOLERANCE = Fraction(1, 10**12)
+_MAX_DECIMAL_DIGITS = 64
+_MAX_DECIMAL_EXPONENT = 128
 _SHA256_HEX = re.compile(r"[0-9a-f]{64}\Z")
+
+
+def _bounded_reported_value(value: object) -> Fraction:
+    """Bound exact-rational allocation before converting untrusted decimals.
+
+    The JSON parser already bounds integer token length. Decimal exponents
+    need a separate limit because a short token can encode a huge power of
+    ten. The limits retain ample precision for the frozen 1e-12 tolerance.
+    """
+    if type(value) is int:
+        return Fraction(value)
+    if type(value) is not Decimal or not value.is_finite():
+        raise InvalidData("callback value is not a finite JSON number")
+    parts = value.as_tuple()
+    if len(parts.digits) > _MAX_DECIMAL_DIGITS or abs(parts.exponent) > _MAX_DECIMAL_EXPONENT:
+        raise UnresolvedContract("callback decimal exceeds exact arithmetic resource limits")
+    return Fraction(value)
 
 
 def required_probe_counts(site_order: tuple[str, ...]) -> tuple[dict[str, int], ...]:
@@ -146,10 +165,7 @@ def audit_callback_trace(
                 or counts != expected_counts
             ):
                 raise InvalidData(f"probe[{index}] differs from the frozen count challenge")
-            observed = probe["reported"]
-            if type(observed) not in (int, Decimal):
-                raise InvalidData(f"probe[{index}] callback value is not a finite JSON number")
-            observed = Fraction(observed)
+            observed = _bounded_reported_value(probe["reported"])
             expected_value = estimate_from_counts(reference.observable, site_order, counts)
             difference = abs(expected_value - observed)
             matched = difference <= TOLERANCE

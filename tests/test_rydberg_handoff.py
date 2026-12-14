@@ -158,6 +158,42 @@ class NativeHandoffWitnessTests(unittest.TestCase):
         self.assertEqual(result["status"], "UNRESOLVED")
         self.assertEqual(result["probes_checked"], 0)
 
+    def test_decimal_exponents_fail_closed_before_fraction_conversion(self):
+        source, contract, declaration, sequence, observable = inputs("asymmetric-pair")
+        valid = capture_trace(sequence)
+        marker = b'"reported": 0.0'
+        self.assertIn(marker, valid)
+        for token in (b"1e129", b"1e-129", b"0e1000000", b"1e-1000000", b"1e1000000"):
+            with self.subTest(token=token):
+                trace = valid.replace(marker, b'"reported": ' + token, 1)
+                result = audit_callback_trace(
+                    source, contract, declaration, sequence, observable,
+                    CALLBACK_SOURCE, trace,
+                )
+                self.assertEqual(result["status"], "UNRESOLVED", result)
+                self.assertEqual(result["probes_checked"], 0)
+                self.assertEqual(result["probe_results"], [])
+                self.assertIn("resource limits", result["reason"])
+
+    def test_decimal_tolerance_remains_exact(self):
+        source, contract, declaration, sequence, observable = inputs("asymmetric-pair")
+        valid = capture_trace(sequence)
+        marker = b'"reported": 0.0'
+        self.assertIn(marker, valid)
+        for token, status in (
+            (b"1e-128", "MATCHED_PROBES"),
+            (b"1e-12", "MATCHED_PROBES"),
+            (b"1.000000000001e-12", "MISMATCHED_PROBES"),
+            (b"1e128", "MISMATCHED_PROBES"),
+        ):
+            with self.subTest(token=token):
+                result = audit_callback_trace(
+                    source, contract, declaration, sequence, observable,
+                    CALLBACK_SOURCE, valid.replace(marker, b'"reported": ' + token, 1),
+                )
+                self.assertEqual(result["status"], status, result)
+                self.assertEqual(result["probes_checked"], 9)
+
 
 if __name__ == "__main__":
     unittest.main()

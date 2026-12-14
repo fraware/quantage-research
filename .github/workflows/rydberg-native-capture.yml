@@ -4,18 +4,22 @@ on:
   pull_request:
     paths:
       - ".github/workflows/rydberg-native-capture.yml"
-      - "quantage/rydberg_native_capture.py"
-      - "quantage/rydberg_handoff.py"
+      - "quantage/rydberg_*.py"
       - "tests/test_rydberg_native_capture.py"
+      - "tests/test_rydberg_handoff.py"
+      - "tests/test_rydberg_prototype.py"
+      - "runs/20261130-p2-ryd-02-prototype/development/**"
       - "scripts/run_rydberg_native_capture.py"
       - "requirements-rydberg-local.txt"
   push:
     branches: [main]
     paths:
       - ".github/workflows/rydberg-native-capture.yml"
-      - "quantage/rydberg_native_capture.py"
-      - "quantage/rydberg_handoff.py"
+      - "quantage/rydberg_*.py"
       - "tests/test_rydberg_native_capture.py"
+      - "tests/test_rydberg_handoff.py"
+      - "tests/test_rydberg_prototype.py"
+      - "runs/20261130-p2-ryd-02-prototype/development/**"
       - "scripts/run_rydberg_native_capture.py"
       - "requirements-rydberg-local.txt"
   workflow_dispatch:

@@ -36,7 +36,11 @@ is scored in its own declared order rather than sorted by site names.
 
 A valid trace receives `MATCHED_PROBES` or `MISMATCHED_PROBES` according to
 the declared 1e-12 tolerance. Missing, rebinding or malformed evidence
-receives `UNRESOLVED`. Even a passing probe suite is **not a proof of
+receives `UNRESOLVED`. Reported decimals are limited to 64 coefficient digits
+and an absolute stored exponent of 128 before exact rational conversion;
+out-of-profile numeric representations are unresolved rather than rounded.
+The limits preserve the exact comparison at the declared tolerance and bound
+allocation in this conversion. Even a passing probe suite is **not a proof of
 arbitrary callback correctness**, and SHA-256 binds bytes only: a dishonest
 producer could fabricate reports. There is deliberately no `native GO`
 or `native FALSE ACCEPTANCE` field. The recorded native acceptance status

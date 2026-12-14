@@ -53,15 +53,16 @@ theorem site_weight_le_one {Site : Type u} [DecidableEq Site]
   induction rows with
   | nil => exact Nat.zero_le 1
   | cons row rest ih =>
-    have split := List.nodup_cons.mp (show (row.1 :: rest.map Prod.fst).Nodup from unique)
-    change (if row.1 = site ∧ row.2 = true then 1 else 0) + siteWeight site rest ≤ 1
-    by_cases h : row.1 = site
-    · have absent : site ∉ rest.map Prod.fst := h ▸ split.1
-      rw [site_weight_zero_of_absent site rest absent]
-      rw [Nat.add_zero]
-      split <;> decide
-    · rw [if_neg (fun yes => h yes.1), Nat.zero_add]
-      exact ih split.2
+    have pairs : List.Pairwise (fun a b : Site => a ≠ b) (row.1 :: rest.map Prod.fst) := unique
+    cases pairs with
+    | cons distinct tailUnique =>
+      change (if row.1 = site ∧ row.2 = true then 1 else 0) + siteWeight site rest ≤ 1
+      by_cases h : row.1 = site
+      · have absent : site ∉ rest.map Prod.fst := fun mem => (distinct site mem) h
+        rw [site_weight_zero_of_absent site rest absent, Nat.add_zero]
+        split <;> decide
+      · rw [if_neg (fun yes => h yes.1), Nat.zero_add]
+        exact ih tailUnique
 
 /-- The extra denominator factor used by the declarative estimator. -/
 def normalization {Site : Type u} (obs : Observable Site) (n : Nat) : Nat :=
@@ -101,19 +102,22 @@ theorem shot_total_pos_iff {α : Type u} (rows : List (α × Nat)) :
     constructor
     · intro h
       change 0 < row.2 + shotTotal rest at h
-      by_cases pos : 0 < row.2
-      · exact ⟨row, List.mem_cons_self, pos⟩
-      · have hz : row.2 = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_not_gt pos)
-        rw [hz, Nat.zero_add] at h
-        have tailPos : 0 < shotTotal rest := h
-        obtain ⟨entry, mem, positive⟩ := ih.mp tailPos
+      cases hc : row.2 with
+      | zero =>
+        rw [hc, Nat.zero_add] at h
+        obtain ⟨entry, mem, positive⟩ := ih.mp h
         exact ⟨entry, List.mem_cons_of_mem _ mem, positive⟩
+      | succ k =>
+        have pos : 0 < row.2 := by
+          rw [hc]
+          exact Nat.zero_lt_succ k
+        exact ⟨row, List.mem_cons_self, pos⟩
     · rintro ⟨entry, mem, pos⟩
       change 0 < row.2 + shotTotal rest
-      rcases List.mem_cons.mp mem with eq | tailMem
-      · subst entry
-        exact Nat.lt_of_lt_of_le pos (Nat.le_add_right _ _)
-      · have tailPos := ih.mpr ⟨entry, tailMem, pos⟩
+      cases mem with
+      | head => exact Nat.lt_of_lt_of_le pos (Nat.le_add_right _ _)
+      | tail _ tailMem =>
+        have tailPos := ih.mpr ⟨entry, tailMem, pos⟩
         exact Nat.lt_of_lt_of_le tailPos (Nat.le_add_left _ _)
 
 /-- A bound on the numerator for any histogram of bounded weights. -/
@@ -188,7 +192,8 @@ theorem weighted_numerator_scale {α : Type u} (w : α → Nat) (k : Nat)
   | cons row rest ih =>
     change w row.1 * (k * row.2) + weightedNumerator w (scaledCounts k rest) =
       k * (w row.1 * row.2 + weightedNumerator w rest)
-    rw [ih, Nat.mul_add, Nat.mul_left_comm (w row.1) k row.2]
+    rw [ih, Nat.mul_add, ← Nat.mul_assoc (w row.1) k row.2,
+      Nat.mul_comm (w row.1) k, Nat.mul_assoc k (w row.1) row.2]
 
 /-- Positive scaling preserves rational value (cross-product equality) and
 positivity of the denominator. Zero scaling is intentionally excluded. -/

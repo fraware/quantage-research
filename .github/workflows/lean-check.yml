@@ -50,3 +50,13 @@ jobs:
             grep -Fx "'QuantAge.ObservableProbes.$theorem' does not depend on any axioms" \
               "$RUNNER_TEMP/observable-probes.txt"
           done
+      - name: Compile register permutation theorems and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true -o "$RUNNER_TEMP/RegisterPermutation.olean" formal/RegisterPermutation.lean' \
+            | tee "$RUNNER_TEMP/register-permutation.txt"
+          for theorem in row_sum_perm observable_weight_perm exact_estimator_perm stale_bits_counterexample; do
+            grep -Fx "'QuantAge.RegisterPermutation.$theorem' does not depend on any axioms" \
+              "$RUNNER_TEMP/register-permutation.txt"
+          done

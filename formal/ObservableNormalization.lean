@@ -6,6 +6,53 @@ open QuantAge.ObservableProbes QuantAge.RegisterPermutation
 
 universe u
 
+-- These elementary proofs avoid the transitive axiom dependencies of some
+-- standard-library lemmas in the pinned toolchain.
+private theorem zero_mul_exact (b : Nat) : 0 * b = 0 := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    change 0 * b + 0 = 0
+    exact ih
+
+private theorem succ_mul_exact (a b : Nat) : (a + 1) * b = a * b + b := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    change (a + 1) * b + (a + 1) = (a * b + a) + (b + 1)
+    rw [ih]
+    calc
+      (a * b + b) + (a + 1) = a * b + (b + (a + 1)) := Nat.add_assoc _ _ _
+      _ = a * b + (a + (b + 1)) := congrArg (fun x => a * b + x) (Nat.add_left_comm b a 1)
+      _ = (a * b + a) + (b + 1) := (Nat.add_assoc _ _ _).symm
+
+private theorem mul_comm_exact (a b : Nat) : a * b = b * a := by
+  induction b with
+  | zero => exact (zero_mul_exact a).symm
+  | succ b ih =>
+    change a * b + a = (b + 1) * a
+    rw [succ_mul_exact, ih]
+
+private theorem mul_assoc_exact (a b c : Nat) : (a * b) * c = a * (b * c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih =>
+    change (a * b) * c + a * b = a * (b * c + b)
+    rw [ih, Nat.mul_add]
+
+private theorem mul_pos_exact {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
+  cases b with
+  | zero => exact False.elim (Nat.not_lt_zero 0 hb)
+  | succ b =>
+    change 0 < a * b + a
+    exact Nat.lt_of_lt_of_le ha (Nat.le_add_left _ _)
+
+private theorem map_fst_length {Site : Type u} (rows : Outcome Site) :
+    (rows.map Prod.fst).length = rows.length := by
+  induction rows with
+  | nil => rfl
+  | cons row rest ih => exact congrArg Nat.succ ih
+
 /-- Valid decoded outcomes use exactly the declared register order; identifiers
 must be unique, and the register nonempty. No decoder correctness is assumed. -/
 def ValidRegister {Site : Type u} (sites : List Site) : Prop :=
@@ -166,11 +213,11 @@ theorem normalized_bounds {Site : Type u} [DecidableEq Site]
       exact valid.2
     have len : row.1.length = sites.length := by
       have h := congrArg List.length eq
-      rw [List.length_map] at h
+      rw [map_fst_length] at h
       exact h
     rw [← len]
     exact observable_weight_le_normalization obs row.1 unique
-  exact ⟨Nat.mul_pos scalePos positive, weighted_numerator_le _ _ rows bound⟩
+  exact ⟨mul_pos_exact scalePos positive, weighted_numerator_le _ _ rows bound⟩
 
 /-- Rescale every multiplicity, keeping decoded outcomes fixed. -/
 def scaledCounts {α : Type u} (k : Nat) (rows : List (α × Nat)) : List (α × Nat) :=
@@ -192,8 +239,8 @@ theorem weighted_numerator_scale {α : Type u} (w : α → Nat) (k : Nat)
   | cons row rest ih =>
     change w row.1 * (k * row.2) + weightedNumerator w (scaledCounts k rest) =
       k * (w row.1 * row.2 + weightedNumerator w rest)
-    rw [ih, Nat.mul_add, ← Nat.mul_assoc (w row.1) k row.2,
-      Nat.mul_comm (w row.1) k, Nat.mul_assoc k (w row.1) row.2]
+    rw [ih, Nat.mul_add, ← mul_assoc_exact (w row.1) k row.2,
+      mul_comm_exact (w row.1) k, mul_assoc_exact k (w row.1) row.2]
 
 /-- Positive scaling preserves rational value (cross-product equality) and
 positivity of the denominator. Zero scaling is intentionally excluded. -/
@@ -210,13 +257,13 @@ theorem normalized_scale {Site : Type u} [DecidableEq Site] (obs : Observable Si
       (normalization obs n * shotTotal rows)
   rw [shot_total_scale, weighted_numerator_scale]
   constructor
-  · rw [← Nat.mul_assoc, Nat.mul_comm (normalization obs n) k, Nat.mul_assoc]
-    exact Nat.mul_pos kPos denPos
-  · rw [← Nat.mul_assoc (normalization obs n) k (shotTotal rows),
-      Nat.mul_comm (normalization obs n) k, Nat.mul_assoc k (normalization obs n) (shotTotal rows),
-      ← Nat.mul_assoc (weightedNumerator (observableWeight obs) rows) k
+  · rw [← mul_assoc_exact, mul_comm_exact (normalization obs n) k, mul_assoc_exact]
+    exact mul_pos_exact kPos denPos
+  · rw [← mul_assoc_exact (normalization obs n) k (shotTotal rows),
+      mul_comm_exact (normalization obs n) k, mul_assoc_exact k (normalization obs n) (shotTotal rows),
+      ← mul_assoc_exact (weightedNumerator (observableWeight obs) rows) k
         (normalization obs n * shotTotal rows),
-      Nat.mul_comm (weightedNumerator (observableWeight obs) rows) k]
+      mul_comm_exact (weightedNumerator (observableWeight obs) rows) k]
 
 end QuantAge.ObservableNormalization
 

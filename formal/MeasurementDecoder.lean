@@ -28,6 +28,26 @@ theorem encode_parse_bit (c : Char) (b : Bool) (h : parseBit c = some b) :
     · rw [parseBit, if_neg h0, if_neg h1] at h
       cases h
 
+private def attach {Site : Type u} (site : Site) :
+    Option Bool → Option (Outcome Site) → Option (Outcome Site)
+  | some b, some tail => some ((site, b) :: tail)
+  | _, _ => none
+
+private theorem attach_sound {Site : Type u} (site : Site)
+    (parsed : Option Bool) (decoded : Option (Outcome Site)) (rows : Outcome Site)
+    (h : attach site parsed decoded = some rows) :
+    ∃ b tail, parsed = some b ∧ decoded = some tail ∧ rows = (site, b) :: tail := by
+  cases parsed with
+  | none =>
+    cases decoded <;> cases h
+  | some b =>
+    cases decoded with
+    | none => cases h
+    | some tail =>
+      change some ((site, b) :: tail) = some rows at h
+      cases h
+      exact ⟨b, tail, rfl, rfl, rfl⟩
+
 /-- Decode a character sequence in declared register order. Reject extra or
 missing characters and any nonbinary character. Site validity is separate:
 this function does not certify that identifiers are unique or hardware order
@@ -35,9 +55,7 @@ is correct. -/
 def decode {Site : Type u} : List Site → List Char → Option (Outcome Site)
   | [], [] => some []
   | site :: rest, c :: cs =>
-    match parseBit c, decode rest cs with
-    | some b, some tail => some ((site, b) :: tail)
-    | _, _ => none
+    attach site (parseBit c) (decode rest cs)
   | _, _ => none
 
 def encodeBits {Site : Type u} (rows : Outcome Site) : List Char :=
@@ -64,26 +82,13 @@ theorem decode_sound {Site : Type u} (sites : List Site) (chars : List Char)
       change none = some rows at h
       cases h
     | cons c cs =>
-      change (match parseBit c, decode rest cs with
-        | some b, some tail => some ((site, b) :: tail)
-        | _, _ => none) = some rows at h
-      cases hp : parseBit c with
-      | none =>
-        rw [hp] at h
-        cases h
-      | some b =>
-        cases hd : decode rest cs with
-        | none =>
-          rw [hp, hd] at h
-          cases h
-        | some tail =>
-          rw [hp, hd] at h
-          cases h
-          have sound := ih cs tail hd
-          constructor
-          · exact congrArg (List.cons site) sound.1
-          · change encodeBit b :: encodeBits tail = c :: cs
-            rw [encode_parse_bit c b hp, sound.2]
+      change attach site (parseBit c) (decode rest cs) = some rows at h
+      obtain ⟨b, tail, hp, hd, hr⟩ := attach_sound site _ _ rows h
+      subst rows
+      have sound := ih cs tail hd
+      exact ⟨congrArg (List.cons site) sound.1,
+        (congrArg (fun ch => ch :: encodeBits tail) (encode_parse_bit c b hp)).trans
+          (congrArg (List.cons c) sound.2)⟩
 
 /-- Every named-bit outcome round-trips through its ordered site identities
 and canonical character encoding. -/
@@ -92,13 +97,14 @@ theorem decode_complete {Site : Type u} (rows : Outcome Site) :
   induction rows with
   | nil => rfl
   | cons row rest ih =>
-    change (match parseBit (encodeBit row.2),
-      decode (rest.map Prod.fst) (encodeBits rest) with
-      | some b, some tail => some ((row.1, b) :: tail)
-      | _, _ => none) = some (row :: rest)
-    rw [parse_encode_bit, ih]
-    cases row
-    rfl
+    change attach row.1 (parseBit (encodeBit row.2))
+      (decode (rest.map Prod.fst) (encodeBits rest)) = some (row :: rest)
+    calc
+      _ = attach row.1 (some row.2) (decode (rest.map Prod.fst) (encodeBits rest)) :=
+        congrArg (fun p => attach row.1 p (decode (rest.map Prod.fst) (encodeBits rest)))
+          (parse_encode_bit row.2)
+      _ = attach row.1 (some row.2) (some rest) := congrArg (attach row.1 (some row.2)) ih
+      _ = some (row :: rest) := rfl
 
 /-- Exact graph characterization: success iff both ordered identities and
 canonical binary characters agree. No parser, SDK or hardware assumption

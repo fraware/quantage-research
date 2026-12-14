@@ -1,0 +1,213 @@
+import RegisterPermutation
+
+namespace QuantAge.ObservableNormalization
+
+open QuantAge.ObservableProbes QuantAge.RegisterPermutation
+
+universe u
+
+/-- Valid decoded outcomes use exactly the declared register order; identifiers
+must be unique, and the register nonempty. No decoder correctness is assumed. -/
+def ValidRegister {Site : Type u} (sites : List Site) : Prop :=
+  sites ≠ [] ∧ sites.Nodup
+
+def ValidObservable {Site : Type u} (sites : List Site) : Observable Site → Prop
+  | .density => True
+  | .population site => site ∈ sites
+  | .coexcitation first second => first ∈ sites ∧ second ∈ sites ∧ first ≠ second
+
+/-- Every unit-bounded row weight sums to at most the number of rows. -/
+theorem row_sum_le_length {Site : Type u} (w : Site × Bool → Nat)
+    (bounded : ∀ row, w row ≤ 1) (rows : Outcome Site) :
+    rowSum w rows ≤ rows.length := by
+  induction rows with
+  | nil => exact Nat.le_refl 0
+  | cons row rest ih =>
+    change w row + rowSum w rest ≤ rest.length + 1
+    have h := bounded row
+    omega
+
+/-- Absent identifiers contribute zero, including on invalid registers. -/
+theorem site_weight_zero_of_absent {Site : Type u} [DecidableEq Site]
+    (site : Site) (rows : Outcome Site) (absent : site ∉ rows.map Prod.fst) :
+    siteWeight site rows = 0 := by
+  induction rows with
+  | nil => rfl
+  | cons row rest ih =>
+    have h : row.1 ≠ site := by
+      intro eq
+      apply absent
+      simp [← eq]
+    have tailAbsent : site ∉ rest.map Prod.fst := by
+      intro mem
+      apply absent
+      exact List.mem_cons_of_mem _ mem
+    change (if row.1 = site ∧ row.2 = true then 1 else 0) + siteWeight site rest = 0
+    simp [h, ih tailAbsent]
+
+/-- Distinct register identifiers ensure a binary named-site weight. -/
+theorem site_weight_le_one {Site : Type u} [DecidableEq Site]
+    (site : Site) (rows : Outcome Site) (unique : (rows.map Prod.fst).Nodup) :
+    siteWeight site rows ≤ 1 := by
+  induction rows with
+  | nil => decide
+  | cons row rest ih =>
+    have split := List.nodup_cons.mp (show (row.1 :: rest.map Prod.fst).Nodup from unique)
+    change (if row.1 = site ∧ row.2 = true then 1 else 0) + siteWeight site rest ≤ 1
+    by_cases h : row.1 = site
+    · have absent : site ∉ rest.map Prod.fst := h ▸ split.1
+      rw [site_weight_zero_of_absent site rest absent]
+      simp only [Nat.add_zero]
+      split <;> decide
+    · simpa [h] using ih split.2
+
+/-- The extra denominator factor used by the declarative estimator. -/
+def normalization {Site : Type u} (obs : Observable Site) (n : Nat) : Nat :=
+  match obs with
+  | .density => n
+  | .population _ => 1
+  | .coexcitation _ _ => 1
+
+/-- All three observable weights are bounded by their normalization factor.
+Membership and distinct pair identities are separate validity conditions;
+the numeric bound alone does not establish them. -/
+theorem observable_weight_le_normalization {Site : Type u} [DecidableEq Site]
+    (obs : Observable Site) (rows : Outcome Site) (unique : (rows.map Prod.fst).Nodup) :
+    observableWeight obs rows ≤ normalization obs rows.length := by
+  cases obs with
+  | density =>
+    apply row_sum_le_length
+    intro row
+    split <;> decide
+  | population site => exact site_weight_le_one site rows unique
+  | coexcitation first second =>
+    exact Nat.mul_le_mul (site_weight_le_one first rows unique)
+      (site_weight_le_one second rows unique)
+
+/-- Positive total mass is equivalent to at least one strictly positive count.
+A nonempty list of rows alone is insufficient. -/
+theorem shot_total_pos_iff {α : Type u} (rows : List (α × Nat)) :
+    0 < shotTotal rows ↔ ∃ row ∈ rows, 0 < row.2 := by
+  induction rows with
+  | nil => simp [shotTotal]
+  | cons row rest ih =>
+    constructor
+    · intro h
+      change 0 < row.2 + shotTotal rest at h
+      by_cases pos : 0 < row.2
+      · exact ⟨row, List.mem_cons_self, pos⟩
+      · have tailPos : 0 < shotTotal rest := by omega
+        obtain ⟨entry, mem, positive⟩ := ih.mp tailPos
+        exact ⟨entry, List.mem_cons_of_mem _ mem, positive⟩
+    · rintro ⟨entry, mem, pos⟩
+      change 0 < row.2 + shotTotal rest
+      rcases List.mem_cons.mp mem with eq | tailMem
+      · subst entry
+        omega
+      · have tailPos := ih.mpr ⟨entry, tailMem, pos⟩
+        omega
+
+/-- A bound on the numerator for any histogram of bounded weights. -/
+theorem weighted_numerator_le {α : Type u} (w : α → Nat) (scale : Nat)
+    (rows : List (α × Nat)) (bounded : ∀ row ∈ rows, w row.1 ≤ scale) :
+    weightedNumerator w rows ≤ scale * shotTotal rows := by
+  induction rows with
+  | nil => simp [weightedNumerator, shotTotal]
+  | cons row rest ih =>
+    have h := bounded row List.mem_cons_self
+    have tailBound : ∀ entry ∈ rest, w entry.1 ≤ scale :=
+      fun entry mem => bounded entry (List.mem_cons_of_mem _ mem)
+    rw [weightedNumerator, shotTotal, Nat.mul_add]
+    exact Nat.add_le_add (Nat.mul_le_mul_right row.2 h) (ih tailBound)
+
+/-- Unreduced exact rational representation: numerator and denominator.
+Only positive denominators denote a defined physical estimator. -/
+def normalizedPair {Site : Type u} [DecidableEq Site] (obs : Observable Site)
+    (n : Nat) (rows : List (Outcome Site × Nat)) : Nat × Nat :=
+  (weightedNumerator (observableWeight obs) rows, normalization obs n * shotTotal rows)
+
+/-- For valid fixed-register histograms with positive shot mass, all three
+normalized estimators have positive denominator and numerator <= denominator.
+This is the integer characterization of a rational value in [0, 1]. -/
+theorem normalized_bounds {Site : Type u} [DecidableEq Site]
+    (sites : List Site) (obs : Observable Site) (rows : List (Outcome Site × Nat))
+    (valid : ValidRegister sites)
+    (aligned : ∀ row ∈ rows, row.1.map Prod.fst = sites)
+    (positive : 0 < shotTotal rows) :
+    0 < (normalizedPair obs sites.length rows).2 ∧
+      (normalizedPair obs sites.length rows).1 ≤ (normalizedPair obs sites.length rows).2 := by
+  have sizePos : 0 < sites.length := by
+    cases sites with
+    | nil => exact False.elim (valid.1 rfl)
+    | cons _ _ => simp
+  have scalePos : 0 < normalization obs sites.length := by
+    cases obs with
+    | density => exact sizePos
+    | population _ => decide
+    | coexcitation _ _ => decide
+  have bound : ∀ row ∈ rows, observableWeight obs row.1 ≤ normalization obs sites.length := by
+    intro row mem
+    have eq := aligned row mem
+    have unique : (row.1.map Prod.fst).Nodup := by
+      rw [eq]
+      exact valid.2
+    have len : row.1.length = sites.length := by
+      simpa only [List.length_map] using congrArg List.length eq
+    rw [← len]
+    exact observable_weight_le_normalization obs row.1 unique
+  exact ⟨Nat.mul_pos scalePos positive, weighted_numerator_le _ _ rows bound⟩
+
+/-- Rescale every multiplicity, keeping decoded outcomes fixed. -/
+def scaledCounts {α : Type u} (k : Nat) (rows : List (α × Nat)) : List (α × Nat) :=
+  rows.map (fun row => (row.1, k * row.2))
+
+theorem shot_total_scale {α : Type u} (k : Nat) (rows : List (α × Nat)) :
+    shotTotal (scaledCounts k rows) = k * shotTotal rows := by
+  induction rows with
+  | nil => simp [scaledCounts, shotTotal]
+  | cons row rest ih =>
+    change k * row.2 + shotTotal (scaledCounts k rest) = k * (row.2 + shotTotal rest)
+    rw [ih, Nat.mul_add]
+
+theorem weighted_numerator_scale {α : Type u} (w : α → Nat) (k : Nat)
+    (rows : List (α × Nat)) :
+    weightedNumerator w (scaledCounts k rows) = k * weightedNumerator w rows := by
+  induction rows with
+  | nil => simp [scaledCounts, weightedNumerator]
+  | cons row rest ih =>
+    change w row.1 * (k * row.2) + weightedNumerator w (scaledCounts k rest) =
+      k * (w row.1 * row.2 + weightedNumerator w rest)
+    rw [ih, Nat.mul_add]
+    ac_rfl
+
+/-- Positive scaling preserves rational value (cross-product equality) and
+positivity of the denominator. Zero scaling is intentionally excluded. -/
+theorem normalized_scale {Site : Type u} [DecidableEq Site] (obs : Observable Site)
+    (n k : Nat) (rows : List (Outcome Site × Nat)) (kPos : 0 < k)
+    (denPos : 0 < (normalizedPair obs n rows).2) :
+    let original := normalizedPair obs n rows
+    let scaled := normalizedPair obs n (scaledCounts k rows)
+    0 < scaled.2 ∧ original.1 * scaled.2 = scaled.1 * original.2 := by
+  change 0 < normalization obs n * shotTotal (scaledCounts k rows) ∧
+    weightedNumerator (observableWeight obs) rows *
+      (normalization obs n * shotTotal (scaledCounts k rows)) =
+    weightedNumerator (observableWeight obs) (scaledCounts k rows) *
+      (normalization obs n * shotTotal rows)
+  rw [shot_total_scale, weighted_numerator_scale]
+  constructor
+  · rw [← Nat.mul_assoc, Nat.mul_comm (normalization obs n) k, Nat.mul_assoc]
+    exact Nat.mul_pos kPos denPos
+  · ac_rfl
+
+end QuantAge.ObservableNormalization
+
+#print axioms QuantAge.ObservableNormalization.row_sum_le_length
+#print axioms QuantAge.ObservableNormalization.site_weight_zero_of_absent
+#print axioms QuantAge.ObservableNormalization.site_weight_le_one
+#print axioms QuantAge.ObservableNormalization.observable_weight_le_normalization
+#print axioms QuantAge.ObservableNormalization.shot_total_pos_iff
+#print axioms QuantAge.ObservableNormalization.weighted_numerator_le
+#print axioms QuantAge.ObservableNormalization.normalized_bounds
+#print axioms QuantAge.ObservableNormalization.shot_total_scale
+#print axioms QuantAge.ObservableNormalization.weighted_numerator_scale
+#print axioms QuantAge.ObservableNormalization.normalized_scale

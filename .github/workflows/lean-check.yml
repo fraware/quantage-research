@@ -88,3 +88,13 @@ jobs:
             grep -Fx "'QuantAge.HistogramRepresentation.$theorem' does not depend on any axioms" \
               "$RUNNER_TEMP/histogram-representation.txt"
           done
+      - name: Compile measurement decoder and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true -o "$RUNNER_TEMP/MeasurementDecoder.olean" formal/MeasurementDecoder.lean' \
+            | tee "$RUNNER_TEMP/measurement-decoder.txt"
+          for theorem in parse_encode_bit encode_parse_bit decode_sound decode_complete decode_iff; do
+            grep -Fx "'QuantAge.MeasurementDecoder.$theorem' does not depend on any axioms" \
+              "$RUNNER_TEMP/measurement-decoder.txt"
+          done

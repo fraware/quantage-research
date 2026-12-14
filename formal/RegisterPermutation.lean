@@ -70,7 +70,7 @@ by `List.Perm.length_eq`. This models reordering, not backend bit ordering,
 histogram parsing, count aggregation, or floating-point execution. -/
 theorem exact_estimator_perm {Site : Type u} [DecidableEq Site]
     (obs : Observable Site) (reencode : Outcome Site → Outcome Site)
-    (consistent : ∀ outcome, outcome.Perm (reencode outcome))
+    (consistent : ∀ outcome : Outcome Site, outcome.Perm (reencode outcome))
     (rows : List (Outcome Site × Nat)) :
     exactEstimator (observableWeight obs) rows =
       exactEstimator (observableWeight obs)
@@ -85,6 +85,7 @@ theorem exact_estimator_perm {Site : Type u} [DecidableEq Site]
       rw [← observable_weight_perm obs (consistent row.1), ih]
   have shots : shotTotal rows =
       shotTotal (rows.map (fun row => (reencode row.1, row.2))) := by
+    clear nums
     induction rows with
     | nil => rfl
     | cons row rest ih =>

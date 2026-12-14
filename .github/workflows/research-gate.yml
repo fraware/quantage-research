@@ -12,6 +12,7 @@ on:
       - "tests/test_research_gate_launcher.py"
       - "config/policy.json"
       - "AGENTS.md"
+      - ".codex/**"
   push:
     branches: [main]
     paths:
@@ -24,6 +25,7 @@ on:
       - "tests/test_research_gate_launcher.py"
       - "config/policy.json"
       - "AGENTS.md"
+      - ".codex/**"
   workflow_dispatch:
 
 permissions:

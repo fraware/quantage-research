@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/workflows/lean-check.yml"
       - "formal/**"
+      - "tests/test_rydberg_normalization.py"
+      - "quantage/rydberg_contract.py"
       - "lean-toolchain"
       - "lakefile.toml"
       - "lake-manifest.json"
@@ -13,6 +15,8 @@ on:
     paths:
       - ".github/workflows/lean-check.yml"
       - "formal/**"
+      - "tests/test_rydberg_normalization.py"
+      - "quantage/rydberg_contract.py"
       - "lean-toolchain"
       - "lakefile.toml"
       - "lake-manifest.json"

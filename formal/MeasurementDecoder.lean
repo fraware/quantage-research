@@ -56,17 +56,17 @@ private theorem attach_sound {Site : Type u} (site : Site)
 missing characters and any nonbinary character. Site validity is separate:
 this function does not certify that identifiers are unique or hardware order
 is correct. -/
-def decode {Site : Type u} (sites : List Site) : List Char → Option (Outcome Site) :=
-  List.rec (motive := fun _ => List Char → Option (Outcome Site))
-    (fun chars =>
-      match chars with
-      | [] => some []
-      | _ :: _ => none)
-    (fun site _rest next chars =>
-      match chars with
-      | [] => none
-      | c :: cs => attach site (parseBit c) (next cs))
-    sites
+def decode {Site : Type u} (sites : List Site) (chars : List Char) : Option (Outcome Site) :=
+  match sites with
+  | [] =>
+    match chars with
+    | [] => some []
+    | _ :: _ => none
+  | site :: rest =>
+    match chars with
+    | [] => none
+    | c :: cs => attach site (parseBit c) (decode rest cs)
+termination_by structural sites
 
 def encodeBits {Site : Type u} (rows : Outcome Site) : List Char :=
   rows.map (fun row => encodeBit row.2)

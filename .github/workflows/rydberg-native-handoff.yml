@@ -6,6 +6,8 @@ on:
       - ".github/workflows/rydberg-native-handoff.yml"
       - "quantage/rydberg_*.py"
       - "tests/test_rydberg_handoff.py"
+      - "tests/test_rydberg_prototype.py"
+      - "runs/20261130-p2-ryd-02-prototype/development/**"
       - "requirements-rydberg-local.txt"
   push:
     branches: [main]
@@ -13,6 +15,8 @@ on:
       - ".github/workflows/rydberg-native-handoff.yml"
       - "quantage/rydberg_*.py"
       - "tests/test_rydberg_handoff.py"
+      - "tests/test_rydberg_prototype.py"
+      - "runs/20261130-p2-ryd-02-prototype/development/**"
       - "requirements-rydberg-local.txt"
   workflow_dispatch:
 

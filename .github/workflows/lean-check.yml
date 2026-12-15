@@ -78,3 +78,13 @@ jobs:
         run: |
           python3 --version
           python3 -m unittest discover -s tests -p test_rydberg_normalization.py -v
+      - name: Compile histogram representation theorems and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true -o "$RUNNER_TEMP/HistogramRepresentation.olean" formal/HistogramRepresentation.lean' \
+            | tee "$RUNNER_TEMP/histogram-representation.txt"
+          for theorem in expanded_weight expanded_length expand_correct insert_count_weight insert_count_shots aggregate_correct aggregate_expand_correct; do
+            grep -Fx "'QuantAge.HistogramRepresentation.$theorem' does not depend on any axioms" \
+              "$RUNNER_TEMP/histogram-representation.txt"
+          done

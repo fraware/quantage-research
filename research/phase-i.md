@@ -12,3 +12,7 @@ Le [mode de reproduction](../qualification/README.md) décrit le contrat, le mod
 ## Décision
 
 Le contrôle local est exécutable. Une preuve sur les entrées typées et des comparaisons sur le simulateur ne démontrent ni la correction générale d'un logiciel tiers ni l'efficacité d'un agent. La vérification utilise plusieurs calculs mais ne constitue pas une revue humaine indépendante. La suite exige toujours une définition des contrôles natifs applicables, des annotations indépendantes, une analyse de puissance et un accord prospectif. C23 reste réservé et C28 clos.
+
+## Contrôle du descripteur
+
+Lors du [premier contrôle de configuration](https://github.com/fraware/quantage-research/actions/runs/51120888031), le rejeu s'est arrêté sur l'empreinte du dispositif. La conversion intermédiaire du journal avait transformé min_atom_distance de 0.0 en 0. La correction recalcule la référence en lisant directement le JSON Pulser du premier rejeu complet avec le même encodeur Python. Le test exige toujours une égalité stricte du descripteur et le rejet d'un niveau de Rydberg modifié.

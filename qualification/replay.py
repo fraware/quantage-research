@@ -30,7 +30,7 @@ def check_schedule(sequence, order, names, targets):
     """Check the emitted operation stream against an independent pulse prescription."""
     # Pinned from the first passing full scan, not inferred from the candidate.
     require(sha256(encode(sequence["device"])).hexdigest() ==
-            "2d6ddc29c760d1eb6534385c6470939344c38ec9b8edf7e1b977dd3a3038531a",
+            "06f2a206aea512359500626dd98c0b2ef72a38505e23646b82d8345509caf94f",
             "unexpected device configuration")
     require(sequence["version"] == "1" and sequence["pulser_version"] == "1.9.0"
             and sequence["variables"] == {}, "unexpected sequence schema")

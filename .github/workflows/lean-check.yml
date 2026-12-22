@@ -98,3 +98,13 @@ jobs:
             grep -Fx "'QuantAge.MeasurementDecoder.$theorem' does not depend on any axioms" \
               "$RUNNER_TEMP/measurement-decoder.txt"
           done
+      - name: Check typed measurements and compare Lean with production Python
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true -o "$RUNNER_TEMP/CheckedMeasurement.olean" formal/CheckedMeasurement.lean' \
+            | tee "$RUNNER_TEMP/checked.txt"
+          for theorem in decoded_invariants accepted_bounds; do
+            grep -Fx "'QuantAge.CheckedMeasurement.$theorem' does not depend on any axioms" "$RUNNER_TEMP/checked.txt"
+          done
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; python3 -m formal.compare_measurements'

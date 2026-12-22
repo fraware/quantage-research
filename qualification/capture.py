@@ -65,7 +65,9 @@ def capture(root, destination):
                        versions={p: version(p) for p in ("pulser", "pulser-simulation", "qutip")},
                        scans=[scan(directory, n, fixture) for n in range(1, 5)])
         destination.write_bytes(encode(payload))
-        print("Capture SHA256", sha256(destination.read_bytes()).hexdigest())
+        digest = sha256(encode(payload)).hexdigest()
+        destination.with_suffix(".sha256").write_text(digest + "\n")
+        print("Capture SHA256", digest)
 
 
 if __name__ == "__main__":

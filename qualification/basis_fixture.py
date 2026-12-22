@@ -1,5 +1,6 @@
 """Trusted scan module for the pinned local runner. No candidate code."""
 import json
+import operator
 from itertools import permutations
 from math import pi
 
@@ -20,14 +21,14 @@ def build_sequence(*, device, n, index):
         seq.add(Pulse.ConstantPulse(100, 10 * pi if targets else 0.0, 0.0, 0.0), "local")
     seq.measure("ground-rydberg")
     print("BUILT", json.dumps({
-        "index": index, "order": list(seq.register.qubits), "duration": seq.get_duration(),
+        "index": index, "order": list(seq.register.qubits), "duration": operator.index(seq.get_duration()),
         "sequence": seq.to_abstract_repr(),
     }))
     return seq
 
 
 def compute_observable(counts):
-    histogram = {bits: int(k) for bits, k in counts.items()}
+    histogram = {bits: operator.index(k) for bits, k in counts.items()}
     if histogram != counts:
         raise ValueError("nonintegral counts")
     print("COUNTS", json.dumps(histogram, sort_keys=True))

@@ -131,3 +131,15 @@ jobs:
           python -m pip freeze > evidence/requirements.txt
           python -m qualification.capture toolkit evidence/capture.json
           python -c 'import json; print(json.loads(open("evidence/capture.json").read())["scans"][1]["rows"][3])'
+      - name: Replay captured histograms and challenge the verifier
+        run: |
+          set -euo pipefail
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; python -m qualification.replay evidence/capture.json "$(cat evidence/capture.sha256)" evidence/replay.json'
+          python -m qualification.challenges evidence/capture.json
+          (cd evidence && sha256sum capture.json replay.json requirements.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-i-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

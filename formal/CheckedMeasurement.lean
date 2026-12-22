@@ -73,6 +73,8 @@ theorem accepted_bounds (sites : List String) (obs : Observable String) (raw : R
     ValidRegister sites ∧ sites.length ≤ 4 ∧ ValidObservable sites obs ∧
       0 < p.2 ∧ p.1 ≤ p.2 := by
   unfold estimate at h
+  cases (inferInstance : Decidable (sites ≠ [] ∧ sites.Nodup ∧ sites.length ≤ 4 ∧
+      ValidObservable sites obs ∧ 0 < shotTotal raw)) with
   | isTrue checks =>
     rw [if_pos checks] at h
     obtain ⟨ne, nd, small, valid, positive⟩ := checks

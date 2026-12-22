@@ -28,6 +28,12 @@ def requests(names):
 
 def check_schedule(sequence, order, names, targets):
     """Check the emitted operation stream against an independent pulse prescription."""
+    # Pinned from the first passing full scan, not inferred from the candidate.
+    require(sha256(encode(sequence["device"])).hexdigest() ==
+            "2d6ddc29c760d1eb6534385c6470939344c38ec9b8edf7e1b977dd3a3038531a",
+            "unexpected device configuration")
+    require(sequence["version"] == "1" and sequence["pulser_version"] == "1.9.0"
+            and sequence["variables"] == {}, "unexpected sequence schema")
     expected = [{"name": s, "x": names.index(s) * 100, "y": 0} for s in order]
     require(sequence["register"] == expected, "register mismatch")
     require(sequence["measurement"] == "ground-rydberg" and
@@ -40,6 +46,7 @@ def check_schedule(sequence, order, names, targets):
         require(target["op"] == "target" and target["target"] == order.index(site)
                 and target["channel"] == "local", "wrong pulse target")
         require(pulse["op"] == "pulse" and pulse["channel"] == "local"
+                and pulse["protocol"] == "min-delay"
                 and pulse["phase"] == pulse["post_phase_shift"] == 0, "pulse phase")
         for field, value in (("amplitude", 10*pi if targets else 0), ("detuning", 0)):
             wave = pulse[field]
@@ -125,6 +132,8 @@ def verify(payload):
 if __name__ == "__main__":
     data = Path(sys.argv[1]).read_bytes()
     require(sha256(data).hexdigest() == sys.argv[2], "capture digest mismatch")
-    report = verify(json.loads(data))
+    payload = json.loads(data)
+    require(encode(payload) == data, "noncanonical capture or duplicate keys")
+    report = verify(payload)
     Path(sys.argv[3]).write_bytes(report)
     print("Replay SHA256", sha256(report).hexdigest())

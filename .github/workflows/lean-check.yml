@@ -130,7 +130,6 @@ jobs:
           mkdir evidence
           python -m pip freeze > evidence/requirements.txt
           python -m qualification.capture toolkit evidence/capture.json
-          python -c 'import json; print(json.loads(open("evidence/capture.json").read())["scans"][1]["rows"][3])'
       - name: Replay captured histograms and challenge the verifier
         run: |
           set -euo pipefail

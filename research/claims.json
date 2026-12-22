@@ -521,5 +521,18 @@
     ],
     "verification_report": "research/roadmap-2027-v1.md",
     "limitations": "CI de développement, sans revue indépendante. Deux préparations idéales seulement. Ni preuve universelle, ni performance agentique, ni matériel."
+  },
+  {
+    "id": "P2-RYD-PHASE-I",
+    "status": "verified",
+    "statement": "Sur le premier rejeu complet, les 442 histogrammes natifs des préparations de base à un à quatre sites donnent 4 596 comparaisons concordantes entre le modèle Lean, Python et le calcul par tir.",
+    "evidence": [
+      "qualification/capture.py",
+      "qualification/replay.py",
+      "formal/CheckedMeasurement.lean",
+      "qualification/README.md"
+    ],
+    "verification_report": "research/phase-i.md",
+    "limitations": "Observation finie sur MockDevice sans bruit. Versions et journaux historiques dans le rapport. Pas de preuve de raffinement Python ou du simulateur, de revue indépendante ou de résultat agentique."
   }
 ]

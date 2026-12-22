@@ -46,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Relier la capture native aux comptes Lean et Python sur un artefact figé. Étendre les contrôles de permutation avant revue indépendante et décision pilote.",
+    "next_action": "Phase I locale documentée dans research/phase-i.md. Définir les contrôles natifs applicables et organiser la revue indépendante avant toute décision pilote.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",

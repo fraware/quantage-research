@@ -45,6 +45,7 @@ def scan(directory, n, fixture):
 def sources():
     paths = ["qualification/basis_fixture.py", "qualification/capture.py",
              "qualification/replay.py", "qualification/native_order.py",
+             "qualification/challenges.py", ".github/workflows/lean-check.yml",
              "quantage/rydberg_contract.py", "lean-toolchain"]
     paths += [str(p) for p in sorted(Path("formal").glob("*.lean"))]
     return {p: sha256(Path(p).read_bytes()).hexdigest() for p in paths}

@@ -1,6 +1,6 @@
 # QuantAge — point du 22 décembre 2026
 
-[Feuille de route v1, preuves et limites](roadmap-2027-v1.md). C19/H19 reste négatif. Les contrôles locaux de mesure avancent sur le fork. La prochaine étape relie le registre et les comptes observés à l'évaluation formelle. L'efficacité agentique reste ouverte. C23 bloqué, C28 clos, aucun essai confirmatoire autorisé.
+[Feuille de route v1, preuves et limites](roadmap-2027-v1.md). C19/H19 reste négatif. Les contrôles locaux de mesure avancent sur le fork. La [phase I](phase-i.md) relie le registre et les comptes natifs au modèle formel dans le profil local de diagnostic. La prochaine décision concerne le protocole indépendant de faisabilité. L'efficacité agentique reste ouverte. C23 bloqué, C28 clos, aucun essai confirmatoire autorisé.
 
 ## Instantané du 30 novembre 2026
 

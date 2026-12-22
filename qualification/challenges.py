@@ -22,7 +22,7 @@ def challenges(payload):
         ("invalid key", dict(row, counts={"01": 256, "xx": 0}), record),
         ("Boolean count", dict(row, counts={"01": 255, "00": True}), record),
     ]
-    for name in ("target", "pulse", "register", "basis"):
+    for name in ("target", "pulse", "register", "basis", "device", "protocol"):
         seq = json.loads(row["sequence"])
         if name == "target":
             seq["operations"][0]["target"] = 0
@@ -30,6 +30,10 @@ def challenges(payload):
             seq["operations"][1]["amplitude"]["duration"] += 4
         elif name == "register":
             seq["register"][0]["x"] += 1
+        elif name == "device":
+            seq["device"]["rydberg_level"] += 1
+        elif name == "protocol":
+            seq["operations"][1]["protocol"] = "no-delay"
         else:
             seq["measurement"] = "digital"
         checks.append((name, dict(row, sequence=json.dumps(seq)), record))
@@ -55,8 +59,8 @@ def challenges(payload):
         except ValueError:
             continue
         raise AssertionError(f"undetected {label}")
-    require(len(checks) == 11, "challenge count")
-    print("All 15 negative controls rejected")
+    require(len(checks) == 13, "challenge count")
+    print("All 17 negative controls rejected")
 
 
 if __name__ == "__main__":

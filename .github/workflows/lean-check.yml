@@ -104,7 +104,7 @@ jobs:
           set -euo pipefail
           lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true -o "$RUNNER_TEMP/CheckedMeasurement.olean" formal/CheckedMeasurement.lean' \
             | tee "$RUNNER_TEMP/checked.txt"
-          for theorem in decoded_invariants accepted_bounds; do
+          for theorem in decoded_invariants accepted_bounds decode_all_complete reencode_exact compressed_eq_shots estimate_iff_shots; do
             grep -Fx "'QuantAge.CheckedMeasurement.$theorem' does not depend on any axioms" "$RUNNER_TEMP/checked.txt"
           done
           lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; python3 -m formal.compare_measurements'

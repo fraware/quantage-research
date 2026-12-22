@@ -23,6 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m scripts.check
+          python -m unittest qualification.test_design qualification.test_paired
+          python -m qualification.design
           for suite in core contracts runner repair_model repair_language routing rydberg_normalization; do
             test -s "tests/test_${suite}.py"
             python -m unittest discover -s tests -p "test_${suite}.py"
@@ -35,6 +37,6 @@ jobs:
           persist-credentials: false
       - name: Run trusted two-site controls without cloud or noise
         run: |
-          python -m pip install pulser==1.9.0
+          python -m pip install pulser==1.9.0 qutip==5.3.1
           python -m pip freeze
           python -m qualification.native_order toolkit

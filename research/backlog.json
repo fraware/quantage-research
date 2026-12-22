@@ -22,7 +22,10 @@
       "C27",
       "C28"
     ],
-    "active_cycle": "C23"
+    "active_cycle": null,
+    "blocked_cycles": [
+      "C23"
+    ]
   },
   {
     "id": "chemistry",
@@ -43,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "P2-RYD-02 a qualifié le prototype local. Prochaine question : établir une règle native locale et un chemin commun d’export/observable, puis organiser l’annotation indépendante et le pilote prospectif.",
+    "next_action": "Relier la capture native aux comptes Lean et Python sur un artefact figé. Étendre les contrôles de permutation avant revue indépendante et décision pilote.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
@@ -146,6 +149,6 @@
       "C14",
       "C23"
     ],
-    "active_cycle": "C23"
+    "active_cycle": null
   }
 ]

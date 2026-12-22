@@ -1,4 +1,8 @@
-# QuantAge — état de recherche au 30 novembre 2026
+# QuantAge — point du 22 décembre 2026
+
+[Feuille de route v1, preuves et limites](roadmap-2027-v1.md). C19/H19 reste négatif. Les contrôles locaux de mesure avancent sur le fork. La prochaine étape relie le registre et les comptes observés à l'évaluation formelle. L'efficacité agentique reste ouverte. C23 bloqué, C28 clos, aucun essai confirmatoire autorisé.
+
+## Instantané du 30 novembre 2026
 
 Mission active : une contribution scientifique nouvelle, vérifiée et reproductible sur les agents de formulation et de sélection de solveurs. L’objectif global reste ouvert. Article de travail compilé, sans déclaration de nouveauté mondiale ni de maturité de soumission. Historique détaillé conservé dans research/archive/state-before-c26-20261116.md et dans les cycles immuables.
 

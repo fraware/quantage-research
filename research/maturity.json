@@ -88,5 +88,7 @@
       "gap": "Nearest works overlap with the broad workflow; the narrower question lacks independent novelty/protocol review, predeclared primary threshold and any new agent experiment."
     }
   ],
-  "next_priority": "Clause-grounded verifier and stronger practical baseline on new groups, with independent annotation/review after resources restored; C11/C14 become development for new method."
+  "next_priority": "Audit de la chaîne de mesure, qualification du contrôle natif, revue indépendante du protocole et de la nouveauté. Critères détaillés conservés à leur date initiale.",
+  "checkpoint": "research/roadmap-2027-v1.md",
+  "checkpoint_on": "2026-12-22"
 }

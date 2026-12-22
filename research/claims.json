@@ -509,5 +509,17 @@
     ],
     "verification_report": "runs/20261130-p2-ryd-02-prototype/lean.json",
     "limitations": "Théorème sur entiers naturels. Le lien entre lignes Lean, bits Pulser, parseur, Python et calibration n'est pas un théorème de cette preuve."
+  },
+  {
+    "id": "P2-RYD-LOCAL-ORDER-V1",
+    "status": "verified",
+    "statement": "Sur le contrôle local à cible z, les deux ordres (z,a) puis (a,z) donnent respectivement 256 fois 10 et 256 fois 01.",
+    "evidence": [
+      "qualification/order_fixture.py",
+      "qualification/native_order.py",
+      "research/native-order-v1.json"
+    ],
+    "verification_report": "research/roadmap-2027-v1.md",
+    "limitations": "CI de développement, sans revue indépendante. Deux préparations idéales seulement. Ni preuve universelle, ni performance agentique, ni matériel."
   }
 ]

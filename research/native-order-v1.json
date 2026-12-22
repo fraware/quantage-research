@@ -1,0 +1,20 @@
+{
+  "scope": "Trusted local development control, not an efficacy study",
+  "source_head": "68da65c329a139819aedb60bdcc719440807780d",
+  "job": "https://github.com/fraware/quantage-research/actions/runs/51117100956/job/157852575916",
+  "toolkit": "pasqal-io/agent-marketplace@ee644ccf3cd2d854a354695291efc5228b4b4ccb",
+  "versions": {"pulser": "1.9.0", "qutip": "5.3.1"},
+  "command": "python -m qualification.native_order toolkit",
+  "device": "MockDevice",
+  "backend": "QutipBackendV2",
+  "seed": null,
+  "target": "z",
+  "observations": [
+    {"order": ["z", "a"], "counts": {"10": 256}, "first_bit": 1},
+    {"order": ["a", "z"], "counts": {"01": 256}, "first_bit": 0}
+  ],
+  "retention_go": false,
+  "noise_comparison": false,
+  "gates_hardware": false,
+  "limitations": "Hand-transcribed CI observations. Sampling is unseeded. Only the two tested orders, fixture and versions are covered. No independent review."
+}

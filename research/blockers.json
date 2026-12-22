@@ -24,10 +24,10 @@
   },
   {
     "id": "latex_pdf",
-    "status": "blocked",
-    "observed": "pdflatex, latexmk et tectonic absents du PATH.",
-    "consequence": "Source LaTeX synchronisée et relue, compilation et PDF non vérifiés.",
-    "resume_when": "Distribution LaTeX disponible; aucune installation effectuée."
+    "status": "resolved",
+    "observed": "Compilation Tectonic enregistrée dans research/c28-pdf-build.json et révision dans runs/20261130-paper-revision/summary.md.",
+    "consequence": "PDF historique disponible. Maturité scientifique distincte.",
+    "resume_when": "Recompiler après modification du manuscrit."
   },
   {
     "id": "learned_policy",
@@ -60,8 +60,8 @@
   {
     "id": "phase2_rydberg_gate",
     "status": "blocked",
-    "observed": "P2-RYD-00 a identifié des workflows Pasqal/neutral-atom proches. Le reviewer indépendant a échoué avant lecture avec 400 The requested model is not supported; l'auto-revue n'est pas indépendante.",
-    "consequence": "Aucune implémentation ni génération/pilote Phase 2; nouveauté du sous-angle non établie et critères primaires/puissance non gelés.",
+    "observed": "P2-RYD-02 a qualifié le prototype. Contrôle local de deux ordres dans research/native-order-v1.json.",
+    "consequence": "Pilote agentique et comparaison confirmatoire bloqués. Généralisation, nouveauté et puissance restent à établir.",
     "resume_when": "Revue bibliographique et protocole indépendants, métrique primaire et effet minimal justifiés, annotations séparées et cas scorés distincts des sondes C13."
   }
 ]

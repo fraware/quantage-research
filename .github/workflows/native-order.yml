@@ -5,6 +5,12 @@ on:
       - ".github/workflows/native-order.yml"
       - "qualification/**"
       - "quantage/rydberg_contract.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/native-order.yml"
+      - "qualification/**"
+      - "quantage/rydberg_contract.py"
   workflow_dispatch:
 permissions:
   contents: read

@@ -36,3 +36,9 @@ Python local 3.12.16, NumPy 2.3.5, SciPy 1.17.0. Pour la simulation, suivre le [
     python -m phase7.test_contract after
     mkdir -p evidence
     python -m phase7.native after evidence
+
+## Diagnostic exploratoire après sélection
+
+Les [données du premier calcul natif](native.npz.b64) reprennent le fichier native.npz de l'artefact 17706831381 en base64, accompagné de [ses versions](packages.txt). Les lignes suivent les impulsions 127 puis 54. Les colonnes correspondent aux entiers de 0 à 4095 en binaire sur douze chiffres, bit de poids fort en premier. La commande python -m phase7.ablation vérifie l'empreinte, convertit les probabilités flottantes enregistrées en masses entières de même dénominateur, puis recalcule les six valeurs de population et les six valeurs échantillonnées par arithmétique rationnelle. L'accord absolu est meilleur que 10⁻¹². Cette exactitude concerne les données enregistrées. L'intégration de Schrödinger reste numérique.
+
+Le [retrait d'un terme à la fois](ablation.json) localise l'inversion sur cette paire. La contribution des variances de site vaut 0,070105 et 0,862965. Omettre seulement le décalage nul donne 0,060612 et 0,049016, ce qui rétablit le classement spatial. Omettre seulement le second antipode laisse le classement périodique inchangé. Le même diagnostic vaut sur le premier lot de tirs. Ce contraste choisi après observation ne prouve ni équivalence des autres termes ni validité d'une correction générale. Les facteurs de normalisation sur la superposition des deux damiers valent 48, 9 et 13 respectivement. Minimiser un moins le facteur de structure normalisé conserve donc la préférence observée dans chaque convention.

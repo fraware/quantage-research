@@ -39,6 +39,8 @@ jobs:
           diff runs/20261223-phase-vii/labelled.json evidence/labelled.json
           diff runs/20261223-phase-vii/audit.json evidence/completion-audit.json
           python -m phase7.dummy > evidence/separations.json
+          python -m phase7.ablation > evidence/ablation.json
+          diff runs/20261223-phase-vii/ablation.json evidence/ablation.json
           python -m phase7.native after evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

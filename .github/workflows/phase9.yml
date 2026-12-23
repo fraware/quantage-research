@@ -32,8 +32,8 @@ jobs:
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done
           exitcode=0
-          for file in Rectangle SixSite; do
-            lean "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt" || exitcode=1
+          for file in Rectangle RectangleCount SixSite; do
+            lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt" || exitcode=1
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exitcode=1; fi
           done
           exit "$exitcode"

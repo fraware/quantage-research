@@ -46,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Réduire la réserve de 3h, certifier les rectangles et tester de nouvelles équations sans corrections visibles. Arbitrer la convention AFM. Pilote externe figé, garde indépendante requise. C23 reste réservé.",
+    "next_action": "Étudier les coupes mixtes sur les résidus frontières, formaliser la réserve périodique et le cas à sept, mesurer la cohérence par une base supplémentaire et tester le compilateur sous garde indépendante. Préserver C23.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
@@ -58,7 +58,8 @@
       "P5-01",
       "P6-01",
       "P7-01",
-      "P8-01"
+      "P8-01",
+      "P9-01"
     ],
     "blocked_cycles": [
       "P2-RYD-00",

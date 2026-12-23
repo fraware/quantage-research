@@ -865,5 +865,73 @@
     ],
     "verification_report": "runs/20261223-phase-viii/summary.md",
     "limitations": "Diagnostic MWIS construit après sélection. Sans historique des corrections ni étiquetage indépendant."
+  },
+  {
+    "id": "P9-LEAN",
+    "status": "verified",
+    "statement": "Lean établit la condition nécessaire et suffisante aq ≤ 2^h pour les rectangles et 21+6b ≤ 2^h avec 22+6b ≠ 2^h pour R(6,b).",
+    "evidence": [
+      "formal/Rectangle.lean",
+      "formal/RectangleCount.lean",
+      "formal/SixSite.lean",
+      ".github/workflows/phase9.yml"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Modèle de décision étiqueté. Aucune extraction exécutable certifiée."
+  },
+  {
+    "id": "P9-WIDTH",
+    "status": "verified",
+    "statement": "Pour h ≥ 32, la perte de largeur vis-à-vis du comptage vaut au plus h−7.",
+    "evidence": [
+      "phase9/FRONTIER.md",
+      "phase9/frontier.py",
+      "phase9/test_frontier.py",
+      "runs/20261223-phase-ix/frontier.json"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Preuve écrite avec deux vérifications entières finies, hors Lean. Égalité universelle ouverte."
+  },
+  {
+    "id": "P9-SEVEN",
+    "status": "verified",
+    "statement": "Au premier budget dyadique P couvrant 28+7b, R(7,b) exige un test de plus exactement si b=0 ou 28+7b=P−1.",
+    "evidence": [
+      "phase9/SEVEN.md",
+      "phase9/test_seven.py"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Preuve écrite et tests finis, hors Lean."
+  },
+  {
+    "id": "P9-AFM",
+    "status": "verified",
+    "statement": "Sur 72 blocs, le score périodique obtient 1,25 point de masse en plus et 1,96 point de fidélité cohérente en moins que le signé.",
+    "evidence": [
+      "phase9/campaign.py",
+      "phase9/native.py",
+      "phase9/audit.py",
+      "runs/20261223-phase-ix/protocol.md",
+      "runs/20261223-phase-ix/analysis.json",
+      "runs/20261223-phase-ix/choices.json",
+      "runs/20261223-phase-ix/campaign9.npz",
+      "runs/20261223-phase-ix/amplitudes.npz",
+      "runs/20261223-phase-ix/outcomes.json"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Huit graines partagées. Intervalles descriptifs incluant zéro. Simulations à huit sites, sans conclusion matérielle."
+  },
+  {
+    "id": "P9-EXTRACT",
+    "status": "verified",
+    "statement": "Le compilateur identifie un extrémum sur cinq notebooks et retrouve la divergence MWIS connue. Le champ QUBO concorde sur dix paires.",
+    "evidence": [
+      "phase9/SEMANTIC.md",
+      "phase9/semantic.py",
+      "phase9/test_semantic.py",
+      "runs/20261223-phase-ix/semantic.json"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Grammaire limitée et corpus apparenté. Analyse de médiane postérieure, sans décision sur la correction."
   }
 ]

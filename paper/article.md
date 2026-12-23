@@ -138,6 +138,14 @@ Sur quatre autres notebooks sélectionnés avant lecture des cellules, la gramma
 
 Enfin la [construction générale](../phase8/GROWTH.md) suffit dès que T(a)+ab+3ah ≤ 2^h. Elle limite la perte par rapport à la largeur de comptage à 3h sites. La [formalisation](../phase8/FORMAL.md) réduit cette garantie au théorème des rectangles de [Chang et Hwang](https://doi.org/10.1137/0602005) et établit directement le cas à cinq. À six sites universels, la preuve écrite donne comme seules exceptions b = (4^j−22)/6 pour j entier au moins trois. La valeur de la largeur maximale à toute profondeur reste ouverte.
 
+## La masse des damiers ne détermine pas leur cohérence
+
+La [phase IX](../runs/20261223-phase-ix/summary.md) compare les trois conventions sur trois géométries de huit sites et trois conditions de lecture et de commande. Pour deux amplitudes α et β, la masse vaut |α|²+|β|² et la fidélité à la superposition de phase nulle vaut |α+β|²/2. Les données de lecture dans une seule base laissent le terme d’interférence indéterminé. Sur le rectangle, une réflexion du registre préserve l’évolution et échange les deux damiers. Sur le carré privé d’un coin, le score périodique donne en moyenne 47,48 % de masse et 7,20 % de fidélité contre 46,59 % et 12,91 % pour le score signé. Sur l’ensemble des géométries, les intervalles appariés des deux écarts incluent zéro. Une spécification de préparation doit expliciter la phase visée et les mesures capables de la contrôler.
+
+La [formalisation du théorème des rectangles](../phase9/RECTANGLE.md) ferme la preuve Lean de la borne 3h et la classification à six sites est désormais vérifiée. Une [réserve périodique](../phase9/FRONTIER.md) réduit la borne à h−7 dès h=32 sur papier. Le [cas à sept](../phase9/SEVEN.md) montre comment un sous-problème impossible peut invalider une première coupe compatible avec le comptage. L’égalité générale reste ouverte.
+
+La [représentation commune](../phase9/SEMANTIC.md) compare des paires d’indices munies de multiplicités, une puissance radiale, un facteur et une réduction. Sur cinq notebooks publics, elle retrouve un extrémum déjà étudié et s’abstient quatre fois. Le champ d’interaction QUBO concorde sur dix paires. L’écart entre médiane de la matrice et médiane des termes positifs, identifié après inspection, demande une décision sur le domaine physique.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

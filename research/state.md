@@ -1,3 +1,7 @@
+# QuantAge — cible physique et largeur des arbres
+
+[Phase IX](../runs/20261223-phase-ix/summary.md). Rectangles et classification à six certifiés en Lean. Borne h−7 pour h≥32 et classification à sept sur papier. Le classement moyen dépend de la cohérence recherchée. Quatre abstentions sur cinq pour les extrémums. Prochaine étape sur les coupes mixtes, la mesure de phase et le transfert indépendant. C23 réservé.
+
 # QuantAge — profondeur et effet du choix de mesure
 
 [Phase VIII](../runs/20261223-phase-viii/summary.md). Perte de largeur au plus 3h. Classification à cinq prouvée en Lean et à six sur papier. Les trois conventions changent les distributions finales. Le code périodique obtient la meilleure moyenne sur douze blocs. Quatre abstentions en transfert, une piste MWIS confirmée après analyse. Garde externe en attente, C23 réservé.

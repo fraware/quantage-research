@@ -1,0 +1,5 @@
+{
+  "status": "complete",
+  "question": "Le classement des observables persiste-t-il selon la géométrie, le bruit et la cible physique ?",
+  "next_action": "Étudier les coupes mixtes sur les résidus frontières, formaliser la réserve périodique et le cas à sept, mesurer la cohérence par une base supplémentaire et tester le compilateur sous garde indépendante. Préserver C23."
+}

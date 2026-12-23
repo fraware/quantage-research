@@ -9,7 +9,7 @@ from phase9.campaign import (GEOMETRIES, GAIN, RUN, geometry, run, select, simul
 def independent(state,coords):
     """Use labelled word strings and an explicit normalized target vector."""
     words = [format(i,"08b") for i in range(256)]
-    target = np.array([all((int(word[i])+x+y)%2==int(word[0])^((sum(coords[0]))%2)
+    target = np.array([all((int(word[i])+x+y)%2==(int(word[0])^(sum(coords[0])%2))
                            for i,(x,y) in enumerate(coords)) for word in words])
     if target.sum()!=2:
         raise ValueError("checkerboard degeneracy")

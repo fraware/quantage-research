@@ -661,5 +661,65 @@
     ],
     "verification_report": "runs/20261223-phase-v/summary.md",
     "limitations": "Fragment Python borné, environnement de confiance et ordres connus. Simulation locale, sans conclusion matérielle."
+  },
+  {
+    "id": "P6-ROOTS",
+    "status": "verified",
+    "statement": "Tous les seuils de capacité jusqu’à la profondeur 30 sont atteints et la plage de profondeur exacte s’étend à 65 532 sites.",
+    "evidence": [
+      "phase6/search.py",
+      "phase6/check.py",
+      "runs/20261223-phase-vi/roots.json",
+      "phase6/CAPACITY.md"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Calcul par classes. Les grands témoins sont hors noyau. La suffisance universelle reste ouverte."
+  },
+  {
+    "id": "P6-RESIDUAL",
+    "status": "verified",
+    "statement": "Un résidu réalisable de 31 hypothèses exige six questions avec étiquette auxiliaire protégée et cinq avec tests classiques.",
+    "evidence": [
+      "phase6/separation.py",
+      "runs/20261223-phase-vi/separation.json",
+      "phase6/SEPARATION.md"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Après seize réponses négatives. Pas de séparation initiale démontrée."
+  },
+  {
+    "id": "P6-LEAN",
+    "status": "verified",
+    "statement": "La construction par doublement ajoute deux questions. Le témoin concret à quatorze sites identifie les 105 supports en sept questions au pire.",
+    "evidence": [
+      "formal/Constructive.lean",
+      "formal/Witness.lean",
+      "phase6/export.py"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Conjonctions déterministes. Génération Python non prouvée de bout en bout."
+  },
+  {
+    "id": "P6-AFM",
+    "status": "verified",
+    "statement": "Dans le tutoriel épinglé, le calcul périodique et deux lectures de la formule spatiale inversent le classement de deux préparations.",
+    "evidence": [
+      "phase6/current.py",
+      "phase6/CURRENT.md",
+      "runs/20261223-phase-vi/science.jsonl"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "États mathématiques, accès expérimental non démontré. Intention non arbitrée."
+  },
+  {
+    "id": "P6-PREFIX",
+    "status": "hypothesis",
+    "statement": "Pour N assez grand, un préfixe de longueur plancher de 0,52 log₂ N respecte les capacités de comptage sur les résidus frontières.",
+    "evidence": [
+      "phase6/CAPACITY.md",
+      "phase6/test_capacity.py"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Argument écrit exploratoire, seuil non effectif. La complétion des arbres demeure ouverte."
   }
 ]

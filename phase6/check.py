@@ -71,7 +71,7 @@ def verify(plan, width, depth, cache):
     return walk((1,),(width,),depth)
 
 
-def audit(limit=28):
+def audit(limit=30):
     cache = {}
     reports = {}
     last = 1

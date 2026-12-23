@@ -118,6 +118,12 @@ Pour n sites et des supports de taille un ou deux, un chemin d’accord doit ide
 
 Les [arbres et leur prolongement par blocs](../phase5/README.md) atteignent la borne récursive jusqu’à 2 044 sites. La récurrence exacte de décision demeure potentiellement exponentielle en général. Cette analyse concerne l’accès par interrogations. Lorsque le code est disponible, un [analyseur restreint](../phase5/STRUCTURE.md) retrouve directement les sites des deux callbacks étudiés. Sur les 442 histogrammes simulés du premier, ses valeurs concordent avec les observations. La [comparaison avec des experts](../phase5/TRIAL.md) attend des dossiers inédits sous garde indépendante.
 
+## Capacité et observables connexes
+
+Les [certificats comprimés](../runs/20261223-phase-vi/summary.md) atteignent la capacité de comptage récursive à chaque profondeur jusqu’à 30. Le doublement étend la plage exacte à 65 532 sites. Lean vérifie le doublement, les invariants d’adjacence et un témoin concret à quatorze sites. Les grands arbres sont vérifiés en Python. Dans le problème classique, les singletons se codent par une étiquette auxiliaire qu’il faut interdire de tester. La [différence](../phase6/SEPARATION.md) coûte une question sur un résidu à 31 hypothèses. La preuve générale de suffisance reste ouverte.
+
+Dans le [tutoriel antiferromagnétique](../phase6/CURRENT.md), la formule par déplacement spatial exclut les variances locales. Le calcul périodique les inclut. Sur deux préparations, les conventions inversent le classement. Le contraste entre deux superpositions orthogonales conduit à une autre limite. Les observations diagonales ne suffisent pas à certifier la phase relative. Une [mesure de parité complémentaire](../phase6/FIDELITY.md) donne une borne de fidélité sous des hypothèses explicites. Aucune atteignabilité expérimentale ni décision externe sur la convention retenue ne se déduit de ces calculs.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

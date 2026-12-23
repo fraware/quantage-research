@@ -9,6 +9,23 @@ on:
 permissions:
   contents: read
 jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Regenerate and independently verify compressed decisions
+        run: |
+          set -euo pipefail
+          python -m phase6.separation > "$RUNNER_TEMP/separation.json"
+          cmp "$RUNNER_TEMP/separation.json" runs/20261223-phase-vi/separation.json
+          python -m phase6.check > "$RUNNER_TEMP/roots.json"
+          cmp "$RUNNER_TEMP/roots.json" runs/20261223-phase-vi/roots.json
   replay:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -84,6 +101,7 @@ jobs:
           python -m pip freeze > evidence/packages.txt
           python -m phase6.science pulser_v111 | tee evidence/science.log
           python -m phase6.current after | tee evidence/measure.log
+          cat evidence/science.log evidence/measure.log | cmp - runs/20261223-phase-vi/science.jsonl
           python -m qualification.native_order toolkit | tee evidence/native.log
           for rev in before after; do
             PYTHONPATH="$rev/pulser-core:$rev/pulser-simulation" python -m phase2.collect pulser "$rev" "evidence/$rev.json"

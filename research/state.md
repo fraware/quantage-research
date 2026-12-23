@@ -1,3 +1,7 @@
+# QuantAge — capacité et conventions de mesure
+
+[Phase VI](../runs/20261223-phase-vi/summary.md). Profondeur exacte jusqu’à 65 532 sites. L’obstruction sur résidus généraux laisse ouverte la suffisance aux seuils initiaux. Divergence spatiale et périodique reproduite sous QuTiP. Aucune décision sur la convention souhaitée. Pilote inchangé en attente de garde indépendante. C23 reste réservé.
+
 # QuantAge — profondeur adaptative et lecture du code
 
 [Phase V](../runs/20261223-phase-v/summary.md). Profondeur exacte jusqu’à 2 044 sites. Au-delà, écart d’au plus une question pour toute largeur, récurrence exacte potentiellement coûteuse. Deux callbacks Pulser reconnus. Le [pilote](../phase5/TRIAL.md) attend un dépositaire extérieur. C23 reste réservé.

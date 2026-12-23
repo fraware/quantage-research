@@ -7,6 +7,9 @@ on:
       - "formal/**"
       - "qualification/**"
       - "phase5/structure.py"
+      - "phase5/twins.py"
+      - "phase6/export.py"
+      - "phase6/search.py"
       - "tests/test_rydberg_normalization.py"
       - "quantage/rydberg_contract.py"
       - "lean-toolchain"
@@ -19,6 +22,9 @@ on:
       - "formal/**"
       - "qualification/**"
       - "phase5/structure.py"
+      - "phase5/twins.py"
+      - "phase6/export.py"
+      - "phase6/search.py"
       - "tests/test_rydberg_normalization.py"
       - "quantage/rydberg_contract.py"
       - "lean-toolchain"
@@ -57,7 +63,8 @@ jobs:
           done
           grep -Fx "'QuantAge.Six.merge_exact' does not depend on any axioms" "$RUNNER_TEMP/six.txt"
           grep -Fx "'QuantAge.Six.split_exact' depends on axioms: [propext]" "$RUNNER_TEMP/six.txt"
-          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true formal/Witness.lean'
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true formal/Witness.lean' | tee "$RUNNER_TEMP/witness.txt"
+          grep -Fx "'QuantAge.Six.concrete' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/witness.txt"
       - name: Check adaptive lower bounds
         run: |
           set -euo pipefail

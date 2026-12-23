@@ -1,0 +1,7 @@
+# P7-01 · 23 décembre 2026
+
+Axe many_body, base 03701f2511cc3aece455e1bf633f7c55a940768b. Vérifier si le choix entre les sommes spatiales et périodiques peut changer une décision pour deux impulsions autorisées par le tutoriel AFM. Développement public, hors pilote réservé. Aucun accès à C23, soumission QPU, paiement ni contact externe.
+
+Lire le notebook 03458f54d67d189f8f06217510838ad9c171d981. Extraire les conventions depuis les équations et le code séparément, signaler les ambiguïtés et les entrées non prises en charge. Cribler au plus 256 vecteurs de six paramètres normalisés avec graine 71223 sur un modèle local approché. Choisir les contrastes où les deux lectures spatiales inversent l'ordre périodique, maximiser une marge standardisée. Geler les candidats avant la relecture native. Valider chaque séquence par le constructeur du tutoriel et exécuter QutipBackendV2 sur AnalogDevice simulé. Exiger une inversion stricte sur les probabilités calculées, enregistrer les échecs et comparer aux estimations sur mille tirs. Distinguer une inversion de population, sa reproductibilité par échantillonnage et une différence de résultat d'optimisation. Aucun avantage matériel déduit.
+
+En parallèle, chercher un invariant de complétion après le préfixe et caractériser l'écart de profondeur sur les résidus. Comparer à des vérifications exhaustives étiquetées sur petites tailles. Aucun échec heuristique ne constitue une impossibilité. Conserver les frontières entre calcul, preuve écrite et preuve Lean.

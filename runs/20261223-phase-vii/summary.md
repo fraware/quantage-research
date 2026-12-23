@@ -42,3 +42,18 @@ Python local 3.12.16, NumPy 2.3.5, SciPy 1.17.0. Pour la simulation, suivre le [
 Les [données du premier calcul natif](native.npz.b64) reprennent le fichier native.npz de l'artefact 17706831381 en base64, accompagné de [ses versions](packages.txt). Les lignes suivent les impulsions 127 puis 54. Les colonnes correspondent aux entiers de 0 à 4095 en binaire sur douze chiffres, bit de poids fort en premier. La commande python -m phase7.ablation vérifie l'empreinte, convertit les probabilités flottantes enregistrées en masses entières de même dénominateur, puis recalcule les six valeurs de population et les six valeurs échantillonnées par arithmétique rationnelle. L'accord absolu est meilleur que 10⁻¹². Cette exactitude concerne les données enregistrées. L'intégration de Schrödinger reste numérique.
 
 Le [retrait d'un terme à la fois](ablation.json) localise l'inversion sur cette paire. La contribution des variances de site vaut 0,070105 et 0,862965. Omettre seulement le décalage nul donne 0,060612 et 0,049016, ce qui rétablit le classement spatial. Omettre seulement le second antipode laisse le classement périodique inchangé. Le même diagnostic vaut sur le premier lot de tirs. Ce contraste choisi après observation ne prouve ni équivalence des autres termes ni validité d'une correction générale. Les facteurs de normalisation sur la superposition des deux damiers valent 48, 9 et 13 respectivement. Minimiser un moins le facteur de structure normalisé conserve donc la préférence observée dans chaque convention.
+
+## Contre-épreuve sur la même grille
+
+Analyse supplémentaire après observation du premier résultat. Sur les mêmes 256 vecteurs, 1 865 paires inversent les deux lectures spatiales contre chacune des quatre versions périodiques dans le simulateur approché. Même critère de marge minimale standardisée, étendu aux six scores. La paire 249 et 54 est fixée avant sa relecture native. Elle partage une impulsion avec la première comparaison et ne constitue pas un échantillon indépendant.
+
+La commande python -m phase7.stress after evidence exécute les cellules 31 et 33 du notebook, avec la référence en damier, le vrai backend de simulation et mille tirs. Elle collecte les variables locales au retour de score pour vérifier la perte sur les mêmes tirs. Le contrôle porte sur l'inversion simultanée des populations et l'accord de la perte échantillonnée avec le code source. Le tir individuel est descriptif. Le rapport STRESS du journal et le fichier stress.json de la CI suivent cet ordre de colonnes pour les deux matrices.
+
+1. Déplacements signés
+2. Déplacements strictement positifs
+3. Périodique du notebook
+4. Sans décalage nul
+5. Sans seconde occurrence antipodale
+6. Sans les deux termes
+
+Une réussite exclut que l'une de ces suppressions suffise à restaurer le classement spatial en général. L'identification de la bonne convention demeure distincte.

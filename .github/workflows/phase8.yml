@@ -22,6 +22,10 @@ jobs:
           use-mathlib-cache: false
       - name: Check constructive witnesses
         run: |
+          lake env lean formal/Growing.lean &
+          proc=$!
+          lake env lean formal/Five.lean
+          wait "$proc"
           lake env lean formal/Protected.lean
   native:
     runs-on: ubuntu-latest
@@ -55,6 +59,7 @@ jobs:
           diff runs/20261223-phase-viii/mwis.json evidence/mwis.json
           python -m phase8.mwis after --native | tee evidence/mwis-native.json
           python -m unittest discover -s phase8
+          python -m phase8.growth
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

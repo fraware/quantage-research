@@ -35,7 +35,14 @@ theorem three (g : Rules) (b z : Nat) (hz : 1 ≤ z) (hm : z%3 ≠ 0)
   rw [show 16*z = 2*(8*z) by omega]
   apply g.peel 2 c y (8*z) (by unfold c y; omega)
   · apply g.two; unfold y; omega
-  · unfold c y; apply g.rows <;> omega
+  · have strict : 16*z ≠ 3*c + 6 := by
+      intro eq
+      have hz2 : z = 3*(c+2-5*z) := by omega
+      rw [hz2] at hm
+      simp at hm
+    unfold c at strict
+    unfold c y
+    apply g.rows <;> omega
 
 theorem four (g : Rules) (b z : Nat) (hz : 1 ≤ z) (hm : z%3 ≠ 0)
     (hf : 10+4*b ≤ 32*z) : g.R 4 b (32*z) := by
@@ -72,7 +79,7 @@ theorem sufficient (g : Rules) (b h : Nat) (hf : 17+5*b ≤ 2^h) :
     · exact three g 3 1 (by decide) (by decide) (by decide)
     · exact g.two 6 16 (by decide)
   · obtain ⟨z,hz⟩ : ∃ z, h=z+6 := ⟨h-6,by omega⟩
-    rw [hz,Nat.pow_add,Nat.mul_comm] at hf ⊢
+    rw [hz,Nat.pow_add,Nat.mul_comm (2^z) (2^6)] at hf ⊢
     exact large g b (2^z) (power z).1 (power z).2 hf
 
 theorem residues (n : Nat) :

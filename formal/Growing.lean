@@ -25,7 +25,7 @@ theorem twice (a : Nat) : 2*tri a = a*(a+1) := by
   induction a with
   | zero => rfl
   | succ n ih =>
-    rw [tri, Nat.mul_add, ih, Nat.succ_mul, Nat.mul_succ n (n+1)]
+    rw [tri, Nat.mul_add, ih, Nat.succ_mul n (n+1+1), Nat.mul_succ n (n+1)]
     omega
 
 theorem step (x b h : Nat) :

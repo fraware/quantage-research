@@ -45,6 +45,8 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
+      - name: Check constructive witnesses
+        run: lake env lean -DwarningAsError=true formal/Constructive.lean
       - name: Check adaptive lower bounds
         run: |
           set -euo pipefail

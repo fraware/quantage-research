@@ -1,3 +1,7 @@
+# QuantAge — sondes sous promesse
+
+[Phase IV et journal](../runs/20261223-phase-iv/summary.md). Le plan fixe détecte les douze erreurs en moins d’appels. L’adaptatif réduit le coût des accords. Borne de masse vérifiée dans Lean. Étendre la preuve aux exclusions de paires. Compétition externe bloquée en attente de garde indépendante. C23 reste réservé.
+
 # QuantAge — identification des observables
 
 [Phase III](../runs/20261223-phase-iii/summary.md). Minimum n pour tous les ordres dès deux sites. La découverte lit toute la référence et ne valide aucun cas correct dans la calibration interne. Garde externe et utilité humaine ouvertes.

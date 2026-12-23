@@ -106,6 +106,12 @@ Les [rejeux historiques de deux corrections publiques](../runs/20261223-phase-ii
 
 La [qualification des sondes](../runs/20261223-phase-iii/summary.md) établit dans Lean la taille minimale des suites de préparations pures pour une classe de conjonctions. Sur douze tables internes, la stratégie de contraste trouve deux des quatre erreurs mais laisse les quatre cas corrects indécis et lit toute la référence. Le coût total et la portée des abstentions conditionnent donc l'interprétation de toute économie de requêtes.
 
+## Identification sous promesse structurelle
+
+Sur douze sites, distinguer les 78 supports de taille un ou deux demande huit préparations binaires fixes. Inclure les triples porte ce minimum à douze. La [preuve](../phase4/README.md) utilise les exclusions numériques des paires. Lean vérifie séparément la borne de masse d’un histogramme entier unique pour la famille de tous ordres. La [précision nécessaire](../phase4/NOISE.md) dépend de l’écart entre réponses et du modèle d’erreur.
+
+Dans la [calibration interne](../runs/20261223-phase-iv/summary.md), chaque méthode dispose de huit observations appariées. Sous la promesse de conjonctions positives de taille un ou deux, le plan fixe et le choix adaptatif détectent les douze erreurs et certifient les douze accords. Le plan fixe consomme moins d’appels sur les erreurs. Aucun accord général ne découle de ces observations partielles sans hypothèse sur les fonctions. La comparaison humaine reste ouverte.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

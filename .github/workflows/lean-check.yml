@@ -44,9 +44,16 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: false
       - name: Replay exhaustive Lean certificate
-        run: lake env lean -DwarningAsError=true formal/SearchCertificate.lean
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/SearchCertificate.lean | tee "$RUNNER_TEMP/SearchCertificate.txt"
+          grep -Fx "'QuantAge.Certificate.sound' does not depend on any axioms" "$RUNNER_TEMP/SearchCertificate.txt"
+          grep -Fx "'QuantAge.Certificate.pair_three_optimal' depends on axioms: [propext]" "$RUNNER_TEMP/SearchCertificate.txt"
       - name: Check integer histogram mass
-        run: lake env lean -DwarningAsError=true formal/HistogramMass.lean
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/HistogramMass.lean | tee "$RUNNER_TEMP/HistogramMass.txt"
+          grep -Fx "'QuantAge.Mass.mass_lower' does not depend on any axioms" "$RUNNER_TEMP/HistogramMass.txt"
       - name: Verify universal probe design
         run: |
           set -euo pipefail

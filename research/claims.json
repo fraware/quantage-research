@@ -578,5 +578,38 @@
     ],
     "verification_report": "runs/20261223-phase-iii/summary.md",
     "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
+  },
+  {
+    "id": "P4-MASS",
+    "status": "verified",
+    "statement": "Un histogramme entier identifiant toutes les conjonctions positives non vides exige au moins 2^n−1 tirs pour n ≥ 2.",
+    "evidence": [
+      "formal/HistogramMass.lean"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Loi de réunion et réponse vide explicites. Injectivité supposée."
+  },
+  {
+    "id": "P4-TRIPLE",
+    "status": "verified",
+    "statement": "Pour 3 ≤ d ≤ n ≤ 12, les supports de taille 1 à d exigent exactement n préparations binaires fixes.",
+    "evidence": [
+      "phase4/README.md",
+      "phase4/higher.py",
+      "runs/20261223-phase-iv/higher.json"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Calcul des exclusions de paires en Python. Pas de preuve Lean générale du résultat restreint."
+  },
+  {
+    "id": "P4-DECISIONS",
+    "status": "verified",
+    "statement": "Les plans adaptatif et fixe détectent 12 défauts et certifient 12 accords sous promesse. Aucun accord établi sur les quatre tables correctes sans promesse.",
+    "evidence": [
+      "runs/20261223-phase-iv/audit.json",
+      "runs/20261223-phase-iv/decisions.json"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Calibration interne. Aucune évaluation des gains humains ou matériels."
   }
 ]

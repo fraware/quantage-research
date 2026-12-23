@@ -1,10 +1,10 @@
 name: Phase II historical replay
 on:
   pull_request:
-    paths: ["phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml", "runs/20261223-phase-ii-history/**"]
+    paths: ["phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml", "runs/20261223-phase-ii-history/**"]
   push:
     branches: [main]
-    paths: ["phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml"]
+    paths: ["phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,11 @@ jobs:
           (cd runs/20261223-phase-ii-history/raw && sha256sum -c SHA256SUMS)
           python -m phase3.pair_certificate > "$RUNNER_TEMP/pairs.json"
           cmp "$RUNNER_TEMP/pairs.json" runs/20261223-phase-iii/pairs.json
+          python -m unittest discover -s phase4 -p "test_*.py"
+          for check in higher audit; do
+            python -m "phase4.$check" > "$RUNNER_TEMP/$check.json"
+            cmp "$RUNNER_TEMP/$check.json" "runs/20261223-phase-iv/$check.json"
+          done
           mkdir evidence
           git rev-parse HEAD > evidence/head.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

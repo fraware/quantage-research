@@ -1,0 +1,116 @@
+{
+  "constrained": {
+    "adaptive": {
+      "ambiguous": {
+        "calls": 14,
+        "different": 4
+      },
+      "calls": 208,
+      "correct": {
+        "calls": 134,
+        "conditional": 12
+      },
+      "cpu_ns": 155195007,
+      "incorrect": {
+        "calls": 60,
+        "different": 12
+      },
+      "wall_ns": 155350436
+    },
+    "enumeration": {
+      "ambiguous": {
+        "calls": 52,
+        "different": 2,
+        "inconclusive": 2
+      },
+      "calls": 364,
+      "correct": {
+        "calls": 148,
+        "conditional": 5,
+        "inconclusive": 7
+      },
+      "cpu_ns": 132155268,
+      "incorrect": {
+        "calls": 164,
+        "different": 3,
+        "inconclusive": 9
+      },
+      "wall_ns": 132199587
+    },
+    "separating": {
+      "ambiguous": {
+        "calls": 20,
+        "different": 4
+      },
+      "calls": 216,
+      "correct": {
+        "calls": 154,
+        "conditional": 12
+      },
+      "cpu_ns": 125920619,
+      "incorrect": {
+        "calls": 42,
+        "different": 12
+      },
+      "wall_ns": 126233449
+    }
+  },
+  "general": {
+    "adaptive": {
+      "ambiguous": {
+        "calls": 54,
+        "different": 1,
+        "inconclusive": 3
+      },
+      "calls": 158,
+      "correct": {
+        "calls": 64,
+        "inconclusive": 4
+      },
+      "cpu_ns": 3806496,
+      "incorrect": {
+        "calls": 40,
+        "different": 2,
+        "inconclusive": 2
+      },
+      "wall_ns": 3812915
+    },
+    "enumeration": {
+      "ambiguous": {
+        "calls": 50,
+        "different": 1,
+        "inconclusive": 3
+      },
+      "calls": 178,
+      "correct": {
+        "calls": 64,
+        "inconclusive": 4
+      },
+      "cpu_ns": 2328662,
+      "incorrect": {
+        "calls": 64,
+        "different": 1,
+        "inconclusive": 3
+      },
+      "wall_ns": 2333341
+    },
+    "sparse": {
+      "ambiguous": {
+        "calls": 50,
+        "different": 1,
+        "inconclusive": 3
+      },
+      "calls": 178,
+      "correct": {
+        "calls": 64,
+        "inconclusive": 4
+      },
+      "cpu_ns": 2306940,
+      "incorrect": {
+        "calls": 64,
+        "inconclusive": 4
+      },
+      "wall_ns": 2311137
+    }
+  }
+}

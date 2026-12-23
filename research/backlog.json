@@ -53,7 +53,8 @@
       "P2-RYD-01",
       "P2-RYD-02",
       "P2-HIST-01",
-      "P3-01"
+      "P3-01",
+      "P4-01"
     ],
     "blocked_cycles": [
       "P2-RYD-00",

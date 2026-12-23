@@ -47,6 +47,8 @@ jobs:
           use-mathlib-cache: false
       - name: Check adaptive lower bounds
         run: lake env lean -DwarningAsError=true formal/Adaptive.lean
+      - name: Verify fixed column exclusions
+        run: lake env lean -DwarningAsError=true formal/FixedColumns.lean
       - name: Replay exhaustive Lean certificate
         run: |
           set -euo pipefail

@@ -46,9 +46,19 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: false
       - name: Check adaptive lower bounds
-        run: lake env lean -DwarningAsError=true formal/Adaptive.lean
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/Adaptive.lean | tee "$RUNNER_TEMP/Adaptive.txt"
+          for theorem in obstruction twenty eighteen step; do
+            grep -Fx "'QuantAge.Phase.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/Adaptive.txt"
+          done
       - name: Verify fixed column exclusions
-        run: lake env lean -DwarningAsError=true formal/FixedColumns.lean
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/FixedColumns.lean | tee "$RUNNER_TEMP/FixedColumns.txt"
+          for theorem in impossible fiveRows six_220 six_221 six_230 six_231 six_330 six_331 six_332; do
+            grep -Fx "'QuantAge.Columns.$theorem' depends on axioms: [propext]" "$RUNNER_TEMP/FixedColumns.txt"
+          done
       - name: Replay exhaustive Lean certificate
         run: |
           set -euo pipefail

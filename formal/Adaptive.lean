@@ -161,6 +161,10 @@ theorem eighteen : Limit 18 722 :=
   step (step (step (step fourteen (n:=254) (by decide)) (n:=360) (by decide))
     (n:=510) (by decide)) (by decide)
 
+theorem twenty : Limit 20 1446 :=
+  step (step eighteen (n:=1022) (by decide)) (by decide)
+
+#print axioms twenty
 #print axioms eighteen
 end QuantAge.Phase
 #print axioms QuantAge.Phase.obstruction

@@ -53,7 +53,9 @@ theorem complete {chosen domain : List Nat} (sub : chosen.Sublist domain)
   | @cons_cons l r a _ ih =>
     rw [List.reverse_cons, List.append_assoc, List.singleton_append] at ok
     rw [List.length_cons, possible, Bool.or_eq_true]
-    exact Or.inl (Bool.and_eq_true.mpr ⟨suffix _ _ ok, ih (a::cols) ok⟩)
+    left
+    rw [Bool.and_eq_true]
+    exact ⟨suffix _ _ ok, ih (a::cols) ok⟩
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192
@@ -71,26 +73,33 @@ theorem impossible {m n : Nat} (checked : possible (List.range (2^m)) [] n = fal
 theorem fourRows : possible (List.range 16) [] 5 = false := by decide +kernel
 theorem fiveRows : possible (List.range 32) [] 6 = false := by decide +kernel
 
+def weight6 (x : Nat) : Nat :=
+  ((List.range 6).filter (fun i => x.testBit i)).length
+
+def allowed (a b : Nat) : List Nat :=
+  (List.range 64).filter (fun c => decide (weight6 b ≤ weight6 c ∧ weight6 c ≤ 3) &&
+    distinct (signatures [c,b,a]))
+
 -- After a permutation the two lightest columns have this canonical form.
-def domain_six_220 := [5, 6, 9, 10, 17, 18, 20, 21, 22, 24, 25, 26, 33, 34, 36, 37, 38, 40, 41, 42, 48, 49, 50, 52, 56]
+def domain_six_220 := allowed 3 12
 theorem six_220 : possible domain_six_220 [12,3] 6 = false := by decide +kernel
 #print axioms six_220
-def domain_six_221 := [9, 10, 12, 17, 18, 20, 24, 25, 26, 28, 33, 34, 36, 40, 41, 42, 44, 48, 49, 50, 52, 56]
+def domain_six_221 := allowed 3 5
 theorem six_221 : possible domain_six_221 [5,3] 6 = false := by decide +kernel
 #print axioms six_221
-def domain_six_230 := [13, 14, 21, 22, 25, 26, 37, 38, 41, 42, 44, 49, 50, 52, 56]
+def domain_six_230 := allowed 3 28
 theorem six_230 : possible domain_six_230 [28,3] 6 = false := by decide +kernel
 #print axioms six_230
-def domain_six_231 := [21, 22, 25, 26, 28, 37, 38, 41, 42, 44, 49, 50, 52, 56]
+def domain_six_231 := allowed 3 13
 theorem six_231 : possible domain_six_231 [13,3] 6 = false := by decide +kernel
 #print axioms six_231
-def domain_six_330 := [11, 13, 14, 19, 21, 22, 25, 26, 28, 35, 37, 38, 41, 42, 44, 49, 50, 52]
+def domain_six_330 := allowed 7 56
 theorem six_330 : possible domain_six_330 [56,7] 6 = false := by decide +kernel
 #print axioms six_330
-def domain_six_331 := [11, 13, 19, 21, 35, 37, 38, 41, 42, 44, 49, 50, 52, 56]
+def domain_six_331 := allowed 7 25
 theorem six_331 : possible domain_six_331 [25,7] 6 = false := by decide +kernel
 #print axioms six_331
-def domain_six_332 := [19, 21, 22, 25, 26, 35, 37, 38, 41, 42, 49, 50, 52, 56]
+def domain_six_332 := allowed 7 11
 theorem six_332 : possible domain_six_332 [11,7] 6 = false := by decide +kernel
 #print axioms six_332
 

@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
-          for file in Protected Growing Five Residual Counting Geometry Rows; do
+          for file in Protected Growing Five Residual Counting Geometry Rows Hook; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done

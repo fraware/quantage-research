@@ -1,4 +1,5 @@
 import Geometry
+set_option maxHeartbeats 3000000
 namespace QuantAge.Rows
 open QuantAge.Protected QuantAge.Residual QuantAge.Geometry
 
@@ -46,7 +47,9 @@ theorem row (l m u v d s t h : Nat) (lm : l ≤ m) (mu : m+1 ≤ u) (uv : u+t �
   refine locate (grid l m u v d 1 s t) (fun e => c e.2) ?_ ?_ h 0 _ (fun _ he => he) ?_
   · intro e f he hf eq
     simp only [grid,interval,c] at he hf eq
-    apply Prod.ext <;> split at eq <;> (repeat first | split at eq) <;> omega
+    by_cases eu : e.2 < u <;> by_cases ev : e.2 < v <;>
+      by_cases fu : f.2 < u <;> by_cases fv : f.2 < v <;>
+      simp only [eu,ev,fu,fv,if_true,if_false] at eq <;> apply Prod.ext <;> omega
   · intro k hk
     refine ⟨fun i => i < u ∨ c i < k,?_⟩
     intro e he
@@ -104,12 +107,13 @@ theorem blocks (k h l m u v d r s t : Nat)
     have eq : r*s=a*s+b*s := by rw [← Nat.add_mul,← ab]
     have left := ih m u a w lm (by omega) (by unfold w; omega) ha (by unfold w; omega)
     by_cases hz : r=0
-    · have hw : w=t := by unfold w; omega
-      have hzero : a=0 := by omega
-      rw [hw,hzero] at left
-      subst r
-      obtain ⟨tree,ht,ok⟩ := left
-      exact ⟨tree,by omega,ok⟩
+    · rw [hz]
+      rw [hz,Nat.zero_mul,Nat.zero_add,← Nat.pow_succ] at cap
+      obtain ⟨tree,ht,ok⟩ := starFits (h+k+1) l u t (by omega) cap
+      refine ⟨tree,ht,shrink ?_ ok⟩
+      intro e he
+      simp only [star,grid,interval] at he ⊢
+      omega
     have right := ih (m+a) (u+w) b (t-w) (by omega) (by omega) (by unfold w; omega)
       hb (by unfold w; omega)
     rw [ab]

@@ -43,6 +43,8 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
+      - name: Replay exhaustive Lean certificate
+        run: lake env lean -DwarningAsError=true formal/SearchCertificate.lean
       - name: Check integer histogram mass
         run: lake env lean -DwarningAsError=true formal/HistogramMass.lean
       - name: Verify universal probe design

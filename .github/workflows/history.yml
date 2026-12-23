@@ -83,6 +83,7 @@ jobs:
           python -m pip install pulser==1.9.0 qutip==5.3.1 qiskit==2.5.2
           python -m pip freeze > evidence/packages.txt
           python -m phase6.science pulser_v111 | tee evidence/science.log
+          python -m phase6.current after | tee evidence/measure.log
           python -m qualification.native_order toolkit | tee evidence/native.log
           for rev in before after; do
             PYTHONPATH="$rev/pulser-core:$rev/pulser-simulation" python -m phase2.collect pulser "$rev" "evidence/$rev.json"

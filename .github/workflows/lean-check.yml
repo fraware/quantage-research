@@ -50,11 +50,14 @@ jobs:
           set -euo pipefail
           python -m phase6.export > "$RUNNER_TEMP/Witness.lean"
           cmp "$RUNNER_TEMP/Witness.lean" formal/Witness.lean
-          cat formal/Constructive.lean > "$RUNNER_TEMP/Six.lean"
-          echo 'namespace QuantAge.Six' >> "$RUNNER_TEMP/Six.lean"
-          cat formal/Witness.lean >> "$RUNNER_TEMP/Six.lean"
-          echo 'end QuantAge.Six' >> "$RUNNER_TEMP/Six.lean"
-          lake env lean -DwarningAsError=true "$RUNNER_TEMP/Six.lean"
+          mkdir -p "$RUNNER_TEMP/formal"
+          lake env lean -DwarningAsError=true -o "$RUNNER_TEMP/formal/Constructive.olean" formal/Constructive.lean | tee "$RUNNER_TEMP/six.txt"
+          for theorem in generated lift_correct lift_height noSplit; do
+            grep -Fx "'QuantAge.Six.$theorem' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/six.txt"
+          done
+          grep -Fx "'QuantAge.Six.merge_exact' does not depend on any axioms" "$RUNNER_TEMP/six.txt"
+          grep -Fx "'QuantAge.Six.split_exact' depends on axioms: [propext]" "$RUNNER_TEMP/six.txt"
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true formal/Witness.lean'
       - name: Check adaptive lower bounds
         run: |
           set -euo pipefail

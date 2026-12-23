@@ -546,5 +546,37 @@
     ],
     "verification_report": "runs/20261223-phase-ii-history/summary.md",
     "limitations": "Deux corrections publiques connues. Aucune estimation de fréquence, d'efficacité agentique ou de temps humain. Revue ciblée également efficace."
+  },
+  {
+    "id": "P3-ALL-ORDERS",
+    "status": "verified",
+    "statement": "Dans le modèle des conjonctions positives non vides de tous ordres sur n ≥ 2 sites, le minimum de préparations pures non adaptatives est n.",
+    "evidence": [
+      "formal/ProbeDesign.lean"
+    ],
+    "verification_report": "runs/20261223-phase-iii/summary.md",
+    "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
+  },
+  {
+    "id": "P3-PAIRS",
+    "status": "verified",
+    "statement": "Douze sites, populations et paires non ordonnées demandent huit préparations binaires dans le modèle exact, selon la recherche exhaustive par colonnes.",
+    "evidence": [
+      "phase3/pair_certificate.py",
+      "runs/20261223-phase-iii/pairs.json"
+    ],
+    "verification_report": "runs/20261223-phase-iii/summary.md",
+    "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
+  },
+  {
+    "id": "P3-INTERNAL",
+    "status": "verified",
+    "statement": "À huit appels candidat maximum, le contraste automatique signale deux erreurs sur quatre. Les quatre cas corrects restent indécis.",
+    "evidence": [
+      "runs/20261223-phase-iii/audit.json",
+      "runs/20261223-phase-iii/decisions.json"
+    ],
+    "verification_report": "runs/20261223-phase-iii/summary.md",
+    "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
   }
 ]

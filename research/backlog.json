@@ -46,13 +46,14 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Garde externe et revue aveugle sur familles inédites. Mesurer les coûts humains face à une revue ciblée et un constructeur déterministe.",
+    "next_action": "Mesurer à budget total égal, sous garde indépendante. Comparer à des experts de niveau comparable, nouveaux cas uniquement. C23 reste réservé.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
       "P2-RYD-01",
       "P2-RYD-02",
-      "P2-HIST-01"
+      "P2-HIST-01",
+      "P3-01"
     ],
     "blocked_cycles": [
       "P2-RYD-00",

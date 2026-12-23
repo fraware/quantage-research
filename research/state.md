@@ -1,3 +1,7 @@
+# QuantAge — identification des observables
+
+[Phase III](../runs/20261223-phase-iii/summary.md). Minimum n pour tous les ordres dès deux sites. La découverte lit toute la référence et ne valide aucun cas correct dans la calibration interne. Garde externe et utilité humaine ouvertes.
+
 # QuantAge — 23 décembre 2026
 
 [Deux erreurs historiques reproduites](../runs/20261223-phase-ii-history/summary.md). Le contrôle de format est insuffisant. La revue ciblée détecte également les deux défauts. Utilité prospective ouverte.

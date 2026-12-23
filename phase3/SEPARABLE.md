@@ -35,3 +35,17 @@ The solver accepts 1 ≤ d ≤ n ≤ 12. It counts proposed row extensions, incl
 | 12 | 2 | 7 | 9 | limit |
 
 The tests independently evaluate AND outputs, exhaust small row sets through four sites, and check all four-row choices from the thirty nonconstant probes at five sites for d = 2. These are software checks. No stochastic readout guarantee, hardware feasibility, error correction or formal machine proof is implied.
+
+## Stronger independent column search for order two
+
+The general row solver above keeps its original limits. Run `python -m phase3.pair_certificate` for the tighter results. The [frozen output](../runs/20261223-phase-iii/pairs.json) lists preparations in site order, with 0 for an unexcited site. Direct AND evaluation checks every single and pair.
+
+For m preparations, column Cᵢ records the rows on which site i is zero. The zero signatures must all be distinct among columns Cᵢ and unions Cᵢ ∪ Cⱼ. Empty columns are impossible for n ≥ 2 because adding one to another leaves the other unchanged. Each Cᵢ has at least n distinct supersets among these signatures (itself and its n−1 pairs), so its weight is at most m−ceil(log₂ n).
+
+Sort columns by weight and then integer value. Permute the rows so a lightest column is the low-bit prefix of that weight. That column remains first because it is now the smallest integer of its weight. Enumerate extensions in increasing order and remove choices colliding with an existing signature or with another new signature. Such collisions persist in every extension. Stop when too few choices remain. This is exhaustive modulo the stated symmetry. Restricting to fewer columns or padding with duplicate rows preserves separation, so excluding m rows at n sites also excludes every smaller design for every larger register.
+
+| n sites | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Minimum pure preparations | 2 | 3 | 4 | 5 | 6 | 6 | 7 | 7 | 8 | 8 | 8 |
+
+In particular, no seven-row design exists for ten sites. Eight rows work for twelve. These are finite exhaustive computer results, not Lean certificates. The independently implemented exploratory C++ search visited 94,342 non-root nodes on the (7,10) exclusion, agreeing with the Python count of 94,343 including the root. The density observable adds no probe here because a nonconstant preparation gives it a nonbinary value.

@@ -104,6 +104,8 @@ Sur les vingt problèmes étudiés, la révision guidée obtient un cas fidèle 
 
 Les [rejeux historiques de deux corrections publiques](../runs/20261223-phase-ii-history/summary.md) illustrent une limite du contrôle de structure. Une distribution de mesure peut perdre sa queue sans perdre de tirs et une compilation peut déplacer la mesure sans modifier son format. Les références sémantiques et une revue ciblée détectent les deux écarts. Cette analyse rétrospective ne modifie ni le corpus ni les résultats de C19. Elle ne permet pas de conclure à un gain pour les agents.
 
+La [qualification des sondes](../runs/20261223-phase-iii/summary.md) établit dans Lean la taille minimale des suites de préparations pures pour une classe de conjonctions. Sur douze tables internes, la stratégie de contraste trouve deux des quatre erreurs mais laisse les quatre cas corrects indécis et lit toute la référence. Le coût total et la portée des abstentions conditionnent donc l'interprétation de toute économie de requêtes.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

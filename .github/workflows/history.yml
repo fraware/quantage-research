@@ -30,6 +30,8 @@ jobs:
           python -m phase3.audit > "$RUNNER_TEMP/audit.json"
           cmp "$RUNNER_TEMP/audit.json" runs/20261223-phase-iii/audit.json
           (cd runs/20261223-phase-ii-history/raw && sha256sum -c SHA256SUMS)
+          python -m phase3.pair_certificate > "$RUNNER_TEMP/pairs.json"
+          cmp "$RUNNER_TEMP/pairs.json" runs/20261223-phase-iii/pairs.json
           mkdir evidence
           git rev-parse HEAD > evidence/head.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

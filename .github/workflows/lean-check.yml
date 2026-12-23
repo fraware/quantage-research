@@ -6,6 +6,7 @@ on:
       - ".github/workflows/lean-check.yml"
       - "formal/**"
       - "qualification/**"
+      - "phase5/structure.py"
       - "tests/test_rydberg_normalization.py"
       - "quantage/rydberg_contract.py"
       - "lean-toolchain"
@@ -17,6 +18,7 @@ on:
       - ".github/workflows/lean-check.yml"
       - "formal/**"
       - "qualification/**"
+      - "phase5/structure.py"
       - "tests/test_rydberg_normalization.py"
       - "quantage/rydberg_contract.py"
       - "lean-toolchain"
@@ -154,6 +156,8 @@ jobs:
         run: |
           set -euo pipefail
           lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; python -m qualification.replay evidence/capture.json "$(cat evidence/capture.sha256)" evidence/replay.json'
+          python -m unittest phase5.test_structure
+          python -m phase5.structure evidence/capture.json
           python -m qualification.challenges evidence/capture.json
           (cd evidence && sha256sum capture.json replay.json requirements.txt > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

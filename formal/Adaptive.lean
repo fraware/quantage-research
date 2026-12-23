@@ -36,9 +36,9 @@ theorem retained (q : α → Bool) (xs : List α) :
       induction ys with
       | nil => simp
       | cons b ys h =>
-        cases ha : q a <;> cases hb : q b <;> simp [List.filter_cons, yes, ha, hb] at h ⊢ <;> exact h
+        cases ha : q a <;> cases hb : q b <;> simp [yes, ha, hb] at h ⊢ <;> exact h
     rw [pairs, List.filter_append, row, ih]
-    cases ha : q a <;> simp [List.filter_cons, ha, pairs]
+    cases ha : q a <;> simp [ha, pairs]
 
 theorem splitSize (f : α → Bool) (xs : List α) :
     (xs.filter f).length + (xs.filter (fun x => !(f x))).length = xs.length := by
@@ -99,7 +99,7 @@ theorem doubled (n : Nat) : tri n + tri n = n*(n+1) := by
   | zero => rfl
   | succ n ih =>
     rw [tri]
-    simp only [Nat.succ_eq_add_one, Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one] at ih ⊢
+    simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one] at ih ⊢
     omega
 
 theorem twoSteps {d m : Nat} (bound : Limit d m)
@@ -132,7 +132,8 @@ theorem infiniteGap (k : Nat) :
     · have a := doubled m
       have c := doubled (2*m+2+1)
       rw [Nat.pow_succ]
-      simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul, Nat.mul_assoc, Nat.mul_comm m 2, Nat.mul_comm m 3] at a c sq
+      simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul, Nat.mul_assoc, Nat.mul_comm m 2] at a c sq
+      have prod : m*(2*m) = 2*(m*m) := by rw [← Nat.mul_assoc, Nat.mul_comm m 2, Nat.mul_assoc]
       omega
     · omega
     · rw [show k+1+3 = (k+3)+1 by omega, Nat.pow_succ]
@@ -142,7 +143,23 @@ theorem infiniteGap (k : Nat) :
       omega
     · omega
 
+theorem obstruction (k : Nat) (xs : List α) (len : xs.length + 1 = 2^(k+3)) :
+    ¬Solves (5+2*k) (pairs xs) := by
+  obtain ⟨d,m,b,hd,hm,_,_⟩ := infiniteGap k
+  intro ok
+  rw [← hd] at ok
+  have bound := b α xs ok
+  omega
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
+theorem fourteen : Limit 14 179 :=
+  step (step (step (step ten (n:=62) (by decide)) (n:=88) (by decide))
+    (n:=126) (by decide)) (by decide)
+
 end QuantAge.Phase
+#print axioms QuantAge.Phase.obstruction
+#print axioms QuantAge.Phase.fourteen
 #print axioms QuantAge.Phase.step
 #print axioms QuantAge.Phase.ten
 #print axioms QuantAge.Phase.infiniteGap

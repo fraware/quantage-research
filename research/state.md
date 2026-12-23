@@ -1,3 +1,7 @@
+# QuantAge — profondeur adaptative et lecture du code
+
+[Phase V](../runs/20261223-phase-v/summary.md). Profondeur exacte jusqu’à 2 044 sites. Au-delà, écart d’au plus une question pour toute largeur, récurrence exacte potentiellement coûteuse. Deux callbacks Pulser reconnus. Le [pilote](../phase5/TRIAL.md) attend un dépositaire extérieur. C23 reste réservé.
+
 # QuantAge — sondes sous promesse
 
 [Phase IV et journal](../runs/20261223-phase-iv/summary.md). Le plan fixe détecte les douze erreurs en moins d’appels. L’adaptatif réduit le coût des accords. Borne de masse vérifiée dans Lean. Étendre la preuve aux exclusions de paires. Compétition externe bloquée en attente de garde indépendante. C23 reste réservé.

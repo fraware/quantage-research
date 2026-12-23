@@ -112,6 +112,12 @@ Sur douze sites, distinguer les 78 supports de taille un ou deux demande huit pr
 
 Dans la [calibration interne](../runs/20261223-phase-iv/summary.md), chaque méthode dispose de huit observations appariées. Sous la promesse de conjonctions positives de taille un ou deux, le plan fixe et le choix adaptatif détectent les douze erreurs et certifient les douze accords. Le plan fixe consomme moins d’appels sur les erreurs. Aucun accord général ne découle de ces observations partielles sans hypothèse sur les fonctions. La comparaison humaine reste ouverte.
 
+## Profondeur adaptative à largeur arbitraire
+
+Pour n sites et des supports de taille un ou deux, un chemin d’accord doit identifier un support unique. Sinon, deux supports distincts pourraient suivre ce chemin ensemble. La profondeur optimale se situe donc entre le plafond du logarithme binaire de n(n+1)/2 et cette valeur augmentée de un. La borne supérieure provient du codage ordonné du premier site, puis de la localisation du dernier. Sur 2^m−1 sites, pour m au moins égal à trois, la question supplémentaire est nécessaire. Le noyau Lean vérifie cette obstruction pour le modèle d’identification.
+
+Les [arbres et leur prolongement par blocs](../phase5/README.md) atteignent la borne récursive jusqu’à 2 044 sites. La récurrence exacte de décision demeure potentiellement exponentielle en général. Cette analyse concerne l’accès par interrogations. Lorsque le code est disponible, un [analyseur restreint](../phase5/STRUCTURE.md) retrouve directement les sites des deux callbacks étudiés. Sur les 442 histogrammes simulés du premier, ses valeurs concordent avec les observations. La [comparaison avec des experts](../phase5/TRIAL.md) attend des dossiers inédits sous garde indépendante.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

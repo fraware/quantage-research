@@ -623,5 +623,43 @@
     ],
     "verification_report": "runs/20261223-phase-iv/summary.md",
     "limitations": "Analyse postérieure sur fonctions déterministes promises, sans erreur. Vérification Python et argument écrit."
+  },
+  {
+    "id": "P5-GAP",
+    "status": "verified",
+    "statement": "Pour toute largeur n positive, la profondeur appariée optimale vaut K ou K+1, où K est le plafond du logarithme binaire de n(n+1)/2. Sur 2^m−1 sites elle vaut 2m pour m ≥ 3.",
+    "evidence": [
+      "formal/Adaptive.lean",
+      "phase5/general.py",
+      "phase5/README.md"
+    ],
+    "verification_report": "runs/20261223-phase-v/summary.md",
+    "limitations": "Conjonctions positives de taille un ou deux. Déterminisme et absence de bruit. La borne inférieure sur la famille infinie est formalisée."
+  },
+  {
+    "id": "P5-TREES",
+    "status": "verified",
+    "statement": "La première profondeur admissible par la borne de capacité est atteinte pour toute largeur de 1 à 2 044.",
+    "evidence": [
+      "phase5/twins.py",
+      "phase5/lift.py",
+      "runs/20261223-phase-v/trees.json",
+      "phase5/README.md"
+    ],
+    "verification_report": "runs/20261223-phase-v/summary.md",
+    "limitations": "Arbres positifs vérifiés par logiciel aux seuils jusqu’à 1 446, puis preuve par blocs. Pas de suffisance générale établie."
+  },
+  {
+    "id": "P5-SOURCE",
+    "status": "verified",
+    "statement": "Deux callbacks existants reconnus. La valeur inférée du callback basis concorde avec les 442 enregistrements sur 33 ordres.",
+    "evidence": [
+      "phase5/structure.py",
+      "phase5/test_structure.py",
+      "phase5/STRUCTURE.md",
+      ".github/workflows/lean-check.yml"
+    ],
+    "verification_report": "runs/20261223-phase-v/summary.md",
+    "limitations": "Fragment Python borné, environnement de confiance et ordres connus. Simulation locale, sans conclusion matérielle."
   }
 ]

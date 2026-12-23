@@ -33,7 +33,7 @@ jobs:
           python -m phase3.pair_certificate > "$RUNNER_TEMP/pairs.json"
           cmp "$RUNNER_TEMP/pairs.json" runs/20261223-phase-iii/pairs.json
           python -m unittest discover -s phase4 -p "test_*.py"
-          for check in higher audit; do
+          for check in higher audit depth; do
             python -m "phase4.$check" > "$RUNNER_TEMP/$check.json"
             cmp "$RUNNER_TEMP/$check.json" "runs/20261223-phase-iv/$check.json"
           done

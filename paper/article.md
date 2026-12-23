@@ -108,7 +108,7 @@ La [qualification des sondes](../runs/20261223-phase-iii/summary.md) établit da
 
 ## Identification sous promesse structurelle
 
-Sur douze sites, distinguer les 78 supports de taille un ou deux demande huit préparations binaires fixes. Inclure les triples porte ce minimum à douze. La [preuve](../phase4/README.md) utilise les exclusions numériques des paires. Lean vérifie séparément la borne de masse d’un histogramme entier unique pour la famille de tous ordres. La [précision nécessaire](../phase4/NOISE.md) dépend de l’écart entre réponses et du modèle d’erreur.
+Sur douze sites, distinguer les 78 supports de taille un ou deux demande huit préparations binaires fixes. Avec choix adaptatif, sept questions suffisent et sont nécessaires au pire pour les singletons et paires. Chaque question interroge les deux fonctions sur la même entrée. Inclure les triples porte le minimum fixe à douze. La [preuve](../phase4/README.md) utilise les exclusions numériques des paires. Lean vérifie séparément la borne de masse d’un histogramme entier unique pour la famille de tous ordres. La [précision nécessaire](../phase4/NOISE.md) dépend de l’écart entre réponses et du modèle d’erreur.
 
 Dans la [calibration interne](../runs/20261223-phase-iv/summary.md), chaque méthode dispose de huit observations appariées. Sous la promesse de conjonctions positives de taille un ou deux, le plan fixe et le choix adaptatif détectent les douze erreurs et certifient les douze accords. Le plan fixe consomme moins d’appels sur les erreurs. Aucun accord général ne découle de ces observations partielles sans hypothèse sur les fonctions. La comparaison humaine reste ouverte.
 

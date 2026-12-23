@@ -611,5 +611,17 @@
     ],
     "verification_report": "runs/20261223-phase-iv/summary.md",
     "limitations": "Calibration interne. Aucune évaluation des gains humains ou matériels."
+  },
+  {
+    "id": "P4-DEPTH",
+    "status": "verified",
+    "statement": "Pour les singletons et paires à douze sites, sept questions appariées adaptatives sont nécessaires et suffisantes au pire.",
+    "evidence": [
+      "phase4/depth.py",
+      "runs/20261223-phase-iv/depth.json",
+      "phase4/README.md"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Analyse postérieure sur fonctions déterministes promises, sans erreur. Vérification Python et argument écrit."
   }
 ]

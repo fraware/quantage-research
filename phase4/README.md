@@ -45,3 +45,17 @@ At b fractional bits including endpoints the output alphabet alone requires (2^b
 Extend [custody intake](../phase3/CUSTODY.md) by setting manifest.protocol to competition.commitment(protocol_bytes, caps) before freezing the manifest. Each review adds calls. Use competition.evaluate to check both arms against the same per-case human_ms, cpu_ms and calls ceilings. Missing evidence and overruns invalidate the comparison and stay in the ledger. complete_within_caps checks records only.
 
 The external custodian must lock system and dependency digests, meter setup, failed runs, validation and repairs, verify qualifications on disjoint tasks and select previously unseen transitions without disclosing fixes. Use native Pasqal tools, tests, structural checks and deterministic construction in both arms. Add frozen probes only in the assisted arm. Randomize qualified reviewers across independent batches with no repeated exposure to the same transition or related fixes. Keep sealed pre-change contracts, reference answers and blind repair judgments with distinct people. Include preserved behavior and ambiguous changes. Freeze sample size, stopping rule, case clustering and budgets before opening. Report paired differences by transition with uncertainty clustered by project and reviewer where supported. A single reviewer pair confounds tool and reviewer effects. No external trial has run.
+
+## Optimal adaptive depth through twelve sites
+
+This additional analysis was performed after calibration. Each question probes both deterministic oracles at the same input. Under the singleton/pair promise, the minimum worst-case number of such questions for exact agreement is also the identification depth. On an equal transcript every support compatible with one side is compatible with both. If two survive, a different pair can mimic the equal transcript, so an exact strategy must isolate one support. Conversely use an identification tree until disagreement or a unique survivor. This concerns deterministic zero-error paired questions only.
+
+Let T(n)=n(n+1)/2. A depth-h tree has at most 2^h equal-answer paths. A question with m ones leaves all T(m) supports on those sites after a positive answer, and T(n)−T(m) after a negative answer. Thus a depth is impossible if capacity fails or every m either overflows the negative child or has an impossible positive child of depth h−1. This one-sided recursion is a lower bound. It need not decide feasibility in general.
+
+For example, at five sites depth four demands a triangular number between seven and eight. At seven sites depth five forces a five-site positive child. At ten sites depth six forces a seven-site positive child. These three obstructions close the gaps left by counting. [Replay](depth.py) independently checks the surviving support on every equal path of the frozen strategy. A differing pair follows the left support's equal path up to its first disagreement, which must occur by that path's end. Hence the equal paths also bound all unequal runs.
+
+| Sites | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Optimal paired questions | 0 | 2 | 3 | 4 | 5 | 5 | 6 | 6 | 6 | 7 | 7 | 7 |
+
+Each question costs two calls. The [path distribution](../runs/20261223-phase-iv/depth.json) is a finite software check with a written reduction. It carries no guarantee about average cost for a new population or about semantic intent.

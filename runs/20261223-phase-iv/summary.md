@@ -27,3 +27,7 @@ Reproduction déterministe, Python 3.12.16 à la collecte, sans tirage dans le m
     python -m phase4.higher
     lake env lean -DwarningAsError=true formal/HistogramMass.lean
     lake env lean -DwarningAsError=true formal/SearchCertificate.lean
+
+## Analyse complémentaire après calibration
+
+La commande `python -m phase4.depth` vérifie les 364 chemins d’accord de un à douze sites et la borne récursive sur les branches positives. Les [profondeurs](depth.json) sont optimales dans le modèle déterministe apparié sans erreur. À douze sites, sept questions adaptatives suffisent au pire, contre huit fixes. Le résultat ne prédit pas le coût moyen des divergences. [Argument et hypothèses](../../phase4/README.md#optimal-adaptive-depth-through-twelve-sites).

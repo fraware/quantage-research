@@ -1,3 +1,4 @@
+import Counting
 import Residual
 import Five
 
@@ -65,8 +66,6 @@ structure Terminals : Prop where
   rows : ∀ r s t h, 1 ≤ s → r*s+t ≤ 2^h → 4*s ≤ 2^h → r ≤ 4 → 1 ≤ r → Cone r s t h
   binary : ∀ s t h, 1 ≤ s → 2*s+t ≤ 2^h → Cone 2 s t h
   hook : ∀ s t h, 1 ≤ s → 3*s+t ≤ 2^h → Hook s t h
-  first : ∀ b h, Sol 5 b h → ∃ x y : Nat, x ≤ 5 ∧ y ≤ b ∧
-    x*(x+1+2*y) ≤ 2^h ∧ 2*(15+5*b) ≤ 2^h+x*(x+1+2*y)
 
 def rules (t : Terminals) : QuantAge.Five.Rules where
   R a b := budget (Sol a b)
@@ -86,7 +85,7 @@ def rules (t : Terminals) : QuantAge.Five.Rules where
   allColumns b P left right h eq := by
     obtain ⟨j,rfl,hj⟩ := half eq
     exact split 3 2 b j (left j hj) (right j hj)
-  necessary b h ok := t.first b h (ok h rfl)
+  necessary b h ok := QuantAge.Counting.first b h (ok h rfl)
 
 theorem exactFive (t : Terminals) (b h : Nat) (cap : 15+5*b ≤ 2^h) :
     (Sol 5 b h ↔ 15+5*b+1 ≠ 2^h) ∧ Sol 5 b (h+1) := by

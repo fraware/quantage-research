@@ -1,5 +1,8 @@
 name: Phase VIII certificates
-on: [pull_request]
+on:
+  pull_request:
+    paths: ["formal/**", "phase8/**", "phase7/**", "phase6/**", "runs/20261223-phase-viii/**", ".github/workflows/phase8.yml", "lean-toolchain"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
-          for file in Protected Growing Five Residual Geometry Counting; do
+          for file in Protected Growing Five Residual Counting Geometry; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done

@@ -12,7 +12,7 @@ theorem add (f g j : Nat → Nat) (n : Nat) (he : ∀ i, i<n → f i=g i+j i) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [total, total g, total j, he n (by omega), ih (by intro i hi; exact he i (by omega))]
+    rw [total, total, total, he n (by omega), ih (by intro i hi; exact he i (by omega))]
     omega
 
 theorem mono (f g : Nat → Nat) (n : Nat) (he : ∀ i, i<n → f i ≤ g i) :
@@ -50,7 +50,7 @@ theorem boundSingle (F : Family Nat) (b : Nat) (hs : Single F) : card F b ≤ 1 
       split
       · next h => have e := hp (i,j) h; subst p; simp
       · exact Nat.zero_le _
-    · rw [point]; split <;> omega
+    · rw [point]; split <;> simp
   · rw [point]; split <;> omega
 
 theorem partition (F : Family Nat) (Q : Mask Nat) (b : Nat) :
@@ -115,7 +115,7 @@ theorem induced (Q : Mask Nat) (b : Nat) :
         induction k with
         | zero => rfl
         | succ k ih => rw [total,ih]
-    apply Nat.le_antisymm <;> apply mono <;> intro j hj <;> rw [eq j hj]
+    apply Nat.le_antisymm <;> apply mono <;> intro j hj <;> rw [eq j hj] <;> exact Nat.le_refl _
   rw [he]
   clear he
   induction b with
@@ -124,12 +124,12 @@ theorem induced (Q : Mask Nat) (b : Nat) :
     apply Nat.le_antisymm <;> apply mono <;> intro j hj <;>
       simp [f,Nat.min_eq_right (show j+1≤5 by omega)]
   | succ b ih =>
-    rw [Nat.add_succ,total,ih,stepQ]
+    rw [Nat.add_succ,total,ih,stepQ Q (5+b)]
     have hl := limits Q 5 b
     by_cases q : Q (5+b)
     · simp only [f,q,if_true,Nat.min_eq_left (show 5≤5+b+1 by omega)]
       rw [show selected Q (5+b)+1-selected Q 5 = (selected Q (5+b)-selected Q 5)+1 by omega,
-          Nat.mul_succ]
+          Nat.mul_succ (selected Q 5) (selected Q (5+b)-selected Q 5)]
       omega
     · simp [f,q]
 

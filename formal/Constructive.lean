@@ -12,7 +12,7 @@ inductive Tree (A : Type) where
 
 def read : Tree α → Edge α → Edge α
   | .leaf p, _ => p
-  | .ask q y n, p => if hit q p then read y p else read n p
+  | .ask q y n, p => bif hit q p then read y p else read n p
 
 def height : Tree α → Nat
   | .leaf _ => 0
@@ -48,7 +48,6 @@ theorem generated (f : Policy α) (d : Nat) (xs : List (Edge α)) (t : Tree α)
       | cons => simp [grow] at ok
   | succ d ih =>
     rw [grow] at ok
-    dsimp only at ok
     cases hy : grow f d (xs.filter (hit (f xs))) <;>
       cases hn : grow f d (xs.filter (fun p => !(hit (f xs) p))) <;>
       simp only [hy, hn] at ok
@@ -148,7 +147,7 @@ theorem lift_correct [DecidableEq α] (t : Tree α) (a b : α) (x y : Bool)
       exact Or.symm (refine_correct b a y x)
   | ask q l r il ir =>
     simp only [read, hit, lift] at h ⊢
-    cases e : q a && q b <;> simp only [e, Bool.false_eq_true, ↓reduceIte] at h ⊢
+    cases e : q a && q b <;> rw [e] at h
     · exact ir h
     · exact il h
 
@@ -161,7 +160,29 @@ theorem lift_height [DecidableEq α] (t : Tree α) : height (lift t) = height t 
     simp only [height, lift, il, ir]
     omega
 
+-- A residual with five universal looped sites and 24r independent sites.
+-- At budget h=4(k+2), there is no split into two halves of size at most 2^(h-1).
+theorem powers (k : Nat) : ∃ r : Nat, 1 ≤ r ∧ 2^(4*(k+2)) = 120*r+16 := by
+  induction k with
+  | zero => exact ⟨2,by decide,rfl⟩
+  | succ k ih =>
+    obtain ⟨r, hr, h⟩ := ih
+    refine ⟨16*r+2,by omega,?_⟩
+    rw [show 4*(k+1+2) = 4*(k+2)+4 by omega, Nat.pow_add, h]
+    omega
+
+theorem noSplit (k : Nat) :
+    ∃ b : Nat, 15+5*b+1 = 2^(4*(k+2)) ∧
+      ∀ x y : Nat, x ≤ 5 → y ≤ b →
+        ¬(2^(4*(k+2)) ≤ x*(x+1+2*y)+2 ∧ x*(x+1+2*y) ≤ 2^(4*(k+2))) := by
+  obtain ⟨r,hr,h⟩ := powers k
+  refine ⟨24*r,by omega,?_⟩
+  intro x y hx hy
+  have casesX : x=0 ∨ x=1 ∨ x=2 ∨ x=3 ∨ x=4 ∨ x=5 := by omega
+  rcases casesX with a|a|a|a|a|a <;> subst x <;> omega
+
 end QuantAge.Six
+#print axioms QuantAge.Six.noSplit
 #print axioms QuantAge.Six.generated
 #print axioms QuantAge.Six.split_exact
 #print axioms QuantAge.Six.merge_exact

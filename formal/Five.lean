@@ -10,14 +10,14 @@ structure Rules where
   hook : Nat → Nat → Nat → Prop
   restrict : ∀ a b c P, b ≤ c → R a c P → R a b P
   two : ∀ b P, 3+2*b ≤ P → R 2 b P
-  rows : ∀ r s t P, 1 ≤ s → r*s+t ≤ P → 4*s ≤ P → r ≤ 4 → C r s t P
+  rows : ∀ r s t P, 1 ≤ s → r*s+t ≤ P → 4*s ≤ P → r ≤ 4 → 1 ≤ r → C r s t P
   binary : ∀ s t P, 1 ≤ s → 2*s+t ≤ P → C 2 s t P
   threeHook : ∀ s t P, 1 ≤ s → 3*s+t ≤ P → hook s t P
   splitCone : ∀ s t l P, l ≤ t → C 2 s l P → hook s (t-l) P → C 5 s t (2*P)
   peel : ∀ a b y P, y ≤ b → R a y P → C (a+1) (b-y+1) y P → R (a+1) b (2*P)
   allColumns : ∀ b P, R 3 b P → R 2 (b+3) P → R 5 b (2*P)
-  necessary : ∀ b P, R 5 b P → ∃ x y : Nat, x ≤ 5 ∧ y ≤ b ∧
-    x*(x+1+2*y) ≤ P ∧ 2*(15+5*b) ≤ P+x*(x+1+2*y)
+  necessary : ∀ b h, R 5 b (2^h) → ∃ x y : Nat, x ≤ 5 ∧ y ≤ b ∧
+    x*(x+1+2*y) ≤ 2^h ∧ 2*(15+5*b) ≤ 2^h+x*(x+1+2*y)
 
 -- Rules are only needed at dyadic budgets. Parameterizing the relation by
 -- capacity permits monotone interpolation at other values.
@@ -105,7 +105,7 @@ theorem classification (g : Rules) (b h : Nat) (hf : 15+5*b ≤ 2^h) :
   dsimp only at mods
   refine ⟨⟨?_,fun e => sufficient g b _ (by omega)⟩,sufficient g b _ ?_⟩
   · intro ok e
-    obtain ⟨x,y,hx,hy,u,v⟩ := g.necessary _ _ ok
+    obtain ⟨x,y,hx,hy,u,v⟩ := g.necessary b (n+4) ok
     have opts : x=0 ∨ x=1 ∨ x=2 ∨ x=3 ∨ x=4 ∨ x=5 := by omega
     rcases opts with a|a|a|a|a|a <;> subst x <;> omega
   · rw [Nat.pow_succ]

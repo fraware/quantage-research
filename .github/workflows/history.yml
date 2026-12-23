@@ -1,10 +1,10 @@
 name: Phase II historical replay
 on:
   pull_request:
-    paths: ["phase5/**", "runs/20261223-phase-v/**", "phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml", "runs/20261223-phase-ii-history/**"]
+    paths: ["phase6/**", "runs/20261223-phase-vi/**", "phase5/**", "runs/20261223-phase-v/**", "phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml", "runs/20261223-phase-ii-history/**"]
   push:
     branches: [main]
-    paths: ["phase5/**", "runs/20261223-phase-v/**", "phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml"]
+    paths: ["phase6/**", "runs/20261223-phase-vi/**", "phase5/**", "runs/20261223-phase-v/**", "phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +42,7 @@ jobs:
           cmp "$RUNNER_TEMP/freeze.json" runs/20261223-phase-v/freeze.json
           python -m phase5.twins > "$RUNNER_TEMP/trees.json"
           cmp "$RUNNER_TEMP/trees.json" runs/20261223-phase-v/trees.json
+          python -m unittest discover -s phase6 -p "test_*.py"
           mkdir evidence
           git rev-parse HEAD > evidence/head.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -69,11 +70,19 @@ jobs:
           ref: ee644ccf3cd2d854a354695291efc5228b4b4ccb
           path: toolkit
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pasqal-io/Pulser
+          ref: 3c76eddcc2da7026518917ecea341cc9ffe389dc
+          path: pulser_v111
+          sparse-checkout: tutorials
+          persist-credentials: false
       - name: Run trusted native controls and historical candidates
         run: |
           set -euo pipefail
           python -m pip install pulser==1.9.0 qutip==5.3.1 qiskit==2.5.2
           python -m pip freeze > evidence/packages.txt
+          python -m phase6.science pulser_v111 | tee evidence/science.log
           python -m qualification.native_order toolkit | tee evidence/native.log
           for rev in before after; do
             PYTHONPATH="$rev/pulser-core:$rev/pulser-simulation" python -m phase2.collect pulser "$rev" "evidence/$rev.json"

@@ -46,7 +46,15 @@ jobs:
           use-github-cache: false
           use-mathlib-cache: false
       - name: Check constructive witnesses
-        run: lake env lean -DwarningAsError=true formal/Constructive.lean
+        run: |
+          set -euo pipefail
+          python -m phase6.export > "$RUNNER_TEMP/Witness.lean"
+          cmp "$RUNNER_TEMP/Witness.lean" formal/Witness.lean
+          cat formal/Constructive.lean > "$RUNNER_TEMP/Six.lean"
+          echo 'namespace QuantAge.Six' >> "$RUNNER_TEMP/Six.lean"
+          cat formal/Witness.lean >> "$RUNNER_TEMP/Six.lean"
+          echo 'end QuantAge.Six' >> "$RUNNER_TEMP/Six.lean"
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/Six.lean"
       - name: Check adaptive lower bounds
         run: |
           set -euo pipefail

@@ -69,7 +69,7 @@ theorem generated (f : Policy α) (d : Nat) (xs : List (Edge α)) (t : Tree α)
     · cases ok
       obtain ⟨ly,sy⟩ := ih _ _ hy
       obtain ⟨ln,sn⟩ := ih _ _ hn
-      refine ⟨Nat.succ_le_succ (max_le ly ln), ?_⟩
+      refine ⟨Nat.succ_le_succ (by omega), ?_⟩
       intro p m
       rw [read]
       cases he : hit (f xs) p with

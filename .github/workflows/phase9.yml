@@ -27,7 +27,44 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
-          for file in Protected Growing Five Residual Counting Geometry Rows Hook Clique Rectangle; do
+          for file in Protected Growing Five Residual Counting Geometry Rows Hook Clique; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done
+          exitcode=0
+          for file in Rectangle SixSite; do
+            lean "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt" || exitcode=1
+            if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exitcode=1; fi
+          done
+          exit "$exitcode"
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pasqal-io/Pulser
+          ref: 03458f54d67d189f8f06217510838ad9c171d981
+          path: after
+          sparse-checkout: tutorials
+          persist-credentials: false
+      - run: |
+          mkdir evidence
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          python -m phase9.semantic after > evidence/semantic.json
+          python -m phase9.statistic after > evidence/statistic.json
+          diff runs/20261223-phase-ix/semantic.json evidence/semantic.json
+          diff runs/20261223-phase-ix/statistic.json evidence/statistic.json
+          python -m phase9.test_semantic after
+          python -m unittest discover -s phase9

@@ -189,13 +189,14 @@ def lastChild (l y m k : Nat) : Family Nat := fun e =>
 
 theorem lastFits (l y m k h : Nat) (le : k ≤ y)
     (last : Cone 2 (y-k+1) (4+m+k) h) : feasible none h (lastChild l y m k) := by
-  let f := fun i : Nat => if i<l+6+k then i else if i<l+6+y then i+m else i-(y-k)
+  let f := fun i : Nat => if i<l+6+k then i else if i<l+6+y then i+m else if i<l+6+y+m then i-(y-k) else i
   have inj : ∀ i j, f i = f j → i=j := by
     intro i j eq
     unfold f at eq
     by_cases ia : i<l+6+k <;> by_cases ib : i<l+6+y <;>
       by_cases ja : j<l+6+k <;> by_cases jb : j<l+6+y <;>
-      simp only [ia,ib,ja,jb,if_true,if_false] at eq <;> omega
+      by_cases ic : i<l+6+y+m <;> by_cases jc : j<l+6+y+m <;>
+      simp only [ia,ib,ja,jb,ic,jc,if_true,if_false] at eq <;> omega
   obtain ⟨tree,ht,ok⟩ := last l (l+2) (l+6+m+k) (by omega) (by omega)
   refine ⟨pull f tree,by rw [pullHeight]; exact ht, pullWorks f inj tree _ _ ?_ ok⟩
   intro e he
@@ -204,7 +205,9 @@ theorem lastFits (l y m k h : Nat) (le : k ≤ y)
     simp [f,show e.1<l+6+k by omega]
   simp only [coneGraph,interval,first]
   unfold f
-  split <;> (repeat first | split) <;> omega
+  by_cases a : e.2<l+6+k <;> by_cases b : e.2<l+6+y <;>
+    by_cases c : e.2<l+6+y+m <;>
+    simp only [a,b,c,if_true,if_false] <;> omega
 
 theorem assemble (y m k h : Nat) (le : k ≤ y)
     (yes : Sol 4 y (h+1))

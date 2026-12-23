@@ -142,15 +142,19 @@ private theorem unpack (b c : Bool) (x y : Nat) (h : step b x = step c y) :
   induction x generalizing y with
   | zero =>
     cases y with
-    | zero => cases b <;> cases c <;> first | exact ⟨rfl,rfl⟩ | cases h
+    | zero => cases b <;> cases c <;> first | exact ⟨rfl,rfl⟩ | exact Nat.noConfusion h
     | succ y =>
       change step b 0 = (step c y).succ.succ at h
-      cases b <;> cases h
+      cases b with
+      | false => exact Nat.noConfusion h
+      | true => exact Nat.noConfusion (Nat.succ.inj h)
   | succ x ih =>
     cases y with
     | zero =>
       change (step b x).succ.succ = step c 0 at h
-      cases c <;> cases h
+      cases c with
+      | false => exact Nat.noConfusion h
+      | true => exact Nat.noConfusion (Nat.succ.inj h)
     | succ y =>
       change (step b x).succ.succ = (step c y).succ.succ at h
       obtain ⟨hb, hx⟩ := ih y (Nat.succ.inj (Nat.succ.inj h))
@@ -173,10 +177,10 @@ theorem fingerprint (a b : List Bool) (width : a.length = b.length)
   induction a generalizing b with
   | nil => cases b with
     | nil => rfl
-    | cons => cases width
+    | cons => exact Nat.noConfusion width
   | cons u us ih =>
     cases b with
-    | nil => cases width
+    | nil => exact Nat.noConfusion width
     | cons v vs =>
       obtain ⟨head, tail⟩ := unpack u v (deficit us) (deficit vs) same
       cases head
@@ -194,6 +198,8 @@ theorem omitted_input {α : Type} [DecidableEq α] (queries : List α)
     intro e
     cases e
 
+#print axioms unpack
+#print axioms deficit
 end QuantAge.ProbeDesign
 #print axioms QuantAge.ProbeDesign.read_support
 #print axioms QuantAge.ProbeDesign.identify

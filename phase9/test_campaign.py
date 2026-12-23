@@ -36,3 +36,15 @@ class Campaign(unittest.TestCase):
         self.assertTrue((x[:,:,:,:,:30]==x[:1,:,:1,:1,:30]).all())
         self.assertTrue((x[:,:,:,3]==x[:1,:,:1,3]).all())
         self.assertTrue((y[:,:,:,:,:30]==y[:,:,:,:1,:30]).all())
+
+    def test_parity_with_leakage(self):
+        from phase9.coherence import decompose
+        rng = np.random.default_rng(20261223)
+        states = rng.normal(size=(10,256))+1j*rng.normal(size=(10,256))
+        states[:3] = 0
+        states[:3,85] = 1
+        states[:3,170] = (1,-1,1j)
+        states /= np.linalg.norm(states,axis=1,keepdims=True)
+        result = decompose(states)
+        np.testing.assert_allclose(result[:3,3],[1,0,.5],atol=1e-12)
+        self.assertTrue((result>=-1e-12).all())

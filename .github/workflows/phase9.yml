@@ -75,6 +75,7 @@ jobs:
           python -m phase9.native after evidence
           (cd runs/20261223-phase-ix && sha256sum -c SHA256SUMS)
           python -m phase9.audit --path evidence > evidence/replay.json
+          python -m phase9.coherence --path evidence > evidence/coherence.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

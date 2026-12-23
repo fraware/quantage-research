@@ -21,6 +21,12 @@ La recherche utilise une décomposition symétrique en 250 pas avec polynôme d�
 
 [Analyse complète](analysis.json). Moyenne périodique moins signée en points de pourcentage avec intervalles descriptifs à 95 % par rééchantillonnage des huit graines entières, 50 000 réplications, graine 9188. Masse +1,25 [−1,28, +3,71], fidélité −1,96 [−5,06, +0,90], défauts −0,90 [−2,19, +0,33]. Les trois intervalles incluent zéro. L’interaction de fidélité entre carré amputé et rectangle vaut −7,86 [−13,46, −3,05]. Sur le rectangle, une réflexion échange les couleurs et préserve le Hamiltonien global et l’état initial. Les amplitudes des damiers coïncident et les deux premiers critères aussi. Sur le périmètre, la rotation d’un quart de tour conserve les couleurs. L’égalité n’y est pas garantie. Huit graines, comparaisons multiples sans ajustement, bruits hypothétiques et géométries fixes limitent toute généralisation. La fidélité utilise l’état complexe simulé et demanderait une mesure supplémentaire en laboratoire.
 
+## Diagnostic exploratoire de phase
+
+Après lecture des résultats, nous décomposons exactement la fidélité pour les états purs simulés. Pour les deux amplitudes a et b, elle vaut la masse moins (|a|−|b|)²/2 et moins |a||b|−Re(a* b), où l’étoile désigne la conjugaison. Sur le carré amputé, la différence périodique moins signée se décompose en +0,89 point de masse, +0,29 point grâce à un meilleur équilibre et −6,89 points liés à la phase, soit −5,71 points. Cette identité explique l’écart observé sans identifier sa cause dynamique. [Données par graine](coherence.json).
+
+Le [calcul de parité](../../phase9/coherence.py) applique virtuellement X sur les sites à un du mot 01010101. Les damiers deviennent les deux mots constants. Pour k de 0 à 7, prendre θ=kπ/8 et calculer la parité dans la base de cos(θ)X+sin(θ)Y sur les huit sites. Le produit envoie chaque mot de poids w sur son complément avec phase exp(i(8−2w)θ). La somme pondérée par (−1)^k annule tous les termes de poids 1 à 7 par sommation géométrique. Diviser cette somme par 16 donne Re(a* b). Les 432 reconstructions coïncident à 10⁻¹² près avec les calculs directs, y compris en présence d’amplitudes hors des damiers. Cette opération idéale exige de distinguer les sous-réseaux. Sa réalisation sur le matériel considéré et son coût statistique restent à établir. Aucune mesure supplémentaire n’a été effectuée en laboratoire.
+
 ## Arbres et extraction
 
 Lean 4.30.0 vérifie [la construction](../../formal/Rectangle.lean), [la borne réciproque](../../formal/RectangleCount.lean) et [la classification à six](../../formal/SixSite.lean). Les sorties de dépendances indiquent uniquement extensionnalité propositionnelle, choix classique et Quot.sound. Le [théorème classique](../../phase9/RECTANGLE.md) lève la prémisse externe de la réserve 3h. La [nouvelle preuve](../../phase9/FRONTIER.md) réduit cette réserve à h−7 pour h≥32, avec calcul entier sur grille et contrôle de l’erreur entre les points. Elle établit aussi une obstruction aux deux seules coupes utilisées pour une réserve constante uniforme sur les résidus. La [classification à sept](../../phase9/SEVEN.md) révèle une obstruction récursive. Ces deux derniers résultats restent hors Lean. Égalité universelle et marge constante pour les registres complets restent ouvertes.
@@ -39,6 +45,7 @@ Base, graines et conditions dans le protocole. Python 3.12.16, NumPy 2.3.5, SciP
     mkdir -p evidence
     python -m phase9.native after evidence
     python -m phase9.audit --path evidence
+    python -m phase9.coherence --path evidence
     python -m phase9.test_semantic after
 
 Le rejeu local intégral retrouve toutes les propositions à l’identique et les scores à 10⁻¹² près. Les versions numériques peuvent changer les quasi-égalités. L’audit recalcule les trois critères par chaînes de bits et vecteur cible. Les fichiers NPZ contiennent les propositions, les scores et les amplitudes, sans les tirs individuels. La revue interne ne remplace pas une évaluation indépendante. C23 reste réservé.

@@ -41,3 +41,20 @@ Apply the preceding dyadic row criterion on no and induction on a on yes. This p
 ## Finite audit
 
 Run python -m phase7.completion. The program follows the actual phase VI search, takes the first negative answer and the next floor(.52 log₂ N) levels, then checks the terminal criteria, continuing with stored decisions where necessary. It uses the independent transition reconstruction. Counts of terminals and cuts are per distinct ordered quotient and depth within each run. These finite prefixes need not coincide with the asymptotic construction. At depth 20 none of the 32 frontier paths closes immediately. Up to 12 further explicit decisions out of 14 are needed by this checker. The invariant is useful on subfamilies. It leaves the general step from the logarithmic prefix to these subfamilies unresolved.
+
+## Exact classification for five universal sites
+
+For every b≥0 let h=⌈log₂(15+5b)⌉. Then R(5,b) needs exactly h questions except when
+
+    15+5b = 2^h−1,
+
+in which case it needs h+1. Equivalently the exceptions are b=(16^j−16)/5 for j≥1. Here h is always at least four. The no-split argument of phase VI handles h divisible by four from eight on. For h=4 the only b is zero and neither 7 nor 8 is triangular. The [general upper bound](DUMMY.md) supplies h+1 in all exceptional cases.
+
+For the converse, first take h≥10, P=2^h. Enlarge b to the greatest b′ with 15+5b′≤P−2. This is possible in the nonexceptional case since 5 does not divide P. Choose four clique sites and y=P/8−3 independent sites. The affirmative branch has 10+4y=P/2−2 targets and closes by the four-site theorem. The negative branch is C(5,s,y) with s=b′−y+1. Its mass is at most P/2. Indeed b′≥(P−21)/5 ensures y≤b′, and b′≤P/5−3 gives
+
+    1 ≤ s ≤ 3P/40+1 ≤ P/8,
+    6(s+⌈log₂ s⌉) ≤ 9P/20+6(h−2) ≤ P/2.
+
+The last step uses 120(h−2)≤2^h, true at ten and preserved by doubling. Consequently the cone quotient with budget P/2 is at least six. The function q−popcount(q)+1 is weakly increasing since adding one increases the population count by at most one. At six it equals five. Thus the negative branch closes and restricting removes the padded sites.
+
+The finite bridge uses verified decision trees for (h,b′) equal to (5,3), (6,9), (7,22), (8,47), (9,99). Each is the largest nonexceptional width at its depth. Run python -m phase7.five to regenerate the witnesses and replay every cut and leaf independently of the search transitions. This is a computer-assisted written proof. Its finite checks, the positive construction and the imported rectangle theorem are outside the Lean certificate. It classifies R(5,b), not all boundary widths.

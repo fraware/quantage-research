@@ -57,3 +57,13 @@ La commande python -m phase7.stress after evidence exécute les cellules 31 et 3
 6. Sans les deux termes
 
 Une réussite exclut que l'une de ces suppressions suffise à restaurer le classement spatial en général. L'identification de la bonne convention demeure distincte.
+
+### Résultat de la contre-épreuve
+
+Le [rejeu natif](https://github.com/fraware/quantage-research/actions/runs/51437871261) confirme l'inversion simultanée. Les pertes de la cellule 33 sont 0,995807 et 0,927782 sur les deux lots de mille tirs. La population spatiale signée donne −1,082255 et −2,780613. Même après retrait des deux termes, le calcul périodique donne −0,470902 et 0,000924. Le [rapport](stress.json) et les [données](stress.npz.b64) proviennent de l'artefact 17707306004. Exécuter python -m phase7.weighting pour la vérification indépendante.
+
+Sur ce périmètre, la parité de l'indice est celle de la somme des coordonnées. Après les deux retraits, chaque paire ordonnée distincte apparaît exactement une fois avec le même signe que dans la lecture spatiale signée. Pour chaque déplacement δ, soit cδ la moyenne des covariances signées multipliées par quatre et nδ son nombre de paires. Les deux calculs valent alors respectivement Σ cδ et Σ nδ cδ / 12 sur les 48 déplacements non vides. Le poids relatif des déplacements suffit à changer la décision.
+
+### Complément de combinatoire
+
+La [classification à cinq sites universels](../../phase7/COMPLETION.md) donne une question de plus que le comptage exactement pour b=(16^j−16)/5 avec j entier positif. La commande python -m phase7.five régénère et contrôle les cinq [cas intermédiaires](five.json). La démonstration assistée par calcul utilise le théorème des rectangles de Chang et Hwang. La suffisance aux frontières générales reste ouverte.

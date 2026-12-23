@@ -760,5 +760,30 @@
     ],
     "verification_report": "runs/20261223-phase-vii/summary.md",
     "limitations": "Contre-exemple à la seule condition de masse. Suffisance universelle ouverte."
+  },
+  {
+    "id": "P7-FIVE",
+    "status": "verified",
+    "statement": "Pour R(5,b), le comptage est atteint sauf pour b=(16^j−16)/5, j entier positif. Le surcoût y vaut un.",
+    "evidence": [
+      "phase7/COMPLETION.md",
+      "phase7/five.py",
+      "runs/20261223-phase-vii/five.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Preuve écrite avec cinq vérifications finies, théorème des rectangles importé. Pas de certification Lean complète."
+  },
+  {
+    "id": "P7-WEIGHT",
+    "status": "verified",
+    "statement": "Les impulsions 249 et 54 changent de rang par la seule pondération des déplacements en simulation idéale.",
+    "evidence": [
+      "phase7/stress.py",
+      "phase7/weighting.py",
+      "runs/20261223-phase-vii/stress.json",
+      "runs/20261223-phase-vii/stress.npz.b64"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Contre-épreuve exploratoire sur la même grille, sans indépendance ni conclusion matérielle."
   }
 ]

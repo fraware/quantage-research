@@ -50,18 +50,18 @@ def distinct : List Nat → Bool
 def separates (targets rows : List Nat) :=
   distinct (targets.map (fun x => signature x rows))
 
-def universe := [0,1,2,3,4,5,6,7]
+def rowDomain := [0,1,2,3,4,5,6,7]
 def pairs := [1,2,4,3,5,6]
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 theorem pair_three_optimal :
     separates pairs [1,2,4] = true ∧
-    ∀ xs : List Nat, xs.length < 3 → (∀ x ∈ xs, x ∈ universe) →
+    ∀ xs : List Nat, xs.length < 3 → (∀ x ∈ xs, x ∈ rowDomain) →
       separates pairs xs = false := by
   refine ⟨rfl, ?_⟩
   intro xs h legal
-  apply sound universe xs _ legal
+  apply sound rowDomain xs _ legal
   have small : xs.length = 0 ∨ xs.length = 1 ∨ xs.length = 2 := by
     cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
     | inr e => exact Or.inr (Or.inr e)

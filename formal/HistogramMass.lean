@@ -10,6 +10,7 @@ def joinMask (s t : Support n) : Support n := fun i => s i || t i
 -- Counting a row repeatedly represents its integer multiplicity.
 structure Row (n : Nat) where
   miss : Support n → Bool
+  emptyLaw : ∀ s, (∀ i, s i = false) → miss s = false
   unionLaw : ∀ s t, miss (joinMask s t) = (miss s || miss t)
 
 def score (s : Support n) : List (Row n) → Nat
@@ -71,28 +72,48 @@ theorem positive (rs : List (Row n)) (hn : 2 ≤ n) (sep : identifies rs)
   have ti : t i = false := if_pos rfl
   exact Bool.noConfusion (hj.symm.trans (eq.trans ti))
 
--- Enumerate nonempty supports by positive integers.
-def code (n x : Nat) : Support n := fun i => x.testBit i.val
+private theorem splitSupport (s : Support n) (k : Nat) (lt : k ≤ n) :
+    active s ∨ ∀ i : Fin n, i.val < k → s i = false := by
+  induction k with
+  | zero => exact Or.inr (fun _ h => False.elim (Nat.not_lt_zero _ h))
+  | succ k ih =>
+    cases ih (Nat.le_of_succ_le lt) with
+    | inl a => exact Or.inl a
+    | inr none =>
+      let j : Fin n := ⟨k, lt⟩
+      cases h : s j with
+      | true => exact Or.inl ⟨j,h⟩
+      | false =>
+        right
+        intro i hi
+        cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with
+        | inl l => exact none i l
+        | inr eq => exact (congrArg s (show i = j from Fin.ext eq)).trans h
 
-theorem code_inj (x y : Nat) (hx : x < 2^n) (hy : y < 2^n)
-    (same : ∀ i, code n x i = code n y i) : x = y := by
-  apply Nat.eq_of_testBit_eq
-  intro i
-  by_cases h : i < n
-  · exact same ⟨i,h⟩
-  · have le := Nat.pow_le_pow_right Nat.zero_lt_two (Nat.le_of_not_gt h)
-    exact (Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hx le)).trans
-      (Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hy le)).symm
+private theorem emptyScore (s : Support n) (empty : ∀ i, s i = false)
+    (rs : List (Row n)) : score s rs = 0 := by
+  induction rs with
+  | nil => rfl
+  | cons r rs ih =>
+    change (if r.miss s then 1 else 0) + score s rs = 0
+    rw [r.emptyLaw s empty, ih]
+    rfl
 
-theorem code_active (x : Nat) (hx : x+1 < 2^n) : active (code n (x+1)) := by
-  have bit := Nat.testBit_log2 (Nat.succ_ne_zero x)
-  have lt : (x+1).log2 < n := by
-    apply Nat.lt_of_not_ge
-    intro ge
-    have none := Nat.testBit_lt_two_pow
-      (Nat.lt_of_lt_of_le hx (Nat.pow_le_pow_right Nat.zero_lt_two ge))
-    exact Bool.noConfusion (bit.symm.trans none)
-  exact ⟨⟨_,lt⟩, bit⟩
+theorem extended (rs : List (Row n)) (hn : 2 ≤ n) (sep : identifies rs)
+    (s t : Support n) (eq : score s rs = score t rs) (i : Fin n) : s i = t i := by
+  cases splitSupport s n (Nat.le_refl _) with
+  | inl a =>
+    cases splitSupport t n (Nat.le_refl _) with
+    | inl b => exact sep s t a b eq i
+    | inr z =>
+      exact False.elim (Nat.ne_of_gt (positive rs hn sep s a)
+        (eq.trans (emptyScore t (fun j => z j j.isLt) rs)))
+  | inr z =>
+    cases splitSupport t n (Nat.le_refl _) with
+    | inl b =>
+      exact False.elim (Nat.ne_of_gt (positive rs hn sep t b)
+        (eq.symm.trans (emptyScore s (fun j => z j j.isLt) rs)))
+    | inr w => exact (z i i.isLt).trans (w i i.isLt).symm
 
 private theorem remove_one {α : Type} (x : α) (xs : List α) (hx : x ∈ xs) :
     ∃ ys : List α, ys.length + 1 = xs.length ∧ ∀ y ∈ xs, y ≠ x → y ∈ ys := by
@@ -114,44 +135,70 @@ private theorem remove_one {α : Type} (x : α) (xs : List α) (hx : x ∈ xs) :
       | head => exact List.mem_cons_self
       | tail _ m => exact List.mem_cons_of_mem _ (keep _ m ne)
 
-private theorem capacity (k : Nat) (f : Nat → Nat) (xs : List Nat)
-    (inj : ∀ i j, i < k → j < k → f i = f j → i = j)
-    (mem : ∀ i, i < k → f i ∈ xs) : k ≤ xs.length := by
-  induction k generalizing xs with
-  | zero => exact Nat.zero_le _
+-- Consume one response slot per prefix, preserving all unused slots.
+private theorem consume (k : Nat) (bound : k ≤ n) (f : Support n → Nat)
+    (xs : List Nat) (mem : ∀ s, f s ∈ xs)
+    (inj : ∀ s t, f s = f t → ∀ i : Fin n, i.val < k → s i = t i) :
+    ∃ ys : List Nat, ys.length + 2^k = xs.length ∧
+      ∀ y ∈ xs, (∀ s, y ≠ f s) → y ∈ ys := by
+  induction k generalizing f xs with
+  | zero =>
+    let z : Support n := fun _ => false
+    obtain ⟨ys,len,keep⟩ := remove_one _ _ (mem z)
+    exact ⟨ys,len,fun y h ne => keep y h (ne z)⟩
   | succ k ih =>
-    obtain ⟨ys, len, keep⟩ := remove_one _ _ (mem k (Nat.lt_succ_self _))
-    rw [← len]
-    apply Nat.succ_le_succ
-    apply ih ys (fun i j a b => inj i j (Nat.lt_succ_of_lt a) (Nat.lt_succ_of_lt b))
-    intro i hi
-    have h := Nat.lt_succ_of_lt hi
-    exact keep _ (mem i h) (fun eq => Nat.ne_of_lt hi (inj i k h (Nat.lt_succ_self _) eq))
+    let setBit (b : Bool) (s : Support n) : Support n :=
+      fun i => if i.val = k then b else s i
+    let g (b : Bool) (s : Support n) := f (setBit b s)
+    have sub (b : Bool) (s t : Support n) (e : g b s = g b t)
+        (i : Fin n) (l : i.val < k) : s i = t i := by
+      have h := inj (setBit b s) (setBit b t) e i (Nat.lt_succ_of_lt l)
+      unfold setBit at h
+      rw [if_neg (Nat.ne_of_lt l), if_neg (Nat.ne_of_lt l)] at h
+      exact h
+    obtain ⟨mid, len, keep⟩ := ih (Nat.le_of_succ_le bound) (g false) xs
+      (fun s => mem (setBit false s)) (sub false)
+    have avail (s : Support n) : g true s ∈ mid := by
+      apply keep _ (mem (setBit true s))
+      intro t e
+      have h := inj (setBit true s) (setBit false t) e ⟨k,bound⟩ (Nat.lt_succ_self _)
+      exact Bool.noConfusion (show true = false from h)
+    obtain ⟨ys, len', keep'⟩ := ih (Nat.le_of_succ_le bound) (g true) mid avail (sub true)
+    refine ⟨ys, ?_, ?_⟩
+    · change ys.length + (0 + 2^k + 2^k) = xs.length
+      rw [Nat.zero_add, ← Nat.add_assoc, len', len]
+    · intro y h ne
+      exact keep' y (keep y h (fun s => ne (setBit false s))) (fun s => ne (setBit true s))
+
+private def slots : Nat → List Nat
+  | 0 => [0]
+  | k+1 => (k+1) :: slots k
+
+private theorem containsSlot (k x : Nat) (h : x ≤ k) : x ∈ slots k := by
+  induction k with
+  | zero =>
+    have e := Nat.eq_zero_of_le_zero h
+    cases e
+    exact List.mem_cons_self
+  | succ k ih =>
+    cases Nat.lt_or_eq_of_le h with
+    | inl lt => exact List.mem_cons_of_mem _ (ih (Nat.le_of_lt_succ lt))
+    | inr eq => rw [eq]; exact List.mem_cons_self
+
+private theorem slotSize (k : Nat) : (slots k).length = k+1 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg Nat.succ ih
 
 theorem mass_lower (rs : List (Row n)) (hn : 2 ≤ n) (sep : identifies rs) :
     2^n - 1 ≤ rs.length := by
-  let f := fun x => score (code n (x+1)) rs
-  have next (x : Nat) (h : x < 2^n - 1) : x+1 < 2^n :=
-    Nat.lt_of_lt_of_le (Nat.succ_lt_succ h) (Nat.le_of_eq (Nat.sub_add_cancel (Nat.two_pow_pos n)))
-  have size := capacity (2^n - 1) (fun x => f x - 1) (List.range rs.length)
-  rw [List.length_range] at size
-  apply size
-  · intro i j hi hj eq
-    have a := code_active i (next i hi)
-    have b := code_active j (next j hj)
-    have e : f i = f j :=
-      (Nat.sub_add_cancel (positive rs hn sep _ a)).symm.trans
-        ((congrArg Nat.succ eq).trans (Nat.sub_add_cancel (positive rs hn sep _ b)))
-    exact Nat.succ.inj (code_inj _ _ (next i hi) (next j hj) (sep _ _ a b e))
-  · intro i hi
-    have pos : 0 < f i := positive rs hn sep _ (code_active i (next i hi))
-    exact List.mem_range.mpr (Nat.lt_of_lt_of_le
-      (Nat.sub_lt pos (Nat.zero_lt_succ 0)) (bounded _ rs))
+  obtain ⟨ys, len, _⟩ := consume n (Nat.le_refl n) (fun s => score s rs) (slots rs.length)
+    (fun s => containsSlot _ _ (bounded s rs)) (fun s t e i _ => extended rs hn sep s t e i)
+  rw [slotSize] at len
+  have le : 2^n ≤ rs.length + 1 := Nat.le_trans (Nat.le_add_left _ _) (Nat.le_of_eq len)
+  exact Nat.sub_le_of_le_add le
 
 end QuantAge.Mass
-#print axioms QuantAge.Mass.code_inj
-#print axioms QuantAge.Mass.code_active
-#print axioms QuantAge.Mass.bounded
-#print axioms QuantAge.Mass.invisible
 #print axioms QuantAge.Mass.positive
+#print axioms QuantAge.Mass.extended
 #print axioms QuantAge.Mass.mass_lower

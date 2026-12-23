@@ -105,17 +105,74 @@ theorem minimal (rs : List (Mask n)) (hn : 2 ≤ n) (hs : separates rs) :
     n ≤ rs.length :=
   count n (Nat.le_refl n) rs (fun i _ => necessary rs hn hs i)
 
-def singletons (n : Nat) : List (Mask n) :=
-  (List.finRange n).map (fun i j => j = i)
+def build (n : Nat) : Nat → List (Mask n)
+  | 0 => []
+  | k+1 => (fun j => j.val = k) :: build n k
+
+private theorem built (k : Nat) (i : Fin n) (h : i.val < k) :
+    ∃ r ∈ build n k, isolates r i := by
+  induction k with
+  | zero => exact False.elim (Nat.not_lt_zero _ h)
+  | succ k ih =>
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | inl lt =>
+      obtain ⟨r, mem, one⟩ := ih lt
+      exact ⟨r, List.mem_cons_of_mem _ mem, one⟩
+    | inr eq =>
+      exact ⟨fun j => j.val = k, List.mem_cons_self, eq,
+        fun j hj => Fin.ext (hj.trans eq.symm)⟩
+
+private theorem size (n k : Nat) : (build n k).length = k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg Nat.succ ih
 
 theorem optimal (n : Nat) :
-    separates (singletons n) ∧ (singletons n).length = n := by
-  constructor
-  · apply sufficient
-    intro i
-    exact ⟨fun j => j = i, List.mem_map_of_mem (f := fun i j => j = i)
-      (List.mem_finRange i), rfl, fun _ e => e⟩
-  · exact (List.length_map).trans List.length_finRange
+    separates (build n n) ∧ (build n n).length = n :=
+  ⟨sufficient _ (fun i => built n i i.isLt), size n n⟩
+
+-- The deficit in a histogram of singleton probes of weights 1,2,4,...
+-- is the binary number whose bits are the support indicators.
+def step (b : Bool) (x : Nat) := (if b then 1 else 0) + (x + x)
+
+private theorem unpack (b c : Bool) (x y : Nat) (h : step b x = step c y) :
+    b = c ∧ x = y := by
+  induction x generalizing y with
+  | zero =>
+    cases y with
+    | zero => cases b <;> cases c <;> first | exact ⟨rfl,rfl⟩ | cases h
+    | succ y =>
+      unfold step at h
+      rw [Nat.succ_add, Nat.add_succ, Nat.add_succ, Nat.add_succ] at h
+      cases b <;> cases h
+  | succ x ih =>
+    have inc (a : Bool) (m : Nat) : step a (m+1) = (step a m).succ.succ := by
+      unfold step
+      rw [Nat.succ_add, Nat.add_succ, Nat.add_succ, Nat.add_succ]
+    rw [inc] at h
+    cases y with
+    | zero => cases c <;> cases h
+    | succ y =>
+      rw [inc] at h
+      obtain ⟨hb, hx⟩ := ih y (Nat.succ.inj (Nat.succ.inj h))
+      exact ⟨hb, congrArg Nat.succ hx⟩
+
+def deficit : List Bool → Nat
+  | [] => 0
+  | b :: rest => step b (deficit rest)
+
+theorem fingerprint (a b : List Bool) (width : a.length = b.length)
+    (same : deficit a = deficit b) : a = b := by
+  induction a generalizing b with
+  | nil => cases b with
+    | nil => rfl
+    | cons => cases width
+  | cons u us ih =>
+    cases b with
+    | nil => cases width
+    | cons v vs =>
+      obtain ⟨head, tail⟩ := unpack u v (deficit us) (deficit vs) same
+      exact congrArg₂ List.cons head (ih vs (Nat.succ.inj width) tail)
 
 -- If arbitrary Boolean functions are allowed, every omitted input is a blind spot.
 theorem omitted_input {α : Type} [DecidableEq α] (queries : List α)
@@ -137,3 +194,5 @@ end QuantAge.ProbeDesign
 #print axioms QuantAge.ProbeDesign.minimal
 #print axioms QuantAge.ProbeDesign.optimal
 #print axioms QuantAge.ProbeDesign.omitted_input
+
+#print axioms QuantAge.ProbeDesign.fingerprint

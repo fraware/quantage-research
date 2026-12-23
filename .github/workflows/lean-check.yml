@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true formal/ProbeDesign.lean | tee "$RUNNER_TEMP/design.txt"
-          for t in read_support identify sufficient necessary minimal optimal omitted_input; do
+          for t in read_support identify sufficient necessary minimal optimal omitted_input fingerprint; do
             grep -Fx "'QuantAge.ProbeDesign.$t' does not depend on any axioms" "$RUNNER_TEMP/design.txt"
           done
       - name: Compile the pinned theorem and audit axioms

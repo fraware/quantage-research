@@ -162,7 +162,10 @@ private theorem consume (k : Nat) (bound : k ≤ n) (f : Support n → Nat)
       apply keep _ (mem (setBit true s))
       intro t e
       have h := inj (setBit true s) (setBit false t) e ⟨k,bound⟩ (Nat.lt_succ_self _)
-      exact Bool.noConfusion (show true = false from h)
+      change (if k = k then true else s ⟨k,bound⟩) =
+        (if k = k then false else t ⟨k,bound⟩) at h
+      rw [if_pos rfl, if_pos rfl] at h
+      exact Bool.noConfusion h
     obtain ⟨ys, len', keep'⟩ := ih (Nat.le_of_succ_le bound) (g true) mid avail (sub true)
     refine ⟨ys, ?_, ?_⟩
     · change ys.length + (0 + 2^k + 2^k) = xs.length
@@ -196,8 +199,14 @@ theorem mass_lower (rs : List (Row n)) (hn : 2 ≤ n) (sep : identifies rs) :
     (fun s => containsSlot _ _ (bounded s rs)) (fun s t e i _ => extended rs hn sep s t e i)
   rw [slotSize] at len
   have le : 2^n ≤ rs.length + 1 := Nat.le_trans (Nat.le_add_left _ _) (Nat.le_of_eq len)
-  exact Nat.sub_le_of_le_add le
+  have reduce (x y : Nat) (h : x ≤ y+1) : x - 1 ≤ y := by
+    cases x with
+    | zero => exact Nat.zero_le _
+    | succ x => exact Nat.le_of_succ_le_succ h
+  exact reduce _ _ le
 
+#print axioms consume
+#print axioms containsSlot
 end QuantAge.Mass
 #print axioms QuantAge.Mass.positive
 #print axioms QuantAge.Mass.extended

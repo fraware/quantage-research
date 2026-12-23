@@ -1,0 +1,33 @@
+name: Phase IX verification
+on:
+  pull_request:
+    paths: ["formal/**", "phase9/**", "phase7/**", "phase6/**", "runs/20261223-phase-ix/**", ".github/workflows/phase9.yml", "lean-toolchain"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Check constructive witnesses
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP"
+          for file in Protected Growing Five Residual Counting Geometry Rows Hook Clique SixSite; do
+            lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
+            if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
+          done

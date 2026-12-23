@@ -124,6 +124,12 @@ Les [certificats comprimés](../runs/20261223-phase-vi/summary.md) atteignent la
 
 Dans le [tutoriel antiferromagnétique](../phase6/CURRENT.md), la formule par déplacement spatial exclut les variances locales. Le calcul périodique les inclut. Sur deux préparations, les conventions inversent le classement. Le contraste entre deux superpositions orthogonales conduit à une autre limite. Les observations diagonales ne suffisent pas à certifier la phase relative. Une [mesure de parité complémentaire](../phase6/FIDELITY.md) donne une borne de fidélité sous des hypothèses explicites. Aucune atteignabilité expérimentale ni décision externe sur la convention retenue ne se déduit de ces calculs.
 
+## Deux impulsions admissibles changent de rang
+
+La [phase VII](../runs/20261223-phase-vii/summary.md) compile séparément deux lectures des équations et le code périodique du tutoriel antiferromagnétique. Sur 256 impulsions, deux ont été retenues avant vérification avec le simulateur natif. La lecture spatiale signée donne 0,346 et −2,781. Les bornes positives donnent 0,083 et −1,085. Le code donne 0,131 et 0,912. Le choix du meilleur candidat change donc en simulation idéale. La convention voulue et l’effet sur une optimisation complète restent inconnus.
+
+Pour les questions adaptatives, un préfixe de deux niveaux conforme au comptage à 30 sites peut laisser 63 hypothèses impossibles à partager entre deux branches de capacité 32. Les [critères de complétion](../phase7/COMPLETION.md) ferment tous les résidus R(a,b) pour a ≤ 4. Le [critère récursif de protection](../phase7/DUMMY.md) s’applique à tout graphe fini de candidats. La suffisance de la récurrence initiale reste ouverte.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

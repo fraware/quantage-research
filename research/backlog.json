@@ -46,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Compléter les arbres au-delà du préfixe. Certifier la compression de bout en bout. Arbitrer la convention AFM. Pilote externe figé, garde indépendante requise. C23 reste réservé.",
+    "next_action": "Construire des préfixes atteignant les familles terminales de phase VII. Certifier la compression de bout en bout. Arbitrer la convention AFM. Pilote externe figé, garde indépendante requise. C23 reste réservé.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
@@ -56,7 +56,8 @@
       "P3-01",
       "P4-01",
       "P5-01",
-      "P6-01"
+      "P6-01",
+      "P7-01"
     ],
     "blocked_cycles": [
       "P2-RYD-00",

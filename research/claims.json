@@ -721,5 +721,44 @@
     ],
     "verification_report": "runs/20261223-phase-vi/summary.md",
     "limitations": "Argument écrit exploratoire, seuil non effectif. La complétion des arbres demeure ouverte."
+  },
+  {
+    "id": "P7-AFM",
+    "status": "verified",
+    "statement": "Deux séquences du tutoriel simulées par Pulser inversent le classement entre les deux lectures spatiales et le calcul périodique.",
+    "evidence": [
+      "phase7/contract.py",
+      "phase7/native.py",
+      "phase7/screen.py",
+      "runs/20261223-phase-vii/native.json",
+      "runs/20261223-phase-vii/selection.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Cas sélectionné, simulation idéale. Convention non arbitrée."
+  },
+  {
+    "id": "P7-DUMMY",
+    "status": "verified",
+    "statement": "Huit résidus présentent un surcoût exact de un sous protection, dont quatre admettent une coupe initiale compatible.",
+    "evidence": [
+      "phase7/dummy.py",
+      "phase7/DUMMY.md",
+      "runs/20261223-phase-vii/separations.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Résidus atteignables, optimalité des chemins initiaux non établie."
+  },
+  {
+    "id": "P7-CUT",
+    "status": "verified",
+    "statement": "À 30 sites, deux niveaux admissibles après la première réponse négative peuvent laisser R(6,7) impossible en six questions.",
+    "evidence": [
+      "phase7/test_completion.py",
+      "phase7/COMPLETION.md",
+      "runs/20261223-phase-vii/labelled.json",
+      "runs/20261223-phase-vii/audit.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Contre-exemple à la seule condition de masse. Suffisance universelle ouverte."
   }
 ]

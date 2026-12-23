@@ -1,3 +1,7 @@
+# QuantAge — décisions expérimentales et résidus
+
+[Phase VII](../runs/20261223-phase-vii/summary.md). Deux impulsions admissibles inversent le classement en simulation idéale. Les bornes du texte et de la formule divergent. L’arbitrage reste ouvert. Critère exact du surcoût de protection, complétion de R(a,b) pour a ≤ 4 et mauvais préfixe à 30 sites. Suffisance universelle ouverte. Pilote indépendant inchangé. C23 réservé.
+
 # QuantAge — capacité et conventions de mesure
 
 [Phase VI](../runs/20261223-phase-vi/summary.md). Profondeur exacte jusqu’à 65 532 sites. L’obstruction sur résidus généraux laisse ouverte la suffisance aux seuils initiaux. Divergence spatiale et périodique reproduite sous QuTiP. Aucune décision sur la convention souhaitée. Pilote inchangé en attente de garde indépendante. C23 reste réservé.

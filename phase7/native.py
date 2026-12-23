@@ -6,6 +6,7 @@ import sys
 import numpy as np
 from phase6.current import NEEL, SQUARE, spatial
 from phase6.science import _ring_weights
+from phase7.contract import weights
 from phase7.screen import BITS, OMEGA, matrices, scores, simulate
 
 RUN = Path("runs/20261223-phase-vii")
@@ -64,7 +65,8 @@ def evaluate(root, output):
     params = selection()
     terms = [spatial(positive_only=False),spatial(positive_only=True),
              _ring_weights(12,range(-6,7),4)]
-    w = matrices(terms)
+    w = matrices(weights(root))
+    np.testing.assert_allclose(w,matrices(terms),rtol=0,atol=1e-14)
     np.random.seed(71224)
     raw, samples, physical = [], [], []
     for z in params:
@@ -96,6 +98,8 @@ def evaluate(root, output):
     np.savez_compressed(output/"native.npz",probabilities=raw,counts=samples)
     estimate = simulate(params,steps=1000)
     pop,se = scores(raw,w)
+    baseline = json.loads((RUN/"native.json").read_text())
+    np.testing.assert_allclose(pop,baseline["population"],rtol=0,atol=1e-4)
     observed = scores(samples/1000,w)[0]
     # Paired repetitions use common shots across definitions, independent across pulses.
     rng = np.random.default_rng(71225)

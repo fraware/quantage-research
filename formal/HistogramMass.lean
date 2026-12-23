@@ -39,11 +39,11 @@ theorem invisible (s t : Support n) (rs : List (Row n)) (h : score s rs = 0) :
     cases e : r.miss s with
     | false =>
       rw [e] at h
-      rw [ih (Nat.eq_zero_of_add_eq_zero_right h)]
+      rw [ih (Nat.eq_zero_of_add_eq_zero_left h)]
       rfl
     | true =>
       rw [e] at h
-      have z : 1 = 0 := Nat.eq_zero_of_add_eq_zero_left h
+      have z : 1 = 0 := Nat.eq_zero_of_add_eq_zero_right h
       exact Nat.noConfusion z
 
 def identifies (rs : List (Row n)) :=
@@ -85,17 +85,14 @@ theorem code_inj (x y : Nat) (hx : x < 2^n) (hy : y < 2^n)
       (Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hy le)).symm
 
 theorem code_active (x : Nat) (hx : x+1 < 2^n) : active (code n (x+1)) := by
-  apply Classical.byContradiction
-  intro h
-  have z : x+1 = 0 := by
-    apply code_inj _ _ hx (Nat.lt_trans (Nat.zero_lt_succ x) hx)
-    intro i
-    have e : code n 0 i = false := Nat.testBit_lt_two_pow (Nat.two_pow_pos _)
-    rw [e]
-    cases b : code n (x+1) i with
-    | false => rfl
-    | true => exact False.elim (h ⟨i,b⟩)
-  exact Nat.noConfusion z
+  have bit := Nat.testBit_log2 (Nat.succ_ne_zero x)
+  have lt : (x+1).log2 < n := by
+    apply Nat.lt_of_not_ge
+    intro ge
+    have none := Nat.testBit_lt_two_pow
+      (Nat.lt_of_lt_of_le hx (Nat.pow_le_pow_right Nat.zero_lt_two ge))
+    exact Bool.noConfusion (bit.symm.trans none)
+  exact ⟨⟨_,lt⟩, bit⟩
 
 private theorem remove_one {α : Type} (x : α) (xs : List α) (hx : x ∈ xs) :
     ∃ ys : List α, ys.length + 1 = xs.length ∧ ∀ y ∈ xs, y ≠ x → y ∈ ys := by
@@ -135,7 +132,7 @@ theorem mass_lower (rs : List (Row n)) (hn : 2 ≤ n) (sep : identifies rs) :
     2^n - 1 ≤ rs.length := by
   let f := fun x => score (code n (x+1)) rs
   have next (x : Nat) (h : x < 2^n - 1) : x+1 < 2^n :=
-    Nat.lt_of_lt_of_le (Nat.succ_lt_succ h) (Nat.sub_add_le _ _)
+    Nat.lt_of_lt_of_le (Nat.succ_lt_succ h) (Nat.le_of_eq (Nat.sub_add_cancel (Nat.two_pow_pos n)))
   have size := capacity (2^n - 1) (fun x => f x - 1) (List.range rs.length)
   rw [List.length_range] at size
   apply size
@@ -152,6 +149,8 @@ theorem mass_lower (rs : List (Row n)) (hn : 2 ≤ n) (sep : identifies rs) :
       (Nat.sub_lt pos (Nat.zero_lt_succ 0)) (bounded _ rs))
 
 end QuantAge.Mass
+#print axioms QuantAge.Mass.code_inj
+#print axioms QuantAge.Mass.code_active
 #print axioms QuantAge.Mass.bounded
 #print axioms QuantAge.Mass.invisible
 #print axioms QuantAge.Mass.positive

@@ -52,6 +52,16 @@ theorem solve (h l m u d t : Nat) (lm : l<m) (mu : m+3≤u) (hd : d≤1)
     rw [Nat.pow_add] at cap
     exact ih k (by omega) 0 (by omega) _ _ (by omega) (by omega) (by omega)
 
+theorem asCone (l u v r s t : Nat) :
+    coneGraph l u v r s t = grid l l u v 1 r s t := by
+  funext e
+  simp [grid,coneGraph]
+
+theorem asHook (l m u v s t : Nat) :
+    hookGraph l m u v s t = grid l m u v 1 3 s t := by
+  funext e
+  simp [grid,hookGraph]
+
 theorem coneRows (r s t h : Nat) (hs : 1≤s) (mass : r*s+t ≤ 2^h)
     (wide : 4*s≤2^h) (hr : r≤4) (_pos : 1≤r) : Cone r s t h := by
   intro l u v hu hv
@@ -64,7 +74,7 @@ theorem coneRows (r s t h : Nat) (hs : 1≤s) (mass : r*s+t ≤ 2^h)
   subst h
   rw [Nat.pow_add] at wide
   have w := blocks 2 k l l u v 1 r s t (Nat.le_refl _) hu hv hs hr (by omega) mass
-  simpa only [grid,coneGraph,true_and] using w
+  rw [asCone]; exact w
 
 theorem binaryRows (s t h : Nat) (hs : 1≤s) (mass : 2*s+t ≤ 2^h) : Cone 2 s t h := by
   intro l u v hu hv
@@ -74,12 +84,12 @@ theorem binaryRows (s t h : Nat) (hs : 1≤s) (mass : 2*s+t ≤ 2^h) : Cone 2 s 
     have wide := mass
     rw [Nat.pow_succ] at wide
     have w := blocks 1 k l l u v 1 2 s t (Nat.le_refl _) hu hv hs (by decide) (by omega) mass
-    simpa only [grid,coneGraph,true_and] using w
+    rw [asCone]; exact w
 
 theorem hookRows (s t h : Nat) (hs : 1≤s) (mass : 3*s+t ≤ 2^h) : Hook s t h := by
   intro l m u v lm mu uv
   have w := solve h l m u 1 t lm mu (by decide) v s uv hs mass
-  simpa only [grid,hookGraph,true_and] using w
+  rw [asHook]; exact w
 
 theorem five (b h : Nat) (cap : 15+5*b ≤ 2^h) :
     (Sol 5 b h ↔ 15+5*b+1 ≠ 2^h) ∧ Sol 5 b (h+1) :=

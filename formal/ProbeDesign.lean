@@ -172,7 +172,8 @@ theorem fingerprint (a b : List Bool) (width : a.length = b.length)
     | nil => cases width
     | cons v vs =>
       obtain ⟨head, tail⟩ := unpack u v (deficit us) (deficit vs) same
-      exact congrArg₂ List.cons head (ih vs (Nat.succ.inj width) tail)
+      cases head
+      exact congrArg (List.cons u) (ih vs (Nat.succ.inj width) tail)
 
 -- If arbitrary Boolean functions are allowed, every omitted input is a blind spot.
 theorem omitted_input {α : Type} [DecidableEq α] (queries : List α)

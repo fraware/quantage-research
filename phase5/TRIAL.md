@@ -1,0 +1,21 @@
+# Frozen external pilot, version 1
+
+Status pending independent intake. No participant data or measured expert outcomes. This defines a prospective paired pilot. Estimate descriptive paired effects only.
+
+## Custody and scope
+
+Before first exposure an independent custodian authenticates the reviewers, source provenance and reference adapter. Retain the first 24 eligible unseen historical transitions in a sealed sampling frame, in timestamp then commit order, retaining correct changes, defects and ambiguities. Record every exclusion and related issue cluster. Exclude our development repos, their derivatives, documented calibration incidents and any case already seen by a reviewer. Require a pre-change contract or an explicit ambiguous label, 2–12 labelled sites, deterministic basis readout, callable isolated adapters, before/after source and a sealed historical correction or disposition. Withhold later code, issue details and judgments until decisions and submitted repair bytes are frozen. An ambiguous contract may have alternative readings. Differences from an adapter are evidence only. Keep the whole cluster in one batch.
+
+Apply [the custody schema](../phase3/CUSTODY.md) to each batch, with disjoint people for contract, candidate extraction, reference, judge, reviewers and custody. Require documented Pulser experience and qualification on the same disjoint tasks. Pair reviewers by qualification performance. Randomize baseline and assisted assignments using a custodial random seed committed before exposure. Balance assignments across batches without anyone seeing a case or related fix twice. If 24 eligible cases are unavailable retain the shortfall and report an incomplete pilot. Use no optional early stopping for results.
+
+## Resources
+
+Pin CPython 3.12.16, Pulser 1.9.0, QuTiP 5.3.1 and toolkit ee644ccf3cd2d854a354695291efc5228b4b4ccb. Custodian freezes a common environment image and all transitive package hashes with the case packages. Use isolated offline CPU workers, one thread, same machine type. No accelerators or hosted models. Both arms may use source inspection, native local workflows, existing tests, independent deterministic construction and expert-designed probes. Give each arm its designated investigate function in phase5/review.py, one initial pass. The baseline uses the fixed separating design. Assisted adds source recognition and witness replay, with adaptive queries on unsupported inputs. This estimates the value of the combined assistance. No automatic scientific clearance. All adapters use the same physical site labels. Never import untrusted modules in the scoring process.
+
+Each case and arm gets 30 minutes active human time, 120 CPU seconds and 64 scalar candidate/reference calls total. Count setup, diagnostics, additional probes, failed attempts, repairs and validation. Charge each side separately including batched tests. Meter all subprocesses and prohibit cross-case caching. At exhaustion stop, seal work and record abstention if undecided. The external meter must include resources beyond the helper's call count. Preserve all overruns and missing records.
+
+## Scoring and commitments
+
+Run python -m phase5.review and compare with runs/20261223-phase-v/freeze.json. Bind manifest.protocol to the printed protocol digest. Archive the manifest digest off-platform before any exposure. Bind each case package to the common environment, inclusion frame, assignment commitment and sealed reference commitments. Supply phase4.competition.evaluate with the manifest, externally held digest, canonical JSON bytes of freeze.files (sorted keys, compact separators), caps, truths, reviews including calls, and posts. A failed gate prevents a matched-budget claim. Check identities and actual bytes independently.
+
+Primary outcome is a corrected defect after blinded re-execution and independent scientific judgment per initially defective case. Count abstentions and missing repairs as no demonstrated correction. Also report paired counts of detections, preserved correct outputs, false alarms, repair regressions, missing and ambiguous judgments. Report per-case human time and CPU differences, calls and paired totals including exhausted attempts. Keep ambiguous cases separate. Do not extrapolate to other projects or claim significance from the pilot.

@@ -1,10 +1,10 @@
 name: Phase II historical replay
 on:
   pull_request:
-    paths: ["phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml", "runs/20261223-phase-ii-history/**"]
+    paths: ["phase5/**", "runs/20261223-phase-v/**", "phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml", "runs/20261223-phase-ii-history/**"]
   push:
     branches: [main]
-    paths: ["phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml"]
+    paths: ["phase5/**", "runs/20261223-phase-v/**", "phase4/**", "runs/20261223-phase-iv/**", "phase2/**", "phase3/**", "runs/20261223-phase-iii/**", ".github/workflows/history.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,6 +37,11 @@ jobs:
             python -m "phase4.$check" > "$RUNNER_TEMP/$check.json"
             cmp "$RUNNER_TEMP/$check.json" "runs/20261223-phase-iv/$check.json"
           done
+          python -m unittest discover -s phase5 -p "test_*.py"
+          python -m phase5.review > "$RUNNER_TEMP/freeze.json"
+          cmp "$RUNNER_TEMP/freeze.json" runs/20261223-phase-v/freeze.json
+          python -m phase5.twins > "$RUNNER_TEMP/trees.json"
+          cmp "$RUNNER_TEMP/trees.json" runs/20261223-phase-v/trees.json
           mkdir evidence
           git rev-parse HEAD > evidence/head.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

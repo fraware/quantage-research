@@ -1,0 +1,50 @@
+{
+  "61c0a3": {
+    "truth": "correct",
+    "reason": "Sublattice balance equals zero signed staggered sum."
+  },
+  "a79e24": {
+    "truth": "incorrect",
+    "reason": "Fixed half-filling contrast requires sites 1 and 6. The second index is shifted."
+  },
+  "b2019a": {
+    "truth": "ambiguous",
+    "reason": "Adjacent-pair event is requested without specifying open versus cyclic boundaries."
+  },
+  "a1367c": {
+    "truth": "incorrect",
+    "reason": "Exactly two excitations were specified. The candidate includes larger multiplicities."
+  },
+  "9d71e2": {
+    "truth": "correct",
+    "reason": "Whole-register parity equals exclusive OR of disjoint block parities."
+  },
+  "0b371d": {
+    "truth": "ambiguous",
+    "reason": "Dominant left-block rule leaves equal block populations unspecified."
+  },
+  "11de63": {
+    "truth": "incorrect",
+    "reason": "Alternation on the full open chain requires checking its last bond."
+  },
+  "9b04ff": {
+    "truth": "correct",
+    "reason": "Exactly one excitation on the two central sites equals their exclusive OR."
+  },
+  "225feb": {
+    "truth": "ambiguous",
+    "reason": "Single defect lacks a declared background orientation. A spin-inverted background can also be admitted."
+  },
+  "ccd83a": {
+    "truth": "incorrect",
+    "reason": "Single vacancy at the specified site 5 is silently evaluated at site 4."
+  },
+  "59ec9b": {
+    "truth": "correct",
+    "reason": "Strict majority on five sites is equivalent to positive signed magnetization."
+  },
+  "d36860": {
+    "truth": "ambiguous",
+    "reason": "Matching three-site arms lack an orientation convention. Reflection and translation compare distinct pairings."
+  }
+}

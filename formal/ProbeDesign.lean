@@ -133,7 +133,9 @@ theorem optimal (n : Nat) :
 
 -- The deficit in a histogram of singleton probes of weights 1,2,4,...
 -- is the binary number whose bits are the support indicators.
-def step (b : Bool) (x : Nat) := (if b then 1 else 0) + (x + x)
+def step (b : Bool) : Nat → Nat
+  | 0 => if b then 1 else 0
+  | x+1 => (step b x).succ.succ
 
 private theorem unpack (b c : Bool) (x y : Nat) (h : step b x = step c y) :
     b = c ∧ x = y := by
@@ -142,20 +144,25 @@ private theorem unpack (b c : Bool) (x y : Nat) (h : step b x = step c y) :
     cases y with
     | zero => cases b <;> cases c <;> first | exact ⟨rfl,rfl⟩ | cases h
     | succ y =>
-      unfold step at h
-      rw [Nat.succ_add, Nat.add_succ, Nat.add_succ, Nat.add_succ] at h
+      change step b 0 = (step c y).succ.succ at h
       cases b <;> cases h
   | succ x ih =>
-    have inc (a : Bool) (m : Nat) : step a (m+1) = (step a m).succ.succ := by
-      unfold step
-      rw [Nat.succ_add, Nat.add_succ, Nat.add_succ, Nat.add_succ]
-    rw [inc] at h
     cases y with
-    | zero => cases c <;> cases h
+    | zero =>
+      change (step b x).succ.succ = step c 0 at h
+      cases c <;> cases h
     | succ y =>
-      rw [inc] at h
+      change (step b x).succ.succ = (step c y).succ.succ at h
       obtain ⟨hb, hx⟩ := ih y (Nat.succ.inj (Nat.succ.inj h))
       exact ⟨hb, congrArg Nat.succ hx⟩
+
+theorem step_value (b : Bool) (x : Nat) :
+    step b x = (if b then 1 else 0) + 2 * x := by
+  induction x with
+  | zero => rfl
+  | succ x ih =>
+    change (step b x).succ.succ = _
+    exact congrArg (fun y : Nat => y.succ.succ) ih
 
 def deficit : List Bool → Nat
   | [] => 0
@@ -197,3 +204,5 @@ end QuantAge.ProbeDesign
 #print axioms QuantAge.ProbeDesign.omitted_input
 
 #print axioms QuantAge.ProbeDesign.fingerprint
+
+#print axioms QuantAge.ProbeDesign.step_value

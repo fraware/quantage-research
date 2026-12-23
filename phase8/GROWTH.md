@@ -44,3 +44,7 @@ For these single-negative residuals the conclusion also holds in the unprotected
 ## Checks
 
 From the repository root run python -m phase8.growth and python -m unittest phase8.test_growth. The checks cover finite instances and are separate from the symbolic proof. The code verifies the size constraints of the analytic constructions and invokes earlier finite tree replay on small positive cases.
+
+## Comparison with classical testing
+
+[Deppe and Lebedev (2013)](https://doi.org/10.1134/S0032946013040078) give a classical guarantee of floor(2^((h+1)/2) − h 2^(h/4)) labels. Our construction on n real sites gives an unrestricted classical strategy on n+1 labels by protecting the additional label throughout. Since Wₕ = 2^((h+1)/2) + O(1), the established loss in this construction is asymptotically smaller than in that specific 2013 guarantee. This comparison concerns additive loss in the number of labels at fixed depth. It does not establish priority, an improvement over every intervening result, or the optimal value of the remaining gap. The construction uses Chang and Hwang's complete-rectangle result. See the [formal scope](FORMAL.md).

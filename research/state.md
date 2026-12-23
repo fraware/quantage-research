@@ -1,3 +1,7 @@
+# QuantAge — profondeur et effet du choix de mesure
+
+[Phase VIII](../runs/20261223-phase-viii/summary.md). Perte de largeur au plus 3h. Classification à cinq prouvée en Lean et à six sur papier. Les trois conventions changent les distributions finales. Le code périodique obtient la meilleure moyenne sur douze blocs. Quatre abstentions en transfert, une piste MWIS confirmée après analyse. Garde externe en attente, C23 réservé.
+
 # QuantAge — décisions expérimentales et résidus
 
 [Phase VII](../runs/20261223-phase-vii/summary.md). Deux impulsions admissibles inversent le classement en simulation idéale. Les bornes du texte et de la formule divergent. L’arbitrage reste ouvert. Critère exact du surcoût de protection, classification de R(a,b) pour a ≤ 5 et mauvais préfixe à 30 sites. Suffisance universelle ouverte. Pilote indépendant inchangé. C23 réservé.

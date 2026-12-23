@@ -130,6 +130,14 @@ La [phase VII](../runs/20261223-phase-vii/summary.md) compile séparément deux 
 
 Pour les questions adaptatives, un préfixe de deux niveaux conforme au comptage à 30 sites peut laisser 63 hypothèses impossibles à partager entre deux branches de capacité 32. Les [critères de complétion](../phase7/COMPLETION.md) ferment tous les résidus R(a,b) pour a ≤ 4. Pour a = 5, le comptage est atteint sauf aux valeurs b = (16^j − 16)/5 pour j entier positif, où une question supplémentaire suffit et est nécessaire. Le [critère récursif de protection](../phase7/DUMMY.md) s’applique à tout graphe fini de candidats. La suffisance de la récurrence initiale reste ouverte.
 
+## De la comparaison locale à la préparation finale
+
+Dans la [phase VIII](../runs/20261223-phase-viii/summary.md), chaque convention a guidé douze recherches bayésiennes appariées de 120 impulsions. Sur les gagnants réévalués par le simulateur natif, la probabilité moyenne des deux damiers atteint 48,66 % pour la somme signée, 35,57 % pour les bornes positives et 54,37 % pour le code périodique. Les distributions des gagnants périodique et signé ont une distance moyenne en variation totale de 0,256. La différence de moyennes de 5,71 points entre ces deux méthodes reste incertaine sur douze blocs. La recherche utilise une dynamique approchée et cet indicateur ignore la phase relative. Une divergence documentaire peut donc avoir une conséquence expérimentale, sans que la lecture littérale produise nécessairement le meilleur état pour le critère choisi.
+
+Sur quatre autres notebooks sélectionnés avant lecture des cellules, la grammaire figée ne mène à aucune comparaison complète. Une piste sur l’interaction en puissance inverse six conduit après analyse à une divergence dans le calcul de l’amplitude du tutoriel MWIS. La boucle ignore une paire non adjacente et applique un facteur dix. Sur la géométrie reproduite, seule la multiplication change le maximum. Cette investigation après sélection reste distincte de la performance autonome.
+
+Enfin la [construction générale](../phase8/GROWTH.md) suffit dès que T(a)+ab+3ah ≤ 2^h. Elle limite la perte par rapport à la largeur de comptage à 3h sites. La [formalisation](../phase8/FORMAL.md) réduit cette garantie au théorème des rectangles de [Chang et Hwang](https://doi.org/10.1137/0602005) et établit directement le cas à cinq. À six sites universels, la preuve écrite donne comme seules exceptions b = (4^j−22)/6 pour j entier au moins trois. La valeur de la largeur maximale à toute profondeur reste ouverte.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

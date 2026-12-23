@@ -785,5 +785,85 @@
     ],
     "verification_report": "runs/20261223-phase-vii/summary.md",
     "limitations": "Contre-épreuve exploratoire sur la même grille, sans indépendance ni conclusion matérielle."
+  },
+  {
+    "id": "P8-GROWTH",
+    "status": "verified",
+    "statement": "La condition T(a)+ab+3ah ≤ 2^h suffit. À profondeur h, la perte de largeur relativement au comptage est au plus 3h.",
+    "evidence": [
+      "phase8/GROWTH.md",
+      "formal/Growing.lean",
+      "formal/Residual.lean",
+      "formal/Clique.lean"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "La preuve Lean de faisabilité utilise le théorème externe de Chang et Hwang sur les rectangles. Frontière saturée ouverte."
+  },
+  {
+    "id": "P8-FIVE",
+    "status": "verified",
+    "statement": "Lean vérifie la faisabilité à cinq sites universels exactement au seuil de comptage hors masse 2^h−1, où une question de plus suffit et est nécessaire.",
+    "evidence": [
+      "phase8/FORMAL.md",
+      "formal/Five.lean",
+      "formal/Geometry.lean",
+      "formal/Counting.lean",
+      "formal/Rows.lean",
+      "formal/Hook.lean"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Théorème logique sur arbres étiquetés. Aucune correspondance du solveur Python déduite."
+  },
+  {
+    "id": "P8-PROTECT",
+    "status": "verified",
+    "statement": "La région récursive caractérise en Lean la faisabilité avec une étiquette protégée.",
+    "evidence": [
+      "formal/Protected.lean"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Graphes sans boucles après ajout du sommet auxiliaire. La borne plus un n’est pas incluse."
+  },
+  {
+    "id": "P8-SIX",
+    "status": "verified",
+    "statement": "Pour R(6,b), le comptage est exact sauf si b=(4^j−22)/6 avec j entier au moins trois. Le surcoût y vaut un.",
+    "evidence": [
+      "phase8/GROWTH.md",
+      "phase8/growth.py",
+      "phase8/test_growth.py"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Preuve écrite avec contrôles finis. Aucun certificat Lean complet pour six."
+  },
+  {
+    "id": "P8-AFM",
+    "status": "verified",
+    "statement": "Après optimisation bayésienne, les probabilités moyennes des deux damiers en simulation native sont de 48,66 %, 35,57 % et 54,37 % pour les trois conventions.",
+    "evidence": [
+      "phase8/campaign.py",
+      "phase8/native.py",
+      "phase8/audit.py",
+      "runs/20261223-phase-viii/results.json",
+      "runs/20261223-phase-viii/analysis.json",
+      "runs/20261223-phase-viii/trace.npz",
+      "runs/20261223-phase-viii/states.npz"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Douze blocs, recherche sur simulateur approché, gagnants réévalués sur simulateur idéal. Aucune fidélité cohérente, performance QPU ou supériorité générale déduite."
+  },
+  {
+    "id": "P8-TRANSFER",
+    "status": "verified",
+    "statement": "Le transfert initial donne zéro comparaison complète sur quatre notebooks et une piste. La relecture MWIS révèle une paire omise et un facteur dix.",
+    "evidence": [
+      "phase8/BLIND.md",
+      "phase8/blind.py",
+      "phase8/mwis.py",
+      "runs/20261223-phase-viii/mwis-native.json",
+      "runs/20261223-phase-viii/blind.json"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Diagnostic MWIS construit après sélection. Sans historique des corrections ni étiquetage indépendant."
   }
 ]

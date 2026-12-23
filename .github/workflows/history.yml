@@ -26,6 +26,7 @@ jobs:
         run: |
           python -m scripts.check
           python -m unittest discover -s phase2 -p 'test_*.py'
+          (cd runs/20261223-phase-ii-history/raw && sha256sum -c SHA256SUMS)
           mkdir evidence
           git rev-parse HEAD > evidence/head.txt
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -63,7 +64,13 @@ jobs:
             PYTHONPATH="$rev/pulser-core:$rev/pulser-simulation" python -m phase2.collect pulser "$rev" "evidence/$rev.json"
           done
           python -m phase2.collect qiskit fixed/qiskit/transpiler/passes/optimization/optimize_swap_before_measure.py evidence/wires.json
+      - name: Compare new evidence with the frozen historical outcomes
+        run: |
+          python -m phase2.evaluate evidence
+          python -m phase2.compare_runs runs/20261223-phase-ii-history/raw evidence
+          (cd evidence && sha256sum *.json *.txt *.log > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: historical-replay
           path: evidence/

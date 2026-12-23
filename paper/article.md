@@ -100,6 +100,10 @@ La même distinction entre conformité de l'artefact et fidélité à une réfé
 
 Sur les vingt problèmes étudiés, la révision guidée obtient un cas fidèle de plus que l'auto-révision générique, en deçà du seuil fixé à quatre. L'évaluation exhaustive met en évidence une réparation et une régression. Ces observations motivent la mesure conjointe des corrections et de la conservation des formulations déjà fidèles.
 
+## Qualification distincte du 23 décembre 2026
+
+Les [rejeux historiques de deux corrections publiques](../runs/20261223-phase-ii-history/summary.md) illustrent une limite du contrôle de structure. Une distribution de mesure peut perdre sa queue sans perdre de tirs et une compilation peut déplacer la mesure sans modifier son format. Les références sémantiques et une revue ciblée détectent les deux écarts. Cette analyse rétrospective ne modifie ni le corpus ni les résultats de C19. Elle ne permet pas de conclure à un gain pour les agents.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

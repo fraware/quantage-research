@@ -1,0 +1,171 @@
+{
+  "reference": "3809179/100000000",
+  "sampling": {
+    "after": {
+      "batch_cost": {
+        "cpu_ns": 641688,
+        "wall_ns": 640683
+      },
+      "batch_hits": 95,
+      "batch_review_accept": true,
+      "decisions": {
+        "tail": "pass",
+        "uniform1": "pass",
+        "uniform2": "pass"
+      },
+      "exceptions": {},
+      "format_accept": {
+        "tail": true,
+        "uniform1": true,
+        "uniform2": true
+      },
+      "single_cost": {
+        "cpu_ns": 60859691,
+        "wall_ns": 60868615
+      },
+      "tail_hits": 95
+    },
+    "before": {
+      "batch_cost": {
+        "cpu_ns": 1452327,
+        "wall_ns": 1451069
+      },
+      "batch_hits": 95,
+      "batch_review_accept": false,
+      "decisions": {
+        "tail": "fail",
+        "uniform1": "fail",
+        "uniform2": "pass"
+      },
+      "exceptions": {
+        "uniform1": "IndexError"
+      },
+      "format_accept": {
+        "tail": true,
+        "uniform1": false,
+        "uniform2": true
+      },
+      "single_cost": {
+        "cpu_ns": 310917758,
+        "wall_ns": 310938584
+      },
+      "tail_hits": 0
+    }
+  },
+  "sampling_changes": {
+    "corrected": 2,
+    "preserved": 1
+  },
+  "scoring": {
+    "cpu_ns": 12889185,
+    "wall_ns": 12901070
+  },
+  "suites": {
+    "1": [
+      [],
+      0
+    ],
+    "2": [
+      [
+        "01",
+        "10"
+      ],
+      6
+    ],
+    "3": [
+      [
+        "011",
+        "101",
+        "110"
+      ],
+      21
+    ],
+    "4": [
+      [
+        "0111",
+        "1011",
+        "1101",
+        "1110"
+      ],
+      55
+    ]
+  },
+  "wire_changes": {
+    "corrected": 4,
+    "preserved": 4
+  },
+  "wires": {
+    "after": {
+      "correct": {
+        "000": true,
+        "001": true,
+        "010": true,
+        "011": true,
+        "100": true,
+        "101": true,
+        "110": true,
+        "111": true
+      },
+      "cost": {
+        "cpu_ns": 7078301,
+        "wall_ns": 7069386
+      },
+      "endpoints_accept": true,
+      "format_accept": true,
+      "reported_case": {
+        "1": 1024
+      },
+      "wire": 2,
+      "wire_review_accept": true,
+      "witness": null
+    },
+    "before": {
+      "correct": {
+        "000": true,
+        "001": false,
+        "010": false,
+        "011": true,
+        "100": true,
+        "101": false,
+        "110": false,
+        "111": true
+      },
+      "cost": {
+        "cpu_ns": 7542284,
+        "wall_ns": 7532989
+      },
+      "endpoints_accept": true,
+      "format_accept": true,
+      "reported_case": {
+        "0": 1024
+      },
+      "wire": 1,
+      "wire_review_accept": false,
+      "witness": "001"
+    },
+    "source": {
+      "correct": {
+        "000": true,
+        "001": true,
+        "010": true,
+        "011": true,
+        "100": true,
+        "101": true,
+        "110": true,
+        "111": true
+      },
+      "cost": {
+        "cpu_ns": 6309514,
+        "wall_ns": 6305359
+      },
+      "endpoints_accept": true,
+      "format_accept": true,
+      "reported_case": {
+        "1": 1024
+      },
+      "wire": 1,
+      "wire_review_accept": true,
+      "witness": null
+    }
+  }
+}

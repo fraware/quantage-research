@@ -534,5 +534,17 @@
     ],
     "verification_report": "research/phase-i.md",
     "limitations": "Observation finie sur MockDevice sans bruit. Versions et journaux historiques dans le rapport. Pas de preuve de raffinement Python ou du simulateur, de revue indépendante ou de résultat agentique."
+  },
+  {
+    "id": "P2-HIST-01",
+    "status": "verified",
+    "statement": "Dans les relectures historiques Pulser et Qiskit, le format laisse passer une perte de masse de queue et une erreur de fil. Les vérifications ciblées et les références sémantiques les détectent.",
+    "evidence": [
+      "runs/20261223-phase-ii-history/raw/report.json",
+      "phase2/evaluate.py",
+      "phase2/contract.md"
+    ],
+    "verification_report": "runs/20261223-phase-ii-history/summary.md",
+    "limitations": "Deux corrections publiques connues. Aucune estimation de fréquence, d'efficacité agentique ou de temps humain. Revue ciblée également efficace."
   }
 ]

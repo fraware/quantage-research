@@ -154,6 +154,14 @@ La [preuve de diamètre](../phase10/IDENTIFY.md) caractérise les différences i
 
 Le [dernier transfert](../phase10/DISCOVERY.md) retrouve des fonctions sur deux extraits sur sept. La revue ultérieure fournit des [seuils biséparables exacts](../phase10/THRESHOLD.md) pour deux estimateurs. Ces résultats analytiques ne mesurent pas une capacité autonome de diagnostic. Les arbres atteignent séparément la capacité jusqu’à la profondeur 33 par rejeu Python, puis le doublement étend la plage exacte à 185 360 sites.
 
+## Quand le protocole efface la différence scientifique
+
+La [phase XI](../runs/20261225-phase-xi/summary.md) n’établit aucune réfutation autonome dans le lot primaire. Sur quatre sorties identifiées, la somme des minima est confondue une fois avec le carré du coefficient de Bhattacharyya. L’ajout de lois partiellement superposées et de totaux distincts sépare ces hypothèses. La revue de R02 met au jour une perte de discrimination en amont. Appliquer H partout puis permuter les mots par CX laisse le produit uniforme inchangé. Les erreurs de Pauli ne changent pas la loi Z. La distance en variation totale en base X atteint 0,205 sur trois sites dans la reconstruction. Sur douze [circuits supplémentaires](../phase11/CIRCUITS.md), huit interventions de phase sont retrouvées et vérifiées, toutes sur Bell ou GHZ.
+
+La [caractérisation minimax](../phase11/COMPLEX.md) relie les bases locales et la précision de la fidélité optimisée. Avec populations uniformes connues et K=n+1 bases produits supplémentaires fixes, une erreur maximale ε en variation totale par base conduit au risque optimal min(2⁻ⁿ⁻¹,2ε/[K sin(π/(2K))]). La rigidité des menus minimaux permet de distinguer nombre de bases et conditionnement. Le régime adaptatif bruité est ouvert.
+
+Sur le carré amputé, la [lecture filtrée](../phase11/FILTER.md) de phase X manque le chat positif de 12,87 points. La commande redessinée borne le biais à 0,422 point sous gain statique et 1,367 point sous rampe linéaire entre 0,99 et 1,01. Elle suppose une mémoire initiale nulle. Si le profil varie par tir, le choix de phase doit rester uniforme conditionnellement à ce profil. Une séquence fixe fournit un contre-exemple à 2,72 points. Ces preuves portent sur le modèle. Aucun essai matériel. Les [exclusions à sept](../formal/SevenLower.lean) et la [correction du détecteur](../formal/RandomReadout.lean) sont vérifiées en Lean. Le rejeu Python atteint la profondeur 34.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

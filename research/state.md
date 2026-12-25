@@ -1,3 +1,7 @@
+# QuantAge — du circuit au pouvoir discriminant
+
+[Phase XI](../runs/20261225-phase-xi/summary.md). Z ne distingue pas la dépolarisation sur R02 sous les hypothèses étudiées. Cette découverte suit la revue. Aucun diagnostic autonome primaire confirmé. Huit sondes de phase transférées. Risque minimax exact sur populations uniformes et menus fixes. Biais filtré sous rampe inférieur à 1,367 point. Profondeur 34 atteinte. Priorité à la mémoire de préparation et aux contrats sous garde indépendante. C23 réservé.
+
 # QuantAge — identifiabilité physique
 
 [Phase X](../runs/20261225-phase-x/summary.md). Le contraste primaire ne reproduit pas une perte stable. La lecture naïve échoue. Une séquence à neuf phases borne le biais à 1,159 point dans le modèle spécifié. Deux correspondances fonctionnelles sur sept au dernier transfert. Trois diagnostics après revue. Arbres rejoués à 33. Prochaine étape sur les écarts au modèle et la garde indépendante. C23 réservé.

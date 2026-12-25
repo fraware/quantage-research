@@ -1011,5 +1011,95 @@
     ],
     "verification_report": "runs/20261225-phase-x/summary.md",
     "limitations": "Rejeu Python sous règles terminales antérieures. Profondeur 34 indécise."
+  },
+  {
+    "id": "P11-DISCOVERY",
+    "status": "verified",
+    "statement": "Aucune réfutation scientifique autonome confirmée sur les douze cas B. Une erreur de classement sur quatre sorties. Huit sondes de phase vérifiées sur douze circuits supplémentaires.",
+    "evidence": [
+      "phase11/DISCOVERY.md",
+      "runs/20261225-phase-xi/predictions.json",
+      "runs/20261225-phase-xi/audit.json",
+      "runs/20261225-phase-xi/gate_dense.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Sélection interne et références conditionnelles. Les huit succès portent sur Bell ou GHZ."
+  },
+  {
+    "id": "P11-NOISE",
+    "status": "verified",
+    "statement": "Sous les portes Clifford considérées, le bruit de Pauli préserve la loi Z uniforme des deux exemples R02. La loi X change dans la reconstruction Aer.",
+    "evidence": [
+      "phase11/CIRCUITS.md",
+      "phase11/noise.py",
+      "runs/20261225-phase-xi/noise.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Revue après gel. Hypothèses sur les opérations et la compilation. Aucune conclusion sur une exécution historique."
+  },
+  {
+    "id": "P11-MINIMAX",
+    "status": "verified",
+    "statement": "Sous populations uniformes exactes, K=n+1 bases produits fixes et erreur TV ε par base, le risque minimax de fidélité optimisée vaut min(2⁻ⁿ⁻¹,2ε/[K sin(π/(2K))]).",
+    "evidence": [
+      "phase11/COMPLEX.md",
+      "phase11/complex_id.py",
+      "runs/20261225-phase-xi/complex.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Preuve écrite. Menus adaptatifs bruités et antériorité ouverts."
+  },
+  {
+    "id": "P11-FILTER",
+    "status": "verified",
+    "statement": "Le biais de lecture sur le carré amputé est inférieur à 0,004216151 sous gain statique et 0,013661049 sous rampe entre 0,99 et 1,01, avec filtre et phases spécifiés.",
+    "evidence": [
+      "phase11/FILTER.md",
+      "phase11/filter_kernel.py",
+      "phase11/filter_certificate.py",
+      "phase11/filter_drift.py",
+      "runs/20261225-phase-xi/filter_certificate.json",
+      "runs/20261225-phase-xi/filter_drift.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Modèle filtré à mémoire initiale nulle et hors dissipation. Preuve écrite et vérification entière hors Lean."
+  },
+  {
+    "id": "P11-ORDER",
+    "status": "verified",
+    "statement": "Une séquence de gains corrélée aux neuf phases entraîne un biais supérieur à 0,02720 sur un état explicite.",
+    "evidence": [
+      "phase11/LOCKED.md",
+      "phase11/adversary.py",
+      "runs/20261225-phase-xi/adversary.json",
+      "runs/20261225-phase-xi/stress.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Témoin construit après exploration numérique, sans affirmation de fréquence en laboratoire."
+  },
+  {
+    "id": "P11-FORMAL",
+    "status": "verified",
+    "statement": "Lean vérifie la correction du canal de lecture indépendant, la compression de branche positive et les exclusions exceptionnelles à sept.",
+    "evidence": [
+      "formal/SevenLower.lean",
+      "formal/RandomReadout.lean",
+      ".github/workflows/phase11.yml"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Ni dynamique des impulsions ni suffisance à sept formalisées."
+  },
+  {
+    "id": "P11-DEPTH",
+    "status": "verified",
+    "statement": "La récurrence est atteinte à profondeur 34 pour 185 362 sites.",
+    "evidence": [
+      "phase11/frontier.py",
+      "runs/20261225-phase-xi/b34.json",
+      "runs/20261225-phase-xi/b34.gz",
+      "phase10/recheck.py"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Deux rejeux Python, dépendance aux constructions terminales et préfixes précédents."
   }
 ]

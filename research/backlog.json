@@ -46,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Tester le filtrage, la dérive et la lecture. Évaluer les appels complets sous garde indépendante. Traiter les deux largeurs ouvertes à 34 et le cas à sept en Lean. Préserver C23.",
+    "next_action": "Fermer la chaîne préparation, filtre et lecture. Tester la perte de discrimination sous garde indépendante. Étudier les menus adaptatifs bruités et la suffisance à sept. Préserver C23.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
@@ -60,7 +60,8 @@
       "P7-01",
       "P8-01",
       "P9-01",
-      "P10-01"
+      "P10-01",
+      "P11-01"
     ],
     "blocked_cycles": [
       "P2-RYD-00",

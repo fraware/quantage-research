@@ -1,0 +1,162 @@
+{
+  "R02_0": {
+    "n": 2,
+    "extra": "XX",
+    "already_complete": false,
+    "successful_bases": 1,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 3
+  },
+  "R02_1": {
+    "n": 2,
+    "extra": "XX",
+    "already_complete": false,
+    "successful_bases": 1,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 3
+  },
+  "G01_0": {
+    "n": 2,
+    "extra": "XX",
+    "already_complete": false,
+    "successful_bases": 2,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G03_0": {
+    "n": 3,
+    "extra": "XXX",
+    "already_complete": false,
+    "successful_bases": 4,
+    "total_bases": 27,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G04_0": {
+    "n": 2,
+    "extra": "XX",
+    "already_complete": false,
+    "successful_bases": 2,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G05_0": {
+    "n": 6,
+    "extra": "XXXXXX",
+    "already_complete": false,
+    "successful_bases": 32,
+    "total_bases": 729,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G07_0": {
+    "n": 2,
+    "extra": "XX",
+    "already_complete": false,
+    "successful_bases": 2,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G08_0": {
+    "n": 5,
+    "extra": "XXXXX",
+    "already_complete": false,
+    "successful_bases": 16,
+    "total_bases": 243,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G11_0": {
+    "n": 3,
+    "extra": "XXX",
+    "already_complete": false,
+    "successful_bases": 4,
+    "total_bases": 27,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "G12_0": {
+    "n": 2,
+    "extra": "XX",
+    "already_complete": false,
+    "successful_bases": 2,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "path_2": {
+    "n": 2,
+    "extra": null,
+    "already_complete": false,
+    "successful_bases": 0,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 3
+  },
+  "phased_2": {
+    "n": 2,
+    "extra": "XY",
+    "already_complete": false,
+    "successful_bases": 2,
+    "total_bases": 9,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "path_3": {
+    "n": 3,
+    "extra": null,
+    "already_complete": false,
+    "successful_bases": 0,
+    "total_bases": 27,
+    "nontrivial_syndromes_invisible_in_Z": 7
+  },
+  "phased_3": {
+    "n": 3,
+    "extra": "XXY",
+    "already_complete": false,
+    "successful_bases": 4,
+    "total_bases": 27,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "path_4": {
+    "n": 4,
+    "extra": null,
+    "already_complete": false,
+    "successful_bases": 0,
+    "total_bases": 81,
+    "nontrivial_syndromes_invisible_in_Z": 15
+  },
+  "phased_4": {
+    "n": 4,
+    "extra": "XXXY",
+    "already_complete": false,
+    "successful_bases": 8,
+    "total_bases": 81,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "path_5": {
+    "n": 5,
+    "extra": null,
+    "already_complete": false,
+    "successful_bases": 0,
+    "total_bases": 243,
+    "nontrivial_syndromes_invisible_in_Z": 31
+  },
+  "phased_5": {
+    "n": 5,
+    "extra": "XXXXY",
+    "already_complete": false,
+    "successful_bases": 16,
+    "total_bases": 243,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  },
+  "path_6": {
+    "n": 6,
+    "extra": null,
+    "already_complete": false,
+    "successful_bases": 0,
+    "total_bases": 729,
+    "nontrivial_syndromes_invisible_in_Z": 63
+  },
+  "phased_6": {
+    "n": 6,
+    "extra": "XXXXXY",
+    "already_complete": false,
+    "successful_bases": 32,
+    "total_bases": 729,
+    "nontrivial_syndromes_invisible_in_Z": 1
+  }
+}

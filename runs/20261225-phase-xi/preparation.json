@@ -1,0 +1,118 @@
+[
+  {
+    "id": "R01",
+    "cases": []
+  },
+  {
+    "id": "R02",
+    "cases": [
+      {
+        "function": "create_circuit",
+        "bindings": {
+          "num_qubits": 2,
+          "entangle": true
+        },
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "h",
+            1
+          ],
+          [
+            "cx",
+            0,
+            1
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [],
+        "pure_sites": [
+          0,
+          1
+        ],
+        "product_state": true,
+        "uniform_under_pauli_noise": true,
+        "phase_probe": {
+          "x": 1,
+          "z": 0,
+          "flip": 0,
+          "weight": 1
+        }
+      },
+      {
+        "function": "create_circuit",
+        "bindings": {
+          "num_qubits": 2,
+          "entangle": false
+        },
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "h",
+            1
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [],
+        "pure_sites": [
+          0,
+          1
+        ],
+        "product_state": true,
+        "uniform_under_pauli_noise": true,
+        "phase_probe": {
+          "x": 1,
+          "z": 0,
+          "flip": 0,
+          "weight": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "cases": []
+  },
+  {
+    "id": "R04",
+    "cases": []
+  },
+  {
+    "id": "R05",
+    "cases": []
+  },
+  {
+    "id": "R06",
+    "cases": []
+  },
+  {
+    "id": "R07",
+    "cases": []
+  },
+  {
+    "id": "R08",
+    "cases": []
+  },
+  {
+    "id": "R09",
+    "cases": []
+  },
+  {
+    "id": "R10",
+    "cases": []
+  },
+  {
+    "id": "R11",
+    "cases": []
+  },
+  {
+    "id": "R12",
+    "cases": []
+  }
+]

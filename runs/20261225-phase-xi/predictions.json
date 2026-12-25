@@ -1,0 +1,507 @@
+[
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B01",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B02",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B03",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B04",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "get_expectation",
+          "line": 23,
+          "field": "return",
+          "inputs": {
+            "counts": "counts"
+          },
+          "matches": [
+            "signed parity"
+          ],
+          "adaptive_probes": [
+            1,
+            5
+          ],
+          "tests": 14
+        },
+        {
+          "function": "get_expectation",
+          "line": 21,
+          "field": "same",
+          "inputs": {
+            "counts": "probability"
+          },
+          "matches": [
+            "endpoint mass",
+            "even fraction"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        },
+        {
+          "function": "get_expectation",
+          "line": 22,
+          "field": "diff",
+          "inputs": {
+            "counts": "probability"
+          },
+          "matches": [
+            "odd fraction",
+            "leakage"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B05",
+      "decision": "conditional phase ambiguity",
+      "traces": [
+        {
+          "function": "score",
+          "line": 14,
+          "field": "return",
+          "inputs": {
+            "counts": "counts"
+          },
+          "matches": [
+            "root cat overlap"
+          ],
+          "adaptive_probes": [
+            1
+          ],
+          "tests": 16,
+          "question": "If this histogram is Z-only, does the contract require phase-zero cat fidelity?",
+          "counterexample": {
+            "words": [
+              "000000000000",
+              "111111111111"
+            ],
+            "Z": [
+              0.5,
+              0.5
+            ],
+            "scenarios": [
+              {
+                "relative_phase": "0",
+                "F_plus": 1,
+                "x_parity": 1
+              },
+              {
+                "relative_phase": "pi",
+                "F_plus": 0,
+                "x_parity": -1
+              }
+            ],
+            "mixture": {
+              "F_plus": 0.5,
+              "x_parity": 0
+            }
+          }
+        },
+        {
+          "function": "score",
+          "line": 14,
+          "field": "return",
+          "inputs": {
+            "counts": "probability"
+          },
+          "matches": [
+            "root cat overlap"
+          ],
+          "adaptive_probes": [
+            1,
+            6
+          ],
+          "tests": 16,
+          "question": "If this histogram is Z-only, does the contract require phase-zero cat fidelity?",
+          "counterexample": {
+            "words": [
+              "000000000000",
+              "111111111111"
+            ],
+            "Z": [
+              0.5,
+              0.5
+            ],
+            "scenarios": [
+              {
+                "relative_phase": "0",
+                "F_plus": 1,
+                "x_parity": 1
+              },
+              {
+                "relative_phase": "pi",
+                "F_plus": 0,
+                "x_parity": -1
+              }
+            ],
+            "mixture": {
+              "F_plus": 0.5,
+              "x_parity": 0
+            }
+          }
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B06",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B07",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B08",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "bell_fidelity",
+          "line": 35,
+          "field": "p00",
+          "inputs": {
+            "counts": "counts"
+          },
+          "matches": [
+            "first endpoint"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        },
+        {
+          "function": "bell_fidelity",
+          "line": 36,
+          "field": "p11",
+          "inputs": {
+            "counts": "counts"
+          },
+          "matches": [
+            "last endpoint"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        },
+        {
+          "function": "bell_fidelity",
+          "line": 37,
+          "field": "return",
+          "inputs": {
+            "counts": "counts"
+          },
+          "matches": [
+            "endpoint mass",
+            "even fraction"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        },
+        {
+          "function": "bell_fidelity",
+          "line": 35,
+          "field": "p00",
+          "inputs": {
+            "counts": "probability"
+          },
+          "matches": [
+            "first endpoint"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        },
+        {
+          "function": "bell_fidelity",
+          "line": 36,
+          "field": "p11",
+          "inputs": {
+            "counts": "probability"
+          },
+          "matches": [
+            "last endpoint"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        },
+        {
+          "function": "bell_fidelity",
+          "line": 37,
+          "field": "return",
+          "inputs": {
+            "counts": "probability"
+          },
+          "matches": [
+            "endpoint mass",
+            "even fraction"
+          ],
+          "adaptive_probes": [
+            1,
+            5,
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "tests": 14
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B09",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "calculate_uniform_fidelity",
+          "line": 17,
+          "field": "overlap",
+          "inputs": {
+            "ideal_counts": "counts",
+            "noisy_counts": "counts"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            10,
+            0,
+            2
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_uniform_fidelity",
+          "line": 19,
+          "field": "return",
+          "inputs": {
+            "ideal_counts": "counts",
+            "noisy_counts": "counts"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            10,
+            0,
+            2
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_uniform_fidelity",
+          "line": 17,
+          "field": "overlap",
+          "inputs": {
+            "ideal_counts": "probability",
+            "noisy_counts": "probability"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            10,
+            0,
+            2
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_uniform_fidelity",
+          "line": 19,
+          "field": "return",
+          "inputs": {
+            "ideal_counts": "probability",
+            "noisy_counts": "probability"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            10,
+            0,
+            2
+          ],
+          "tests": 22
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B10",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B11",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  },
+  {
+    "previous": {
+      "unsupported": true
+    },
+    "current": {
+      "id": "B12",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    }
+  }
+]

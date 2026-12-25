@@ -80,7 +80,7 @@ theorem compress (Q : Mask Nat) (a b h : Nat)
     have m := monotone Q (i:=f j+1) (j:=f i) (by omega)
     rw [stepQ,if_pos sj.2.1] at m
     omega
-  exact ⟨⟨Nat.zero_le _,fa,ord,by simpa using sj.1⟩,si.2.1,sj.2.1⟩
+  exact ⟨⟨Nat.zero_le _,by simpa using fa,ord,by simpa using sj.1⟩,si.2.1,sj.2.1⟩
 
 theorem recursiveCut (a b h : Nat) (many : 1 < tri a + a*b)
     (ok : Sol a b (h+1)) :

@@ -1,0 +1,10 @@
+# SAMPLING-01 · Frozen development contract · 2026-12-23
+
+Scope is local ideal projective measurement of a supplied product state. No pulse preparation, device, noise, readout flips, QPU or physical validity claim. Use the ordered eigenstates (r, g) with r encoded as 1, g as 0. For each of n independent sites the pure ket is √p |r⟩ + √(1−p) |g⟩. The scientific target is the Born distribution without support truncation. Partitioning identical independent preparations among sampling calls must preserve this law, without requiring identical random outcomes.
+
+1. For n = 8 and p = 1/10, the observable is the indicator of at least three 1 bits. Reset NumPy's legacy RNG to seed 0 immediately before 2,000 successive calls of one shot on the same initial state. Compare the pooled event fraction with the exact product-state probability derived separately. Require absolute error strictly below 0.02. This is a fixed development check adapted from upstream, without retries or threshold adjustment. It does not certify the full distribution.
+2. For n = 10 and p = 1/2, require sampling to return a valid result for both one shot and two shots in separate calls. Reset the same RNG to seed 0 before each call. Check totality and shot accounting only. Uniformity cannot be inferred from these draws.
+
+Every call must return a histogram with binary keys of length n, nonnegative integral multiplicities and total equal to the requested shots. A sampling exception violates totality. Record unavailable environments separately. Never silently omit a call or pool the two sizes as independent incidents.
+
+The scientific specification is derived from [Pulser issue 1178](https://github.com/pasqal-io/Pulser/issues/1178) and the regression design in [PR 1179](https://github.com/pasqal-io/Pulser/pull/1179). The seed follows the issue. The evaluator must preserve the contract digest. The author read public incident reports and the upstream correction before freezing this contract. This is retrospective development evidence, ineligible for a blinded evaluation.

@@ -534,5 +534,572 @@
     ],
     "verification_report": "research/phase-i.md",
     "limitations": "Observation finie sur MockDevice sans bruit. Versions et journaux historiques dans le rapport. Pas de preuve de raffinement Python ou du simulateur, de revue indépendante ou de résultat agentique."
+  },
+  {
+    "id": "P2-HIST-01",
+    "status": "verified",
+    "statement": "Dans les relectures historiques Pulser et Qiskit, le format laisse passer une perte de masse de queue et une erreur de fil. Les vérifications ciblées et les références sémantiques les détectent.",
+    "evidence": [
+      "runs/20261223-phase-ii-history/raw/report.json",
+      "phase2/evaluate.py",
+      "phase2/contract.md"
+    ],
+    "verification_report": "runs/20261223-phase-ii-history/summary.md",
+    "limitations": "Deux corrections publiques connues. Aucune estimation de fréquence, d'efficacité agentique ou de temps humain. Revue ciblée également efficace."
+  },
+  {
+    "id": "P3-ALL-ORDERS",
+    "status": "verified",
+    "statement": "Dans le modèle des conjonctions positives non vides de tous ordres sur n ≥ 2 sites, le minimum de préparations pures non adaptatives est n.",
+    "evidence": [
+      "formal/ProbeDesign.lean"
+    ],
+    "verification_report": "runs/20261223-phase-iii/summary.md",
+    "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
+  },
+  {
+    "id": "P3-PAIRS",
+    "status": "verified",
+    "statement": "Douze sites, populations et paires non ordonnées demandent huit préparations binaires dans le modèle exact, selon la recherche exhaustive par colonnes.",
+    "evidence": [
+      "phase3/pair_certificate.py",
+      "runs/20261223-phase-iii/pairs.json"
+    ],
+    "verification_report": "runs/20261223-phase-iii/summary.md",
+    "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
+  },
+  {
+    "id": "P3-INTERNAL",
+    "status": "verified",
+    "statement": "À huit appels candidat maximum, le contraste automatique signale deux erreurs sur quatre. Les quatre cas corrects restent indécis.",
+    "evidence": [
+      "runs/20261223-phase-iii/audit.json",
+      "runs/20261223-phase-iii/decisions.json"
+    ],
+    "verification_report": "runs/20261223-phase-iii/summary.md",
+    "limitations": "Modèle exact sans bruit. Seule la première de ces trois affirmations est formalisée dans Lean. Revue interne, sans conclusion sur le matériel ou le gain humain."
+  },
+  {
+    "id": "P4-MASS",
+    "status": "verified",
+    "statement": "Un histogramme entier identifiant toutes les conjonctions positives non vides exige au moins 2^n−1 tirs pour n ≥ 2.",
+    "evidence": [
+      "formal/HistogramMass.lean"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Loi de réunion et réponse vide explicites. Injectivité supposée."
+  },
+  {
+    "id": "P4-TRIPLE",
+    "status": "verified",
+    "statement": "Pour 3 ≤ d ≤ n ≤ 12, les supports de taille 1 à d exigent exactement n préparations binaires fixes.",
+    "evidence": [
+      "phase4/README.md",
+      "phase4/higher.py",
+      "runs/20261223-phase-iv/higher.json"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Calcul des exclusions de paires en Python. Pas de preuve Lean générale du résultat restreint."
+  },
+  {
+    "id": "P4-DECISIONS",
+    "status": "verified",
+    "statement": "Les plans adaptatif et fixe détectent 12 défauts et certifient 12 accords sous promesse. Aucun accord établi sur les quatre tables correctes sans promesse.",
+    "evidence": [
+      "runs/20261223-phase-iv/audit.json",
+      "runs/20261223-phase-iv/decisions.json"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Calibration interne. Aucune évaluation des gains humains ou matériels."
+  },
+  {
+    "id": "P4-DEPTH",
+    "status": "verified",
+    "statement": "Pour les singletons et paires à douze sites, sept questions appariées adaptatives sont nécessaires et suffisantes au pire.",
+    "evidence": [
+      "phase4/depth.py",
+      "runs/20261223-phase-iv/depth.json",
+      "phase4/README.md"
+    ],
+    "verification_report": "runs/20261223-phase-iv/summary.md",
+    "limitations": "Analyse postérieure sur fonctions déterministes promises, sans erreur. Vérification Python et argument écrit."
+  },
+  {
+    "id": "P5-GAP",
+    "status": "verified",
+    "statement": "Pour toute largeur n positive, la profondeur appariée optimale vaut K ou K+1, où K est le plafond du logarithme binaire de n(n+1)/2. Sur 2^m−1 sites elle vaut 2m pour m ≥ 3.",
+    "evidence": [
+      "formal/Adaptive.lean",
+      "phase5/general.py",
+      "phase5/README.md"
+    ],
+    "verification_report": "runs/20261223-phase-v/summary.md",
+    "limitations": "Conjonctions positives de taille un ou deux. Déterminisme et absence de bruit. La borne inférieure sur la famille infinie est formalisée."
+  },
+  {
+    "id": "P5-TREES",
+    "status": "verified",
+    "statement": "La première profondeur admissible par la borne de capacité est atteinte pour toute largeur de 1 à 2 044.",
+    "evidence": [
+      "phase5/twins.py",
+      "phase5/lift.py",
+      "runs/20261223-phase-v/trees.json",
+      "phase5/README.md"
+    ],
+    "verification_report": "runs/20261223-phase-v/summary.md",
+    "limitations": "Arbres positifs vérifiés par logiciel aux seuils jusqu’à 1 446, puis preuve par blocs. Pas de suffisance générale établie."
+  },
+  {
+    "id": "P5-SOURCE",
+    "status": "verified",
+    "statement": "Deux callbacks existants reconnus. La valeur inférée du callback basis concorde avec les 442 enregistrements sur 33 ordres.",
+    "evidence": [
+      "phase5/structure.py",
+      "phase5/test_structure.py",
+      "phase5/STRUCTURE.md",
+      ".github/workflows/lean-check.yml"
+    ],
+    "verification_report": "runs/20261223-phase-v/summary.md",
+    "limitations": "Fragment Python borné, environnement de confiance et ordres connus. Simulation locale, sans conclusion matérielle."
+  },
+  {
+    "id": "P6-ROOTS",
+    "status": "verified",
+    "statement": "Tous les seuils de capacité jusqu’à la profondeur 30 sont atteints et la plage de profondeur exacte s’étend à 65 532 sites.",
+    "evidence": [
+      "phase6/search.py",
+      "phase6/check.py",
+      "runs/20261223-phase-vi/roots.json",
+      "phase6/CAPACITY.md"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Calcul par classes. Les grands témoins sont hors noyau. La suffisance universelle reste ouverte."
+  },
+  {
+    "id": "P6-RESIDUAL",
+    "status": "verified",
+    "statement": "Un résidu réalisable de 31 hypothèses exige six questions avec étiquette auxiliaire protégée et cinq avec tests classiques.",
+    "evidence": [
+      "phase6/separation.py",
+      "runs/20261223-phase-vi/separation.json",
+      "phase6/SEPARATION.md"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Après seize réponses négatives. Pas de séparation initiale démontrée."
+  },
+  {
+    "id": "P6-LEAN",
+    "status": "verified",
+    "statement": "La construction par doublement ajoute deux questions. Le témoin concret à quatorze sites identifie les 105 supports en sept questions au pire.",
+    "evidence": [
+      "formal/Constructive.lean",
+      "formal/Witness.lean",
+      "phase6/export.py"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Conjonctions déterministes. Génération Python non prouvée de bout en bout."
+  },
+  {
+    "id": "P6-AFM",
+    "status": "verified",
+    "statement": "Dans le tutoriel épinglé, le calcul périodique et deux lectures de la formule spatiale inversent le classement de deux préparations.",
+    "evidence": [
+      "phase6/current.py",
+      "phase6/CURRENT.md",
+      "runs/20261223-phase-vi/science.jsonl"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "États mathématiques, accès expérimental non démontré. Intention non arbitrée."
+  },
+  {
+    "id": "P6-PREFIX",
+    "status": "hypothesis",
+    "statement": "Pour N assez grand, un préfixe de longueur plancher de 0,52 log₂ N respecte les capacités de comptage sur les résidus frontières.",
+    "evidence": [
+      "phase6/CAPACITY.md",
+      "phase6/test_capacity.py"
+    ],
+    "verification_report": "runs/20261223-phase-vi/summary.md",
+    "limitations": "Argument écrit exploratoire, seuil non effectif. La complétion des arbres demeure ouverte."
+  },
+  {
+    "id": "P7-AFM",
+    "status": "verified",
+    "statement": "Deux séquences du tutoriel simulées par Pulser inversent le classement entre les deux lectures spatiales et le calcul périodique.",
+    "evidence": [
+      "phase7/contract.py",
+      "phase7/native.py",
+      "phase7/screen.py",
+      "runs/20261223-phase-vii/native.json",
+      "runs/20261223-phase-vii/selection.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Cas sélectionné, simulation idéale. Convention non arbitrée."
+  },
+  {
+    "id": "P7-DUMMY",
+    "status": "verified",
+    "statement": "Huit résidus présentent un surcoût exact de un sous protection, dont quatre admettent une coupe initiale compatible.",
+    "evidence": [
+      "phase7/dummy.py",
+      "phase7/DUMMY.md",
+      "runs/20261223-phase-vii/separations.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Résidus atteignables, optimalité des chemins initiaux non établie."
+  },
+  {
+    "id": "P7-CUT",
+    "status": "verified",
+    "statement": "À 30 sites, deux niveaux admissibles après la première réponse négative peuvent laisser R(6,7) impossible en six questions.",
+    "evidence": [
+      "phase7/test_completion.py",
+      "phase7/COMPLETION.md",
+      "runs/20261223-phase-vii/labelled.json",
+      "runs/20261223-phase-vii/audit.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Contre-exemple à la seule condition de masse. Suffisance universelle ouverte."
+  },
+  {
+    "id": "P7-FIVE",
+    "status": "verified",
+    "statement": "Pour R(5,b), le comptage est atteint sauf pour b=(16^j−16)/5, j entier positif. Le surcoût y vaut un.",
+    "evidence": [
+      "phase7/COMPLETION.md",
+      "phase7/five.py",
+      "runs/20261223-phase-vii/five.json"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Preuve écrite avec cinq vérifications finies, théorème des rectangles importé. Pas de certification Lean complète."
+  },
+  {
+    "id": "P7-WEIGHT",
+    "status": "verified",
+    "statement": "Les impulsions 249 et 54 changent de rang par la seule pondération des déplacements en simulation idéale.",
+    "evidence": [
+      "phase7/stress.py",
+      "phase7/weighting.py",
+      "runs/20261223-phase-vii/stress.json",
+      "runs/20261223-phase-vii/stress.npz.b64"
+    ],
+    "verification_report": "runs/20261223-phase-vii/summary.md",
+    "limitations": "Contre-épreuve exploratoire sur la même grille, sans indépendance ni conclusion matérielle."
+  },
+  {
+    "id": "P8-GROWTH",
+    "status": "verified",
+    "statement": "La condition T(a)+ab+3ah ≤ 2^h suffit. À profondeur h, la perte de largeur relativement au comptage est au plus 3h.",
+    "evidence": [
+      "phase8/GROWTH.md",
+      "formal/Growing.lean",
+      "formal/Residual.lean",
+      "formal/Clique.lean"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "La preuve Lean de faisabilité utilise le théorème externe de Chang et Hwang sur les rectangles. Frontière saturée ouverte."
+  },
+  {
+    "id": "P8-FIVE",
+    "status": "verified",
+    "statement": "Lean vérifie la faisabilité à cinq sites universels exactement au seuil de comptage hors masse 2^h−1, où une question de plus suffit et est nécessaire.",
+    "evidence": [
+      "phase8/FORMAL.md",
+      "formal/Five.lean",
+      "formal/Geometry.lean",
+      "formal/Counting.lean",
+      "formal/Rows.lean",
+      "formal/Hook.lean"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Théorème logique sur arbres étiquetés. Aucune correspondance du solveur Python déduite."
+  },
+  {
+    "id": "P8-PROTECT",
+    "status": "verified",
+    "statement": "La région récursive caractérise en Lean la faisabilité avec une étiquette protégée.",
+    "evidence": [
+      "formal/Protected.lean"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Graphes sans boucles après ajout du sommet auxiliaire. La borne plus un n’est pas incluse."
+  },
+  {
+    "id": "P8-SIX",
+    "status": "verified",
+    "statement": "Pour R(6,b), le comptage est exact sauf si b=(4^j−22)/6 avec j entier au moins trois. Le surcoût y vaut un.",
+    "evidence": [
+      "phase8/GROWTH.md",
+      "phase8/growth.py",
+      "phase8/test_growth.py"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Preuve écrite avec contrôles finis. Aucun certificat Lean complet pour six."
+  },
+  {
+    "id": "P8-AFM",
+    "status": "verified",
+    "statement": "Après optimisation bayésienne, les probabilités moyennes des deux damiers en simulation native sont de 48,66 %, 35,57 % et 54,37 % pour les trois conventions.",
+    "evidence": [
+      "phase8/campaign.py",
+      "phase8/native.py",
+      "phase8/audit.py",
+      "runs/20261223-phase-viii/results.json",
+      "runs/20261223-phase-viii/analysis.json",
+      "runs/20261223-phase-viii/trace.npz",
+      "runs/20261223-phase-viii/states.npz"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Douze blocs, recherche sur simulateur approché, gagnants réévalués sur simulateur idéal. Aucune fidélité cohérente, performance QPU ou supériorité générale déduite."
+  },
+  {
+    "id": "P8-TRANSFER",
+    "status": "verified",
+    "statement": "Le transfert initial donne zéro comparaison complète sur quatre notebooks et une piste. La relecture MWIS révèle une paire omise et un facteur dix.",
+    "evidence": [
+      "phase8/BLIND.md",
+      "phase8/blind.py",
+      "phase8/mwis.py",
+      "runs/20261223-phase-viii/mwis-native.json",
+      "runs/20261223-phase-viii/blind.json"
+    ],
+    "verification_report": "runs/20261223-phase-viii/summary.md",
+    "limitations": "Diagnostic MWIS construit après sélection. Sans historique des corrections ni étiquetage indépendant."
+  },
+  {
+    "id": "P9-LEAN",
+    "status": "verified",
+    "statement": "Lean établit la condition nécessaire et suffisante aq ≤ 2^h pour les rectangles et 21+6b ≤ 2^h avec 22+6b ≠ 2^h pour R(6,b).",
+    "evidence": [
+      "formal/Rectangle.lean",
+      "formal/RectangleCount.lean",
+      "formal/SixSite.lean",
+      ".github/workflows/phase9.yml"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Modèle de décision étiqueté. Aucune extraction exécutable certifiée."
+  },
+  {
+    "id": "P9-WIDTH",
+    "status": "verified",
+    "statement": "Pour h ≥ 32, la perte de largeur vis-à-vis du comptage vaut au plus h−7.",
+    "evidence": [
+      "phase9/FRONTIER.md",
+      "phase9/frontier.py",
+      "phase9/test_frontier.py",
+      "runs/20261223-phase-ix/frontier.json"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Preuve écrite avec deux vérifications entières finies, hors Lean. Égalité universelle ouverte."
+  },
+  {
+    "id": "P9-SEVEN",
+    "status": "verified",
+    "statement": "Au premier budget dyadique P couvrant 28+7b, R(7,b) exige un test de plus exactement si b=0 ou 28+7b=P−1.",
+    "evidence": [
+      "phase9/SEVEN.md",
+      "phase9/test_seven.py"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Preuve écrite et tests finis, hors Lean."
+  },
+  {
+    "id": "P9-AFM",
+    "status": "verified",
+    "statement": "Sur 72 blocs, le score périodique obtient 1,25 point de masse en plus et 1,96 point de fidélité cohérente en moins que le signé.",
+    "evidence": [
+      "phase9/campaign.py",
+      "phase9/native.py",
+      "phase9/audit.py",
+      "runs/20261223-phase-ix/protocol.md",
+      "runs/20261223-phase-ix/analysis.json",
+      "runs/20261223-phase-ix/choices.json",
+      "runs/20261223-phase-ix/campaign9.npz",
+      "runs/20261223-phase-ix/amplitudes.npz",
+      "runs/20261223-phase-ix/outcomes.json"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Huit graines partagées. Intervalles descriptifs incluant zéro. Simulations à huit sites, sans conclusion matérielle."
+  },
+  {
+    "id": "P9-EXTRACT",
+    "status": "verified",
+    "statement": "Le compilateur identifie un extrémum sur cinq notebooks et retrouve la divergence MWIS connue. Le champ QUBO concorde sur dix paires.",
+    "evidence": [
+      "phase9/SEMANTIC.md",
+      "phase9/semantic.py",
+      "phase9/test_semantic.py",
+      "runs/20261223-phase-ix/semantic.json"
+    ],
+    "verification_report": "runs/20261223-phase-ix/summary.md",
+    "limitations": "Grammaire limitée et corpus apparenté. Analyse de médiane postérieure, sans décision sur la correction."
+  },
+  {
+    "id": "P10-DISCOVERY",
+    "status": "verified",
+    "statement": "Deux extraits sur sept présentent une correspondance fonctionnelle dans le dernier transfert.",
+    "evidence": [
+      "phase10/DISCOVERY.md",
+      "phase10/functional.py",
+      "runs/20261225-phase-x/final_predictions.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Sondes finies, sélection interne. Les diagnostics de défaillance suivent la revue."
+  },
+  {
+    "id": "P10-SCAN",
+    "status": "verified",
+    "statement": "Le maximum biséparable du score X09 sur n≥2 et K≥3 vaut 1/2+1/(2√3).",
+    "evidence": [
+      "phase10/THRESHOLD.md",
+      "phase10/threshold.py",
+      "runs/20261225-phase-x/threshold.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Preuve écrite sur espérances idéales et sans restriction de préparation."
+  },
+  {
+    "id": "P10-IDENTIFY",
+    "status": "verified",
+    "statement": "À populations fixées, le diamètre de deux familles de rotations pour une paire réelle se réduit à une coupure minimale avec plafonnement par son rayon.",
+    "evidence": [
+      "phase10/IDENTIFY.md",
+      "phase10/diameter.py",
+      "formal/Identifiability.lean",
+      "runs/20261225-phase-x/diameter.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Preuve écrite. Lean ne traite que les lemmes arithmétiques."
+  },
+  {
+    "id": "P10-REPLICATION",
+    "status": "verified",
+    "statement": "Le contraste primaire simulé vaut −0,297 point. La décision unilatérale est une abstention.",
+    "evidence": [
+      "runs/20261225-phase-x/protocol.md",
+      "runs/20261225-phase-x/analysis.json",
+      "phase10/analysis.py",
+      "runs/20261225-phase-x/choices.json",
+      "runs/20261225-phase-x/outcomes.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Douze graines. Modèle de lecture idéal pour le contraste final."
+  },
+  {
+    "id": "P10-ROBUST",
+    "status": "verified",
+    "statement": "La lecture à neuf phases admet une erreur systématique au plus 0,011581 sur le carré amputé sous gain statique de 0,99 à 1,01.",
+    "evidence": [
+      "phase10/ROBUST.md",
+      "phase10/robust.py",
+      "runs/20261225-phase-x/robust.json",
+      "runs/20261225-phase-x/robust_native.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Hamiltonien sans filtrage, détection parfaite et entrées communes. Hors Lean."
+  },
+  {
+    "id": "P10-TREES",
+    "status": "verified",
+    "statement": "Les politiques atteignent la récurrence aux profondeurs 31 à 33.",
+    "evidence": [
+      "phase10/boundary.py",
+      "phase10/recheck.py",
+      "runs/20261225-phase-x/b31.gz",
+      "runs/20261225-phase-x/b32.gz",
+      "runs/20261225-phase-x/b33.gz"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Rejeu Python sous règles terminales antérieures. Profondeur 34 indécise."
+  },
+  {
+    "id": "P11-DISCOVERY",
+    "status": "verified",
+    "statement": "Aucune réfutation scientifique autonome confirmée sur les douze cas B. Une erreur de classement sur quatre sorties. Huit sondes de phase vérifiées sur douze circuits supplémentaires.",
+    "evidence": [
+      "phase11/DISCOVERY.md",
+      "runs/20261225-phase-xi/predictions.json",
+      "runs/20261225-phase-xi/audit.json",
+      "runs/20261225-phase-xi/gate_dense.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Sélection interne et références conditionnelles. Les huit succès portent sur Bell ou GHZ."
+  },
+  {
+    "id": "P11-NOISE",
+    "status": "verified",
+    "statement": "Sous les portes Clifford considérées, le bruit de Pauli préserve la loi Z uniforme des deux exemples R02. La loi X change dans la reconstruction Aer.",
+    "evidence": [
+      "phase11/CIRCUITS.md",
+      "phase11/noise.py",
+      "runs/20261225-phase-xi/noise.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Revue après gel. Hypothèses sur les opérations et la compilation. Aucune conclusion sur une exécution historique."
+  },
+  {
+    "id": "P11-MINIMAX",
+    "status": "verified",
+    "statement": "Sous populations uniformes exactes, K=n+1 bases produits fixes et erreur TV ε par base, le risque minimax de fidélité optimisée vaut min(2⁻ⁿ⁻¹,2ε/[K sin(π/(2K))]).",
+    "evidence": [
+      "phase11/COMPLEX.md",
+      "phase11/complex_id.py",
+      "runs/20261225-phase-xi/complex.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Preuve écrite. Menus adaptatifs bruités et antériorité ouverts."
+  },
+  {
+    "id": "P11-FILTER",
+    "status": "verified",
+    "statement": "Le biais de lecture sur le carré amputé est inférieur à 0,004216151 sous gain statique et 0,013661049 sous rampe entre 0,99 et 1,01, avec filtre et phases spécifiés.",
+    "evidence": [
+      "phase11/FILTER.md",
+      "phase11/filter_kernel.py",
+      "phase11/filter_certificate.py",
+      "phase11/filter_drift.py",
+      "runs/20261225-phase-xi/filter_certificate.json",
+      "runs/20261225-phase-xi/filter_drift.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Modèle filtré à mémoire initiale nulle et hors dissipation. Preuve écrite et vérification entière hors Lean."
+  },
+  {
+    "id": "P11-ORDER",
+    "status": "verified",
+    "statement": "Une séquence de gains corrélée aux neuf phases entraîne un biais supérieur à 0,02720 sur un état explicite.",
+    "evidence": [
+      "phase11/LOCKED.md",
+      "phase11/adversary.py",
+      "runs/20261225-phase-xi/adversary.json",
+      "runs/20261225-phase-xi/stress.json"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Témoin construit après exploration numérique, sans affirmation de fréquence en laboratoire."
+  },
+  {
+    "id": "P11-FORMAL",
+    "status": "verified",
+    "statement": "Lean vérifie la correction du canal de lecture indépendant, la compression de branche positive et les exclusions exceptionnelles à sept.",
+    "evidence": [
+      "formal/SevenLower.lean",
+      "formal/RandomReadout.lean",
+      ".github/workflows/phase11.yml"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Ni dynamique des impulsions ni suffisance à sept formalisées."
+  },
+  {
+    "id": "P11-DEPTH",
+    "status": "verified",
+    "statement": "La récurrence est atteinte à profondeur 34 pour 185 362 sites.",
+    "evidence": [
+      "phase11/frontier.py",
+      "runs/20261225-phase-xi/b34.json",
+      "runs/20261225-phase-xi/b34.gz",
+      "phase10/recheck.py"
+    ],
+    "verification_report": "runs/20261225-phase-xi/summary.md",
+    "limitations": "Deux rejeux Python, dépendance aux constructions terminales et préfixes précédents."
   }
 ]

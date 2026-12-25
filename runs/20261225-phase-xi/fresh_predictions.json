@@ -1,0 +1,1043 @@
+[
+  {
+    "prior": {
+      "id": "R01",
+      "lexical": [
+        "counts",
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R01",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R01",
+      "outputs": []
+    }
+  },
+  {
+    "prior": {
+      "id": "R02",
+      "lexical": [
+        "counts",
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R02",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R02",
+      "outputs": [
+        {
+          "function": "compute_fidelity",
+          "line": 69,
+          "field": "return",
+          "inputs": {
+            "counts": "counts",
+            "ideal_counts": "counts"
+          },
+          "equal": [
+            "intersection mass"
+          ],
+          "all_tests": [],
+          "tests": 45,
+          "conditional_scale_failure": {
+            "totals": [
+              64,
+              128
+            ],
+            "p": {
+              "00": 0.5,
+              "11": 0.5
+            },
+            "q": {
+              "00": 0.75,
+              "11": 0.25
+            },
+            "value": 1.0,
+            "reference": 0.75
+          },
+          "distinguish": {
+            "p": {
+              "00": 0.5,
+              "01": 0.25,
+              "11": 0.25
+            },
+            "q": {
+              "00": 0.25,
+              "01": 0.625,
+              "11": 0.125
+            },
+            "value": 0.625,
+            "alternatives": {
+              "squared overlap": 0.8567627457812106,
+              "overlap coefficient": 0.9256147934109581
+            }
+          }
+        },
+        {
+          "function": "compute_fidelity",
+          "line": 69,
+          "field": "return",
+          "inputs": {
+            "counts": "probability",
+            "ideal_counts": "probability"
+          },
+          "equal": [
+            "intersection mass"
+          ],
+          "all_tests": [
+            "intersection mass"
+          ],
+          "tests": 45,
+          "distinguish": {
+            "p": {
+              "00": 0.5,
+              "01": 0.25,
+              "11": 0.25
+            },
+            "q": {
+              "00": 0.25,
+              "01": 0.625,
+              "11": 0.125
+            },
+            "value": 0.625,
+            "alternatives": {
+              "squared overlap": 0.8567627457812106,
+              "overlap coefficient": 0.9256147934109581
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "prior": {
+      "id": "R03",
+      "lexical": [
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R03",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R03",
+      "outputs": []
+    }
+  },
+  {
+    "prior": {
+      "id": "R04",
+      "lexical": [
+        "counts",
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R04",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "calculate_fidelity",
+          "line": 40,
+          "field": "fidelity",
+          "inputs": {
+            "ideal_counts": "counts",
+            "test_counts": "counts"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            10,
+            4
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_fidelity",
+          "line": 42,
+          "field": "fidelity",
+          "inputs": {
+            "ideal_counts": "counts",
+            "test_counts": "counts"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            10,
+            4
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_fidelity",
+          "line": 43,
+          "field": "return",
+          "inputs": {
+            "ideal_counts": "counts",
+            "test_counts": "counts"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            10,
+            4
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_fidelity",
+          "line": 40,
+          "field": "fidelity",
+          "inputs": {
+            "ideal_counts": "probability",
+            "test_counts": "probability"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            10,
+            4
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_fidelity",
+          "line": 42,
+          "field": "fidelity",
+          "inputs": {
+            "ideal_counts": "probability",
+            "test_counts": "probability"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            10,
+            4
+          ],
+          "tests": 22
+        },
+        {
+          "function": "calculate_fidelity",
+          "line": 43,
+          "field": "return",
+          "inputs": {
+            "ideal_counts": "probability",
+            "test_counts": "probability"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            10,
+            4
+          ],
+          "tests": 22
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R04",
+      "outputs": [
+        {
+          "function": "calculate_fidelity",
+          "line": 16,
+          "field": "return",
+          "inputs": {
+            "ideal_counts": "counts",
+            "test_counts": "counts"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 0.875,
+              "1111": 0.125
+            },
+            "q": {
+              "0000": 0.125,
+              "1111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        },
+        {
+          "function": "calculate_fidelity",
+          "line": 16,
+          "field": "return",
+          "inputs": {
+            "ideal_counts": "probability",
+            "test_counts": "probability"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 0.875,
+              "1111": 0.125
+            },
+            "q": {
+              "0000": 0.125,
+              "1111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "prior": {
+      "id": "R05",
+      "lexical": [
+        "counts",
+        "fidelity",
+        "ghz"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R05",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R05",
+      "outputs": []
+    }
+  },
+  {
+    "prior": {
+      "id": "R06",
+      "lexical": [
+        "counts",
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R06",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "hellinger_fidelity",
+          "line": 7,
+          "field": "bc",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            0,
+            8
+          ],
+          "tests": 22
+        },
+        {
+          "function": "hellinger_fidelity",
+          "line": 8,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            9,
+            0,
+            8
+          ],
+          "tests": 22
+        },
+        {
+          "function": "tv_distance",
+          "line": 13,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "matches": [
+            "total variation"
+          ],
+          "adaptive_probes": [
+            9,
+            0
+          ],
+          "tests": 22
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R06",
+      "outputs": [
+        {
+          "function": "hellinger_fidelity",
+          "line": 5,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "000000": 0.875,
+              "111111": 0.125
+            },
+            "q": {
+              "000000": 0.125,
+              "111111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        },
+        {
+          "function": "tv_distance",
+          "line": 11,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "equal": [
+            "total variation"
+          ],
+          "all_tests": [
+            "total variation"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "000000": 1.0
+            },
+            "q": {
+              "000001": 1.0
+            },
+            "value": 1.0,
+            "alternatives": {
+              "squared overlap": 0.0,
+              "overlap coefficient": 0.0,
+              "intersection mass": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "prior": {
+      "id": "R07",
+      "lexical": [
+        "counts",
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R07",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "compute_fidelity",
+          "line": 69,
+          "field": "fidelity",
+          "inputs": {
+            "counts1": "counts",
+            "counts2": "counts"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            0
+          ],
+          "tests": 22
+        },
+        {
+          "function": "compute_fidelity",
+          "line": 74,
+          "field": "return",
+          "inputs": {
+            "counts1": "counts",
+            "counts2": "counts"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            0
+          ],
+          "tests": 22
+        },
+        {
+          "function": "compute_fidelity",
+          "line": 69,
+          "field": "fidelity",
+          "inputs": {
+            "counts1": "probability",
+            "counts2": "probability"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            6
+          ],
+          "tests": 22
+        },
+        {
+          "function": "compute_fidelity",
+          "line": 74,
+          "field": "return",
+          "inputs": {
+            "counts1": "probability",
+            "counts2": "probability"
+          },
+          "matches": [
+            "overlap coefficient"
+          ],
+          "adaptive_probes": [
+            9,
+            6
+          ],
+          "tests": 22
+        },
+        {
+          "function": "total_variation_distance",
+          "line": 98,
+          "field": "tvd",
+          "inputs": {
+            "counts1": "counts",
+            "counts2": "counts"
+          },
+          "matches": [
+            "total variation"
+          ],
+          "adaptive_probes": [
+            9,
+            0
+          ],
+          "tests": 22
+        },
+        {
+          "function": "total_variation_distance",
+          "line": 103,
+          "field": "return",
+          "inputs": {
+            "counts1": "counts",
+            "counts2": "counts"
+          },
+          "matches": [
+            "total variation"
+          ],
+          "adaptive_probes": [
+            9,
+            0
+          ],
+          "tests": 22
+        },
+        {
+          "function": "total_variation_distance",
+          "line": 98,
+          "field": "tvd",
+          "inputs": {
+            "counts1": "probability",
+            "counts2": "probability"
+          },
+          "matches": [
+            "total variation"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            2
+          ],
+          "tests": 22
+        },
+        {
+          "function": "total_variation_distance",
+          "line": 103,
+          "field": "return",
+          "inputs": {
+            "counts1": "probability",
+            "counts2": "probability"
+          },
+          "matches": [
+            "total variation"
+          ],
+          "adaptive_probes": [
+            9,
+            1,
+            2
+          ],
+          "tests": 22
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R07",
+      "outputs": [
+        {
+          "function": "compute_fidelity",
+          "line": 46,
+          "field": "return",
+          "inputs": {
+            "counts1": "counts",
+            "counts2": "counts"
+          },
+          "equal": [
+            "overlap coefficient"
+          ],
+          "all_tests": [
+            "overlap coefficient"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 0.25,
+              "1111": 0.25,
+              "0001": 0.5
+            },
+            "q": {
+              "0000": 1.0
+            },
+            "value": 0.5,
+            "alternatives": {
+              "squared overlap": 0.25,
+              "intersection mass": 0.25
+            }
+          }
+        },
+        {
+          "function": "compute_fidelity",
+          "line": 46,
+          "field": "return",
+          "inputs": {
+            "counts1": "probability",
+            "counts2": "probability"
+          },
+          "equal": [
+            "overlap coefficient"
+          ],
+          "all_tests": [
+            "overlap coefficient"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 0.25,
+              "1111": 0.25,
+              "0001": 0.5
+            },
+            "q": {
+              "0000": 1.0
+            },
+            "value": 0.5,
+            "alternatives": {
+              "squared overlap": 0.25,
+              "intersection mass": 0.25
+            }
+          }
+        },
+        {
+          "function": "total_variation_distance",
+          "line": 77,
+          "field": "return",
+          "inputs": {
+            "counts1": "counts",
+            "counts2": "counts"
+          },
+          "equal": [
+            "total variation"
+          ],
+          "all_tests": [
+            "total variation"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 1.0
+            },
+            "q": {
+              "0001": 1.0
+            },
+            "value": 1.0,
+            "alternatives": {
+              "squared overlap": 0.0,
+              "overlap coefficient": 0.0,
+              "intersection mass": 0
+            }
+          }
+        },
+        {
+          "function": "total_variation_distance",
+          "line": 77,
+          "field": "return",
+          "inputs": {
+            "counts1": "probability",
+            "counts2": "probability"
+          },
+          "equal": [
+            "total variation"
+          ],
+          "all_tests": [
+            "total variation"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 1.0
+            },
+            "q": {
+              "0001": 1.0
+            },
+            "value": 1.0,
+            "alternatives": {
+              "squared overlap": 0.0,
+              "overlap coefficient": 0.0,
+              "intersection mass": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "prior": {
+      "id": "R08",
+      "lexical": [
+        "counts"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R08",
+      "decision": "abstain",
+      "traces": [
+        {
+          "function": "hellinger_fidelity",
+          "line": 27,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "matches": [
+            "squared overlap"
+          ],
+          "adaptive_probes": [
+            9,
+            0,
+            8
+          ],
+          "tests": 22
+        }
+      ],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R08",
+      "outputs": [
+        {
+          "function": "hellinger_fidelity",
+          "line": 25,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "0000": 0.875,
+              "1111": 0.125
+            },
+            "q": {
+              "0000": 0.125,
+              "1111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "prior": {
+      "id": "R09",
+      "lexical": [
+        "counts"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R09",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R09",
+      "outputs": []
+    }
+  },
+  {
+    "prior": {
+      "id": "R10",
+      "lexical": [
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R10",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R10",
+      "outputs": [
+        {
+          "function": "compute_fidelity",
+          "line": 19,
+          "field": "return",
+          "inputs": {
+            "real_counts": "counts",
+            "ideal_counts": "counts"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "00000": 0.875,
+              "11111": 0.125
+            },
+            "q": {
+              "00000": 0.125,
+              "11111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        },
+        {
+          "function": "compute_fidelity",
+          "line": 19,
+          "field": "return",
+          "inputs": {
+            "real_counts": "probability",
+            "ideal_counts": "probability"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "00000": 0.875,
+              "11111": 0.125
+            },
+            "q": {
+              "00000": 0.125,
+              "11111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "prior": {
+      "id": "R11",
+      "lexical": [],
+      "matches": []
+    },
+    "first": {
+      "id": "R11",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R11",
+      "outputs": []
+    }
+  },
+  {
+    "prior": {
+      "id": "R12",
+      "lexical": [
+        "counts",
+        "fidelity"
+      ],
+      "matches": []
+    },
+    "first": {
+      "id": "R12",
+      "decision": "abstain",
+      "traces": [],
+      "calls": [],
+      "physical": [],
+      "scale": []
+    },
+    "second": {
+      "id": "R12",
+      "outputs": [
+        {
+          "function": "_bhattacharyya",
+          "line": 119,
+          "field": "return",
+          "inputs": {
+            "p": "probability",
+            "q": "probability"
+          },
+          "equal": [
+            "squared overlap"
+          ],
+          "all_tests": [
+            "squared overlap"
+          ],
+          "tests": 48,
+          "distinguish": {
+            "p": {
+              "000": 0.875,
+              "111": 0.125
+            },
+            "q": {
+              "000": 0.125,
+              "111": 0.875
+            },
+            "value": 0.43750000000000006,
+            "alternatives": {
+              "overlap coefficient": 0.6614378277661477,
+              "intersection mass": 0.25
+            }
+          }
+        }
+      ]
+    }
+  }
+]

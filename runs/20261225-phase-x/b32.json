@@ -1,0 +1,18 @@
+{
+  "depth": 32,
+  "width": 92680,
+  "previous": 65534,
+  "negative_mass": 2147452195,
+  "decisions": 137291,
+  "terminals": {
+    "R4": 2,
+    "R1": 17,
+    "rectangle": 430,
+    "leaf": 2,
+    "R3": 4,
+    "R5": 2,
+    "R2": 9
+  },
+  "states": 137757,
+  "sha256": "4f7f72d19428ae9462a2a4e0059104aabaa8b0895b00a20b78ab709ed2153291"
+}

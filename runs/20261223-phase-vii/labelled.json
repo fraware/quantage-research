@@ -1,0 +1,35 @@
+{
+  "1": {
+    "tested": 1,
+    "small_clique": 1
+  },
+  "2": {
+    "tested": 3,
+    "bipartite": 1,
+    "small_clique": 2
+  },
+  "3": {
+    "tested": 11,
+    "bipartite": 6,
+    "small_clique": 3,
+    "cone": 1
+  },
+  "4": {
+    "tested": 75,
+    "bipartite": 40,
+    "small_clique": 4,
+    "cone": 6
+  },
+  "5": {
+    "tested": 1099,
+    "bipartite": 375,
+    "small_clique": 4,
+    "cone": 28
+  },
+  "6": {
+    "tested": 33867,
+    "bipartite": 5086,
+    "small_clique": 4,
+    "cone": 375
+  }
+}

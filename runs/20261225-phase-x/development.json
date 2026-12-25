@@ -1,0 +1,218 @@
+[
+  {
+    "id": "X01",
+    "lexical": [
+      "fidelity",
+      "ghz"
+    ],
+    "candidate_expressions": [
+      {
+        "line": 14,
+        "field": "fidelity",
+        "expression": "float(probs[0] + probs[(1 << n) - 1])",
+        "coefficients": {
+          "constant": 0.0,
+          "population": 1.0,
+          "X parity": 0.0,
+          "real coherence": 0.0,
+          "absolute coherence": 0.0
+        },
+        "tests": {
+          "max_excess": [
+            1.0,
+            "cat-",
+            1.0,
+            0.0
+          ],
+          "min_excess": [
+            0.0,
+            "cat+",
+            1.0,
+            1.0
+          ],
+          "product": [
+            0.0,
+            "plus times smaller cat+",
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ],
+    "questions": [
+      "Is a second basis used to reject the equal classical mixture?"
+    ]
+  },
+  {
+    "id": "X02",
+    "lexical": [],
+    "candidate_expressions": [
+      {
+        "line": 11,
+        "field": "return",
+        "expression": "float(0.5 * (rho[0, 0].real + rho[d - 1, d - 1].real) + rho[0, d - 1].real)",
+        "coefficients": {
+          "constant": 0.0,
+          "population": 0.5,
+          "X parity": 0.0,
+          "real coherence": 1.0,
+          "absolute coherence": 0.0
+        },
+        "tests": {
+          "max_excess": [
+            0.0,
+            "quarter-turn",
+            0.5,
+            0.5
+          ],
+          "min_excess": [
+            0.0,
+            "cat+",
+            1.0,
+            1.0
+          ],
+          "product": [
+            0.0,
+            "plus times smaller cat+",
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "X03",
+    "lexical": [
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ]
+  },
+  {
+    "id": "X04",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Does distribution overlap distinguish a phase flip?"
+    ]
+  },
+  {
+    "id": "X05",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": []
+  },
+  {
+    "id": "X06",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [
+      {
+        "line": 5,
+        "field": "return",
+        "expression": "(int(counts.get('000', 0)) + int(counts.get('111', 0))) / total",
+        "coefficients": {
+          "constant": 0.0,
+          "population": 1.0,
+          "X parity": 0.0,
+          "real coherence": 0.0,
+          "absolute coherence": 0.0
+        },
+        "tests": {
+          "max_excess": [
+            1.0,
+            "cat-",
+            1.0,
+            0.0
+          ],
+          "min_excess": [
+            0.0,
+            "cat+",
+            1.0,
+            1.0
+          ],
+          "product": [
+            0.0,
+            "plus times smaller cat+",
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ],
+    "questions": [
+      "Is a second basis used to reject the equal classical mixture?"
+    ]
+  },
+  {
+    "id": "X07",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": []
+  },
+  {
+    "id": "X08",
+    "lexical": [
+      "counts",
+      "population"
+    ],
+    "candidate_expressions": [
+      {
+        "line": 22,
+        "field": "fidelity_lower_bound",
+        "expression": "0.5 * (pop + par)",
+        "coefficients": {
+          "constant": 0.0,
+          "population": 0.5,
+          "X parity": 0.5,
+          "real coherence": 0.0,
+          "absolute coherence": 0.0
+        },
+        "tests": {
+          "max_excess": [
+            0.5,
+            "other pair+",
+            0.5,
+            0.0
+          ],
+          "min_excess": [
+            -0.5,
+            "other pair-",
+            -0.5,
+            0.0
+          ],
+          "product": [
+            0.25,
+            "plus times smaller cat+",
+            0.75,
+            0.5
+          ]
+        }
+      }
+    ],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ]
+  },
+  {
+    "id": "X09",
+    "lexical": [
+      "coherence",
+      "fidelity",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?",
+      "Do lower harmonics leak into the selected Fourier bin?",
+      "Is a second basis used to reject the equal classical mixture?"
+    ]
+  }
+]

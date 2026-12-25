@@ -1,0 +1,74 @@
+name: Phase X verification
+on:
+  pull_request:
+    paths: ["formal/**", "phase10/**", "phase7/**", "phase6/**", "runs/20261225-phase-x/**", ".github/workflows/phase10.yml", "lean-toolchain"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: |
+          set -euo pipefail
+          lean formal/Identifiability.lean | tee "$RUNNER_TEMP/id.txt"
+          if grep -F sorryAx "$RUNNER_TEMP/id.txt"; then exit 1; fi
+          python -m phase10.recheck runs/20261225-phase-x/b*.gz
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pasqal-io/Pulser
+          ref: 03458f54d67d189f8f06217510838ad9c171d981
+          path: after
+          sparse-checkout: tutorials
+          persist-credentials: false
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          sha256sum -c runs/20261225-phase-x/{final,transfer}.freeze
+          (cd runs/20261225-phase-x && sha256sum -c SHA256SUMS)
+          python -m unittest discover -s phase10
+          python -m phase10.device after > evidence/device.json
+          python -m phase10.native after evidence
+          python -m phase10.analysis --path evidence > evidence/fresh.json
+          python -m phase10.repair_device after > evidence/repair_device.json
+          python -m phase10.validation --native after > evidence/robust_native.json
+          python -m phase10.robust --workers 2 > evidence/robust.json
+          python -m phase10.contrast > evidence/contrast.json
+          diff runs/20261225-phase-x/contrast.json evidence/contrast.json
+          diff runs/20261225-phase-x/robust.json evidence/robust.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-x
+          path: evidence/
+          retention-days: 30

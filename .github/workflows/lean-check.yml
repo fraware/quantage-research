@@ -6,6 +6,10 @@ on:
       - ".github/workflows/lean-check.yml"
       - "formal/**"
       - "qualification/**"
+      - "phase5/structure.py"
+      - "phase5/twins.py"
+      - "phase6/export.py"
+      - "phase6/search.py"
       - "tests/test_rydberg_normalization.py"
       - "quantage/rydberg_contract.py"
       - "lean-toolchain"
@@ -17,6 +21,10 @@ on:
       - ".github/workflows/lean-check.yml"
       - "formal/**"
       - "qualification/**"
+      - "phase5/structure.py"
+      - "phase5/twins.py"
+      - "phase6/export.py"
+      - "phase6/search.py"
       - "tests/test_rydberg_normalization.py"
       - "quantage/rydberg_contract.py"
       - "lean-toolchain"
@@ -43,6 +51,52 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
+      - name: Check constructive witnesses
+        run: |
+          set -euo pipefail
+          python -m phase6.export > "$RUNNER_TEMP/Witness.lean"
+          cmp "$RUNNER_TEMP/Witness.lean" formal/Witness.lean
+          mkdir -p "$RUNNER_TEMP/formal"
+          lake env lean -DwarningAsError=true -o "$RUNNER_TEMP/formal/Constructive.olean" formal/Constructive.lean | tee "$RUNNER_TEMP/six.txt"
+          for theorem in generated lift_correct lift_height noSplit; do
+            grep -Fx "'QuantAge.Six.$theorem' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/six.txt"
+          done
+          grep -Fx "'QuantAge.Six.merge_exact' does not depend on any axioms" "$RUNNER_TEMP/six.txt"
+          grep -Fx "'QuantAge.Six.split_exact' depends on axioms: [propext]" "$RUNNER_TEMP/six.txt"
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true formal/Witness.lean' | tee "$RUNNER_TEMP/witness.txt"
+          grep -Fx "'QuantAge.Six.concrete' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/witness.txt"
+      - name: Check adaptive lower bounds
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/Adaptive.lean | tee "$RUNNER_TEMP/Adaptive.txt"
+          for theorem in obstruction twenty eighteen step; do
+            grep -Fx "'QuantAge.Phase.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/Adaptive.txt"
+          done
+      - name: Verify fixed column exclusions
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/FixedColumns.lean | tee "$RUNNER_TEMP/FixedColumns.txt"
+          for theorem in impossible fiveRows six_220 six_221 six_230 six_231 six_330 six_331 six_332; do
+            grep -Fx "'QuantAge.Columns.$theorem' depends on axioms: [propext]" "$RUNNER_TEMP/FixedColumns.txt"
+          done
+      - name: Replay exhaustive Lean certificate
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/SearchCertificate.lean | tee "$RUNNER_TEMP/SearchCertificate.txt"
+          grep -Fx "'QuantAge.Certificate.sound' does not depend on any axioms" "$RUNNER_TEMP/SearchCertificate.txt"
+          grep -Fx "'QuantAge.Certificate.pair_three_optimal' depends on axioms: [propext]" "$RUNNER_TEMP/SearchCertificate.txt"
+      - name: Check integer histogram mass
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/HistogramMass.lean | tee "$RUNNER_TEMP/HistogramMass.txt"
+          grep -Fx "'QuantAge.Mass.mass_lower' does not depend on any axioms" "$RUNNER_TEMP/HistogramMass.txt"
+      - name: Verify universal probe design
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true formal/ProbeDesign.lean | tee "$RUNNER_TEMP/design.txt"
+          for t in read_support identify sufficient necessary minimal optimal omitted_input fingerprint step_value; do
+            grep -Fx "'QuantAge.ProbeDesign.$t' does not depend on any axioms" "$RUNNER_TEMP/design.txt"
+          done
       - name: Compile the pinned theorem and audit axioms
         shell: bash
         run: |
@@ -134,6 +188,8 @@ jobs:
         run: |
           set -euo pipefail
           lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"; python -m qualification.replay evidence/capture.json "$(cat evidence/capture.sha256)" evidence/replay.json'
+          python -m unittest phase5.test_structure
+          python -m phase5.structure evidence/capture.json
           python -m qualification.challenges evidence/capture.json
           (cd evidence && sha256sum capture.json replay.json requirements.txt > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -1,3 +1,43 @@
+# QuantAge — du circuit au pouvoir discriminant
+
+[Phase XI](../runs/20261225-phase-xi/summary.md). Z ne distingue pas la dépolarisation sur R02 sous les hypothèses étudiées. Cette découverte suit la revue. Aucun diagnostic autonome primaire confirmé. Huit sondes de phase transférées. Risque minimax exact sur populations uniformes et menus fixes. Biais filtré sous rampe inférieur à 1,367 point. Profondeur 34 atteinte. Priorité à la mémoire de préparation et aux contrats sous garde indépendante. C23 réservé.
+
+# QuantAge — identifiabilité physique
+
+[Phase X](../runs/20261225-phase-x/summary.md). Le contraste primaire ne reproduit pas une perte stable. La lecture naïve échoue. Une séquence à neuf phases borne le biais à 1,159 point dans le modèle spécifié. Deux correspondances fonctionnelles sur sept au dernier transfert. Trois diagnostics après revue. Arbres rejoués à 33. Prochaine étape sur les écarts au modèle et la garde indépendante. C23 réservé.
+
+# QuantAge — cible physique et largeur des arbres
+
+[Phase IX](../runs/20261223-phase-ix/summary.md). Rectangles et classification à six certifiés en Lean. Borne h−7 pour h≥32 et classification à sept sur papier. Le classement moyen dépend de la cohérence recherchée. Quatre abstentions sur cinq pour les extrémums. Prochaine étape sur les coupes mixtes, la mesure de phase et le transfert indépendant. C23 réservé.
+
+# QuantAge — profondeur et effet du choix de mesure
+
+[Phase VIII](../runs/20261223-phase-viii/summary.md). Perte de largeur au plus 3h. Classification à cinq prouvée en Lean et à six sur papier. Les trois conventions changent les distributions finales. Le code périodique obtient la meilleure moyenne sur douze blocs. Quatre abstentions en transfert, une piste MWIS confirmée après analyse. Garde externe en attente, C23 réservé.
+
+# QuantAge — décisions expérimentales et résidus
+
+[Phase VII](../runs/20261223-phase-vii/summary.md). Deux impulsions admissibles inversent le classement en simulation idéale. Les bornes du texte et de la formule divergent. L’arbitrage reste ouvert. Critère exact du surcoût de protection, classification de R(a,b) pour a ≤ 5 et mauvais préfixe à 30 sites. Suffisance universelle ouverte. Pilote indépendant inchangé. C23 réservé.
+
+# QuantAge — capacité et conventions de mesure
+
+[Phase VI](../runs/20261223-phase-vi/summary.md). Profondeur exacte jusqu’à 65 532 sites. L’obstruction sur résidus généraux laisse ouverte la suffisance aux seuils initiaux. Divergence spatiale et périodique reproduite sous QuTiP. Aucune décision sur la convention souhaitée. Pilote inchangé en attente de garde indépendante. C23 reste réservé.
+
+# QuantAge — profondeur adaptative et lecture du code
+
+[Phase V](../runs/20261223-phase-v/summary.md). Profondeur exacte jusqu’à 2 044 sites. Au-delà, écart d’au plus une question pour toute largeur, récurrence exacte potentiellement coûteuse. Deux callbacks Pulser reconnus. Le [pilote](../phase5/TRIAL.md) attend un dépositaire extérieur. C23 reste réservé.
+
+# QuantAge — sondes sous promesse
+
+[Phase IV et journal](../runs/20261223-phase-iv/summary.md). Le plan fixe détecte les douze erreurs en moins d’appels. L’adaptatif réduit le coût des accords. Borne de masse vérifiée dans Lean. Étendre la preuve aux exclusions de paires. Compétition externe bloquée en attente de garde indépendante. C23 reste réservé.
+
+# QuantAge — identification des observables
+
+[Phase III](../runs/20261223-phase-iii/summary.md). Minimum n pour tous les ordres dès deux sites. La découverte lit toute la référence et ne valide aucun cas correct dans la calibration interne. Garde externe et utilité humaine ouvertes.
+
+# QuantAge — 23 décembre 2026
+
+[Deux erreurs historiques reproduites](../runs/20261223-phase-ii-history/summary.md). Le contrôle de format est insuffisant. La revue ciblée détecte également les deux défauts. Utilité prospective ouverte.
+
 # QuantAge — point du 22 décembre 2026
 
 [Feuille de route v1, preuves et limites](roadmap-2027-v1.md). C19/H19 reste négatif. Les contrôles locaux de mesure avancent sur le fork. La [phase I](phase-i.md) relie le registre et les comptes natifs au modèle formel dans le profil local de diagnostic. La prochaine décision concerne le protocole indépendant de faisabilité. L'efficacité agentique reste ouverte. C23 bloqué, C28 clos, aucun essai confirmatoire autorisé.

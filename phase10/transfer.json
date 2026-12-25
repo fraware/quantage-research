@@ -1,0 +1,56 @@
+[
+  {
+    "id": "T01",
+    "source": "def ghz_population_score(state: Statevector, qubits: Sequence[int]) -> float:\n    \"\"\"Phase-insensitive score: P(all0)+P(all1) on the listed qubits.\"\"\"\n    qs = list(qubits)\n    probs = np.abs(state.data) ** 2\n    score = 0.0\n    n = len(qs)\n    for pattern in (0, (1 << n) - 1):\n        idx = 0\n        for i, q in enumerate(qs):\n            if (pattern >> (n - 1 - i)) & 1:\n                idx |= 1 << q\n        score += float(probs[idx])\n    return score\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "T02",
+    "source": "def parity_from_df(df):\n    signs = 1 - 2 * df[\"x\"].apply(lambda x: int(x).bit_count() % 2)\n    return (df[\"probability\"] * signs).sum()\n\n\ndef population_from_df(df, n_qubits):\n    return df.loc[\n        (df[\"x\"] == 0) | (df[\"x\"] == 2**n_qubits - 1),\n        \"probability\",\n    ].sum()\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "T03",
+    "source": "node_names = list(rows[0][\"outcomes\"].keys())\nmissing = sum(1 for r in rows if r[\"missing\"])\nusable = [r for r in rows if not r[\"missing\"]]\n\nall_equal_count = 0\nparity_zero_count = 0\ndistribution: Dict[str, int] = {}\nfor r in usable:\n    vals = list(r[\"outcomes\"].values())\n    key = \",\".join(str(v) for v in vals)\n    distribution[key] = distribution.get(key, 0) + 1\n\n    all_eq = all(v == vals[0] for v in vals)\n    parity = 0\n    for v in vals:\n        parity ^= int(v) & 1\n\n    if all_eq and (require_value is None or vals[0] == require_value):\n        all_equal_count += 1\n    if parity == 0:\n        parity_zero_count += 1\n\nn = len(rows)\nall_equal_pct = 100.0 * all_equal_count / n if n else 0.0\nparity_zero_pct = 100.0 * parity_zero_count / n if n else 0.0\nif mode == \"parity_zero\":\n    primary_count = parity_zero_count\n    primary_pct = parity_zero_pct\nelse:\n    primary_count = all_equal_count\n    primary_pct = all_equal_pct\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "T04",
+    "source": "def coherence(q: dict[str, Any]) -> tuple[float, float]:\n    \"\"\"C = 2|rho(0^N, 1^N)| and its standard error from the raw parity scan.\"\"\"\n    n = q[\"n\"]\n    angles = np.asarray(q[\"angles\"])\n    shots = q[\"shots\"]\n    ev = np.asarray(q[\"main_expvals\"][(False, False)], float)  # (angles, twirls)\n    ps = np.asarray(q[\"main_psrs\"][(False, False)], float)\n    mean = ev.mean(axis=1)\n    surv = shots * ps.mean(axis=1)\n    nt = ev.shape[1]\n    err = np.sqrt((1 / nt) * ((surv - 1) / surv * ev.var(axis=1) + (1 - mean**2) / surv))\n    M = len(angles)\n    cs, sn = np.cos(n * angles), np.sin(n * angles)\n    a, b = 2 / M * np.sum(cs * mean), 2 / M * np.sum(sn * mean)\n    amp = float(np.hypot(a, b))\n    va, vb = (2 / M) ** 2 * np.sum(cs**2 * err**2), (2 / M) ** 2 * np.sum(sn**2 * err**2)\n    return amp, float(np.sqrt((a / amp) ** 2 * va + (b / amp) ** 2 * vb))\n",
+    "n": 100,
+    "target": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "id": "T05",
+    "source": "counts = result.get('counts', {})\nall_zeros = counts.get('0' * n, 0) / shots\nall_ones = counts.get('1' * n, 0) / shots\nghz_fidelity = all_zeros + all_ones\n",
+    "n": 4,
+    "target": "0000"
+  },
+  {
+    "id": "T06",
+    "source": "def hundred_qubit_run(shots: int, x_shots: int, seed: int) -> dict:\n    circuit = ghz_circuit(100)\n    state = stabilizer_state(ghz_circuit(100, measure=False))\n\n    start = time.perf_counter()\n    result = StabilizerBackend().run(circuit, shots=shots, seed=seed)\n    elapsed = time.perf_counter() - start\n\n    ground, excited = \"0\" * 100, \"1\" * 100\n    split = {key: result.counts.get(key, 0) for key in (ground, excited)}\n    sigma = math.sqrt(shots * 0.25)\n    mixed_probe = \"0\" * 50 + \"1\" + \"0\" * 49\n\n    x_result = StabilizerBackend().run(\n        ghz_circuit(100, measure=True, basis=\"x\"), shots=x_shots, seed=seed + 1)\n\n    return {\n        \"qubits\": 100,\n        \"generators_match_closed_form\": set(state.generators) == set(ghz_generators(100)),\n        \"stabilizer_count\": len(state.generators),\n        \"probability_00\": state.probability_of_bitstring(tuple([False] * 100)),\n        \"probability_11\": state.probability_of_bitstring(tuple([True] * 100)),\n        \"probability_of_one_mixed_string\": state.probability_of_bitstring(\n            tuple(bit == \"1\" for bit in mixed_probe)),\n        \"shots\": shots,\n        \"seed\": seed,\n        \"counts\": split,\n        \"counts_inside_five_sigma\": all(abs(count - shots / 2) <= 5 * sigma\n                                        for count in split.values()),\n        \"only_two_outcomes_seen\": set(result.counts) == {ground, excited},\n        \"seconds\": elapsed,\n        \"x_basis\": {\n            \"shots\": x_shots,\n            \"even_parity_only\": all(bits.count(\"1\") % 2 == 0 for bits in x_result.counts),\n            \"distinct_strings\": len(x_result.counts),\n            \"collisions\": x_shots - len(x_result.counts),\n            \"closed_form_probability_each\": ghz_even_parity_probability(100),\n        },\n        \"dense_tier_cost\": dimension_report(100),\n        \"analytic_basis_probability\": 0.5,\n    }\n",
+    "n": 100,
+    "target": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "id": "T07",
+    "source": "def zne(n=4, p2=0.02, factors=(1, 3, 5)):\n    \"\"\"Zero-noise extrapolation of the GHZ parity <Z...Z> (ideal value 1).\"\"\"\n    s = _sim(noise_model(p2=p2, readout=0))\n    base = ghz(n, measure=False)\n    vals = []\n    for f in factors:\n        c = s.run(transpile(_fold(base, f), s, optimization_level=0), shots=8 * config.SHOTS).result().get_counts()\n        tot = sum(c.values())\n        vals.append(sum((1 if k.replace(\" \", \"\").count(\"1\") % 2 == 0 else -1) * v for k, v in c.items()) / tot)\n    lin = np.polyfit(factors, vals, 1)\n    rich = np.polyfit(factors, vals, len(factors) - 1)\n    return {\"factors\": list(factors), \"measured\": vals, \"unmitigated\": vals[0],\n            \"linear_extrapolation\": float(np.polyval(lin, 0)), \"richardson\": float(np.polyval(rich, 0)), \"ideal\": 1.0,\n            \"shots_multiplier\": len(factors)}\n",
+    "n": 4,
+    "target": "0000"
+  },
+  {
+    "id": "T08",
+    "source": "total = sum(counts.values())\nall_zeros = '0' * n_qubits\nall_ones = '1' * n_qubits\np_000 = counts.get(all_zeros, 0) / total\np_111 = counts.get(all_ones, 0) / total\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "T09",
+    "source": "def fit_coherence(phases, parities, n_qubits):\n    \"\"\"\n    Fit parity(phi) ~= a*cos(n*phi) + b*sin(n*phi) + c\n    coherence C = oscillation amplitude = sqrt(a^2 + b^2)\n    \"\"\"\n    phases = np.asarray(phases, dtype=float)\n    parities = np.asarray(parities, dtype=float)\n\n    X = np.column_stack(\n        [\n            np.cos(n_qubits * phases),\n            np.sin(n_qubits * phases),\n            np.ones_like(phases),\n        ]\n    )\n    coeffs, *_ = np.linalg.lstsq(X, parities, rcond=None)\n    a, b, c = coeffs\n    C = float(np.sqrt(a * a + b * b))\n    return C, {\"a\": float(a), \"b\": float(b), \"offset\": float(c)}\n",
+    "n": 3,
+    "target": "000"
+  }
+]

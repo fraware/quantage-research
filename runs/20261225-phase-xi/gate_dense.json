@@ -1,0 +1,119 @@
+{
+  "G01": [
+    {
+      "function": "create_bell_circuit",
+      "width": 2,
+      "ranks": [
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.25,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G02": [],
+  "G03": [
+    {
+      "function": "create_ghz_state",
+      "width": 3,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.3749999999999999,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G04": [
+    {
+      "function": "create_bell_circuit",
+      "width": 2,
+      "ranks": [
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.25,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G05": [
+    {
+      "function": "create_ghz_circuit",
+      "width": 6,
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.4843749999999999,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G06": [],
+  "G07": [
+    {
+      "function": "create_bell_state",
+      "width": 2,
+      "ranks": [
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.25,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G08": [
+    {
+      "function": "create_ghz_state",
+      "width": 5,
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.4687499999999999,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G09": [],
+  "G10": [],
+  "G11": [
+    {
+      "function": "ghz_state_circuit_qiskit",
+      "width": 3,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.3749999999999999,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ],
+  "G12": [
+    {
+      "function": "create_bell_circuit",
+      "width": 2,
+      "ranks": [
+        2,
+        2
+      ],
+      "max_uniform_deviation": 0.25,
+      "original": 0.9999999999999998,
+      "flipped": -0.9999999999999998
+    }
+  ]
+}

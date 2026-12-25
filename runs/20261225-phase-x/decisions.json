@@ -1,0 +1,355 @@
+[
+  {
+    "id": "X01",
+    "lexical": [
+      "fidelity",
+      "ghz"
+    ],
+    "evidence": {
+      "basis_readout": [
+        12
+      ],
+      "entangler": [
+        11
+      ],
+      "rotation": [
+        9
+      ]
+    },
+    "error": null,
+    "hypotheses": [
+      "coherent preparation or analysis"
+    ],
+    "decision": "abstain",
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X02",
+    "lexical": [],
+    "evidence": {},
+    "error": null,
+    "hypotheses": [],
+    "decision": "abstain",
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X03",
+    "lexical": [
+      "parity"
+    ],
+    "evidence": {
+      "hamming": [
+        2
+      ],
+      "sign_power": [
+        2
+      ]
+    },
+    "error": null,
+    "hypotheses": [
+      "parity"
+    ],
+    "decision": "abstain"
+  },
+  {
+    "id": "X04",
+    "lexical": [
+      "counts"
+    ],
+    "evidence": {
+      "division": [
+        17,
+        21
+      ]
+    },
+    "error": null,
+    "hypotheses": [],
+    "decision": "abstain",
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X05",
+    "lexical": [],
+    "evidence": {
+      "division": [
+        3
+      ],
+      "pauli/III": [
+        1
+      ],
+      "pauli/IZZ": [
+        1
+      ],
+      "pauli/XXX": [
+        1
+      ],
+      "pauli/XYY": [
+        1
+      ],
+      "pauli/YXY": [
+        1
+      ],
+      "pauli/YYX": [
+        1
+      ],
+      "pauli/ZIZ": [
+        1
+      ],
+      "pauli/ZZI": [
+        1
+      ]
+    },
+    "error": null,
+    "hypotheses": [],
+    "decision": "abstain",
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X06",
+    "lexical": [
+      "counts"
+    ],
+    "evidence": {
+      "binary_literal/000": [
+        5
+      ],
+      "binary_literal/111": [
+        5
+      ],
+      "division": [
+        5
+      ],
+      "lookup/000": [
+        5
+      ],
+      "lookup/111": [
+        5
+      ]
+    },
+    "error": null,
+    "hypotheses": [
+      "complementary populations"
+    ],
+    "decision": "abstain",
+    "paired_accesses": [
+      [
+        "000",
+        "111"
+      ]
+    ],
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X07",
+    "lexical": [],
+    "evidence": {},
+    "error": null,
+    "hypotheses": [],
+    "decision": "abstain",
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X08",
+    "lexical": [
+      "counts",
+      "population"
+    ],
+    "evidence": {
+      "division": [
+        2,
+        19
+      ],
+      "rotation": [
+        16
+      ]
+    },
+    "error": null,
+    "hypotheses": [],
+    "decision": "abstain",
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  },
+  {
+    "id": "X09",
+    "lexical": [
+      "coherence",
+      "fidelity",
+      "parity"
+    ],
+    "evidence": {
+      "division": [
+        2,
+        16,
+        17,
+        18,
+        21,
+        23
+      ],
+      "hamming": [
+        12
+      ],
+      "lookup/000": [
+        15
+      ],
+      "lookup/111": [
+        15
+      ],
+      "rotation": [
+        7,
+        8,
+        20
+      ],
+      "sign_power": [
+        12
+      ]
+    },
+    "error": null,
+    "hypotheses": [
+      "complementary populations",
+      "parity"
+    ],
+    "decision": "abstain",
+    "paired_accesses": [
+      [
+        "000",
+        "111"
+      ]
+    ],
+    "if_phase_zero_target": {
+      "words": [
+        "000",
+        "111"
+      ],
+      "same_z_law": [
+        "even cat",
+        "odd cat",
+        "equal incoherent mixture"
+      ],
+      "fidelities": [
+        1,
+        0,
+        0.5
+      ],
+      "test": "compare X parity after verified preparation",
+      "check": "inspect final basis and any intervening decoder"
+    }
+  }
+]

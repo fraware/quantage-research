@@ -1,0 +1,82 @@
+[
+  {
+    "id": "T01",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": []
+  },
+  {
+    "id": "T02",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ]
+  },
+  {
+    "id": "T03",
+    "lexical": [
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": []
+  },
+  {
+    "id": "T04",
+    "lexical": [
+      "coherence",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": []
+  },
+  {
+    "id": "T05",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Is a second basis used to reject the equal classical mixture?"
+    ]
+  },
+  {
+    "id": "T06",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ]
+  },
+  {
+    "id": "T07",
+    "lexical": [
+      "ghz",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?",
+      "Is a second basis used to reject the equal classical mixture?"
+    ]
+  },
+  {
+    "id": "T08",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": []
+  },
+  {
+    "id": "T09",
+    "lexical": [
+      "coherence",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": []
+  }
+]

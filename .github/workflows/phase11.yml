@@ -1,0 +1,126 @@
+name: Phase XI verification
+on:
+  pull_request:
+    paths: ["formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONHASHSEED: "4"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
+          python -m phase11.reason phase11/blind.json > evidence/predictions.json
+          diff runs/20261225-phase-xi/predictions.json evidence/predictions.json
+          python -m phase11.transfer phase11/fresh.json > evidence/fresh_predictions.json
+          diff runs/20261225-phase-xi/fresh_predictions.json evidence/fresh_predictions.json
+          python -m phase11.circuits phase11/gates.json > evidence/gate_predictions.json
+          diff runs/20261225-phase-xi/gate_predictions.json evidence/gate_predictions.json
+          python -m phase11.dense phase11/gates.json evidence/gate_predictions.json > evidence/gate_dense.json
+          python -m phase11.extension > evidence/extension.json
+          diff runs/20261225-phase-xi/extension.json evidence/extension.json
+          python -m phase11.complex_id > evidence/complex.json
+          python -m unittest discover -s phase11
+          python -m phase11.filter_native > evidence/filter_native.json
+          python -m phase11.filter_native --repair > evidence/filter_repair.json
+          python -m phase11.filter_certificate --workers 3 --rows "$RUNNER_TEMP/rows.json" > evidence/filter_certificate.json
+          python -m phase11.adversary "$RUNNER_TEMP/rows.json" evidence/filter_certificate.json > evidence/adversary.json
+          diff runs/20261225-phase-xi/filter_certificate.json evidence/filter_certificate.json
+          diff runs/20261225-phase-xi/adversary.json evidence/adversary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-xi
+          path: evidence/
+          retention-days: 30
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP"
+          python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
+          for file in RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+            lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
+            if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
+          done
+  noise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir noise
+          python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
+          python -m pip freeze > noise/environment.txt
+          python -m phase11.noise --native > noise/noise.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r02
+          path: noise/
+          retention-days: 30
+  ramp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONHASHSEED: "4"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m phase11.filter_drift --workers 3 > evidence/filter_drift.json
+          diff runs/20261225-phase-xi/filter_drift.json evidence/filter_drift.json
+          python -m phase11.filter_check > evidence/filter_check.json
+          python -m phase11.filter_limits > evidence/filter_limits.json
+          diff runs/20261225-phase-xi/filter_limits.json evidence/filter_limits.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ramp
+          path: evidence/
+          retention-days: 30

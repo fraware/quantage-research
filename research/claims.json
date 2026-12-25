@@ -933,5 +933,83 @@
     ],
     "verification_report": "runs/20261223-phase-ix/summary.md",
     "limitations": "Grammaire limitée et corpus apparenté. Analyse de médiane postérieure, sans décision sur la correction."
+  },
+  {
+    "id": "P10-DISCOVERY",
+    "status": "verified",
+    "statement": "Deux extraits sur sept présentent une correspondance fonctionnelle dans le dernier transfert.",
+    "evidence": [
+      "phase10/DISCOVERY.md",
+      "phase10/functional.py",
+      "runs/20261225-phase-x/final_predictions.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Sondes finies, sélection interne. Les diagnostics de défaillance suivent la revue."
+  },
+  {
+    "id": "P10-SCAN",
+    "status": "verified",
+    "statement": "Le maximum biséparable du score X09 sur n≥2 et K≥3 vaut 1/2+1/(2√3).",
+    "evidence": [
+      "phase10/THRESHOLD.md",
+      "phase10/threshold.py",
+      "runs/20261225-phase-x/threshold.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Preuve écrite sur espérances idéales et sans restriction de préparation."
+  },
+  {
+    "id": "P10-IDENTIFY",
+    "status": "verified",
+    "statement": "À populations fixées, le diamètre de deux familles de rotations pour une paire réelle se réduit à une coupure minimale avec plafonnement par son rayon.",
+    "evidence": [
+      "phase10/IDENTIFY.md",
+      "phase10/diameter.py",
+      "formal/Identifiability.lean",
+      "runs/20261225-phase-x/diameter.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Preuve écrite. Lean ne traite que les lemmes arithmétiques."
+  },
+  {
+    "id": "P10-REPLICATION",
+    "status": "verified",
+    "statement": "Le contraste primaire simulé vaut −0,297 point. La décision unilatérale est une abstention.",
+    "evidence": [
+      "runs/20261225-phase-x/protocol.md",
+      "runs/20261225-phase-x/analysis.json",
+      "phase10/analysis.py",
+      "runs/20261225-phase-x/choices.json",
+      "runs/20261225-phase-x/outcomes.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Douze graines. Modèle de lecture idéal pour le contraste final."
+  },
+  {
+    "id": "P10-ROBUST",
+    "status": "verified",
+    "statement": "La lecture à neuf phases admet une erreur systématique au plus 0,011581 sur le carré amputé sous gain statique de 0,99 à 1,01.",
+    "evidence": [
+      "phase10/ROBUST.md",
+      "phase10/robust.py",
+      "runs/20261225-phase-x/robust.json",
+      "runs/20261225-phase-x/robust_native.json"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Hamiltonien sans filtrage, détection parfaite et entrées communes. Hors Lean."
+  },
+  {
+    "id": "P10-TREES",
+    "status": "verified",
+    "statement": "Les politiques atteignent la récurrence aux profondeurs 31 à 33.",
+    "evidence": [
+      "phase10/boundary.py",
+      "phase10/recheck.py",
+      "runs/20261225-phase-x/b31.gz",
+      "runs/20261225-phase-x/b32.gz",
+      "runs/20261225-phase-x/b33.gz"
+    ],
+    "verification_report": "runs/20261225-phase-x/summary.md",
+    "limitations": "Rejeu Python sous règles terminales antérieures. Profondeur 34 indécise."
   }
 ]

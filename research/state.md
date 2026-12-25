@@ -1,3 +1,7 @@
+# QuantAge — identifiabilité physique
+
+[Phase X](../runs/20261225-phase-x/summary.md). Le contraste primaire ne reproduit pas une perte stable. La lecture naïve échoue. Une séquence à neuf phases borne le biais à 1,159 point dans le modèle spécifié. Deux correspondances fonctionnelles sur sept au dernier transfert. Trois diagnostics après revue. Arbres rejoués à 33. Prochaine étape sur les écarts au modèle et la garde indépendante. C23 réservé.
+
 # QuantAge — cible physique et largeur des arbres
 
 [Phase IX](../runs/20261223-phase-ix/summary.md). Rectangles et classification à six certifiés en Lean. Borne h−7 pour h≥32 et classification à sept sur papier. Le classement moyen dépend de la cohérence recherchée. Quatre abstentions sur cinq pour les extrémums. Prochaine étape sur les coupes mixtes, la mesure de phase et le transfert indépendant. C23 réservé.

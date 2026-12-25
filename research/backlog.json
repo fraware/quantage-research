@@ -46,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Étudier les coupes mixtes sur les résidus frontières, formaliser la réserve périodique et le cas à sept, mesurer la cohérence par une base supplémentaire et tester le compilateur sous garde indépendante. Préserver C23.",
+    "next_action": "Tester le filtrage, la dérive et la lecture. Évaluer les appels complets sous garde indépendante. Traiter les deux largeurs ouvertes à 34 et le cas à sept en Lean. Préserver C23.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
@@ -59,7 +59,8 @@
       "P6-01",
       "P7-01",
       "P8-01",
-      "P9-01"
+      "P9-01",
+      "P10-01"
     ],
     "blocked_cycles": [
       "P2-RYD-00",

@@ -146,6 +146,14 @@ La [formalisation du théorème des rectangles](../phase9/RECTANGLE.md) ferme la
 
 La [représentation commune](../phase9/SEMANTIC.md) compare des paires d’indices munies de multiplicités, une puissance radiale, un facteur et une réduction. Sur cinq notebooks publics, elle retrouve un extrémum déjà étudié et s’abstient quatre fois. Le champ d’interaction QUBO concorde sur dix paires. L’écart entre médiane de la matrice et médiane des termes positifs, identifié après inspection, demande une décision sur le domaine physique.
 
+## Ce que la lecture physique identifie
+
+La [réplication de phase X](../runs/20261225-phase-x/summary.md) porte sur douze nouvelles graines. Sur le carré amputé, la différence de fidélité périodique moins signée vaut −0,30 point en moyenne sur quatre conditions. Le signe varie après omission d’une graine. Sur les trois conditions communes à la phase IX, la différence vaut −0,63 point. La décision à 96 000 tirs idéaux est une abstention. La sélection directe de la masse améliore la masse et réduit les défauts sur les douze moyennes par graine face aux deux scores spatiaux.
+
+La [preuve de diamètre](../phase10/IDENTIFY.md) caractérise les différences indiscernables de cohérences réelles à populations fixées. Avec deux partitions de commande, une coupure minimale quantifie l’ambiguïté d’une paire. La [rotation analogique naïve](../phase10/DEVICE.md) invalide les seize intervalles resserrés sur des sélections antérieures. Une [lecture à neuf phases](../phase10/ROBUST.md) limite le biais absolu à 0,011581 pour tout état du carré amputé, dans le modèle non filtré à gain constant de 0,99 à 1,01. La validation matérielle reste ouverte.
+
+Le [dernier transfert](../phase10/DISCOVERY.md) retrouve des fonctions sur deux extraits sur sept. La revue ultérieure fournit des [seuils biséparables exacts](../phase10/THRESHOLD.md) pour deux estimateurs. Ces résultats analytiques ne mesurent pas une capacité autonome de diagnostic. Les arbres atteignent séparément la capacité jusqu’à la profondeur 33 par rejeu Python, puis le doublement étend la plage exacte à 185 360 sites.
+
 ## Disponibilité des données et du code
 
 Le supplément rassemble le protocole détaillé, les réglages, le cas illustratif complet et les liens vers les résultats agrégés et les traces. Le texte de l'article et ses tableaux sont reconstruits à partir d'une source versionnée et des résultats agrégés. [Supplément de reproductibilité](supplement-c19.md).

@@ -34,3 +34,22 @@ jobs:
           name: phase-xi
           path: evidence/
           retention-days: 30
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP"
+          for file in Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+            lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
+            if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
+          done

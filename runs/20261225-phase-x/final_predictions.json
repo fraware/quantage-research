@@ -1,0 +1,100 @@
+[
+  {
+    "id": "F01",
+    "lexical": [
+      "counts",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ],
+    "functional_probes": [
+      {
+        "line": 5,
+        "field": "p_even",
+        "matches": "even fraction",
+        "tests": 20
+      },
+      {
+        "line": 6,
+        "field": "mean",
+        "matches": "signed parity",
+        "tests": 20
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Is a second basis used to reject the equal classical mixture?"
+    ],
+    "functional_probes": []
+  },
+  {
+    "id": "F03",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": [
+      "Do lower harmonics leak into the selected Fourier bin?"
+    ],
+    "functional_probes": []
+  },
+  {
+    "id": "F04",
+    "lexical": [
+      "counts",
+      "fidelity"
+    ],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": [
+      {
+        "line": 8,
+        "field": "return",
+        "matches": "endpoint mass",
+        "tests": 20
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "lexical": [
+      "fidelity"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Does distribution overlap distinguish a phase flip?"
+    ],
+    "functional_probes": []
+  },
+  {
+    "id": "F06",
+    "lexical": [
+      "ghz"
+    ],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": []
+  },
+  {
+    "id": "F07",
+    "lexical": [
+      "coherence",
+      "fidelity",
+      "ghz",
+      "parity",
+      "population"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?",
+      "Is a second basis used to reject the equal classical mixture?"
+    ],
+    "functional_probes": []
+  }
+]

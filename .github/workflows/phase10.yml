@@ -57,6 +57,9 @@ jobs:
           python -m phase10.device after > evidence/device.json
           python -m phase10.native after evidence
           python -m phase10.repair_device after > evidence/repair_device.json
+          python -m phase10.validation --native after > evidence/robust_native.json
+          python -m phase10.robust --workers 2 > evidence/robust.json
+          diff runs/20261225-phase-x/robust.json evidence/robust.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

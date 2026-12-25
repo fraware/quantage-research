@@ -1,0 +1,36 @@
+name: Phase XI verification
+on:
+  pull_request:
+    paths: ["formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          python -m phase11.filter_native > evidence/filter_native.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-xi
+          path: evidence/
+          retention-days: 30

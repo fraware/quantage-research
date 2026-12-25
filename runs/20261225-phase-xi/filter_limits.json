@@ -1,0 +1,19 @@
+{
+  "prefix_ns": 330,
+  "drive_area_upper": 4.317795891825e-05,
+  "prefix_trace_distance_cost_upper": 0.00017443895402973,
+  "threshold_8gamma_plus_4kappa_per_us": 0.128,
+  "bias_lower": 0.02049950664597027,
+  "bias_lower_numerator": 2049950664597027,
+  "bias_lower_denominator": 100000000000000000,
+  "extra_bias_coefficients": {
+    "gain_residual": 119.81281679895159,
+    "detuning_rad_per_us": 19.408,
+    "gamma_per_us": 19.408,
+    "kappa_per_us": 38.816
+  },
+  "calibration_bias": {
+    "1/10000": 0.0008513807826871785,
+    "1/100000": 8.510955190083212e-05
+  }
+}

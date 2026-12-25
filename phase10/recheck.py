@@ -73,7 +73,7 @@ def audit(path,h,caps):
 
 if __name__=="__main__":
     caps = [1]
-    for h in range(1,35):
+    for h in range(1,36):
         b = caps[-1]
         caps.append((isqrt((2*b+1)**2+4*(1<<h))-1)//2)
     if len(sys.argv)<2:

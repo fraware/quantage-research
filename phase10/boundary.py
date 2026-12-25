@@ -49,7 +49,7 @@ def generate(h):
 
 def replay(h,plan,trim=False):
     """Use a separate graph transition and require a nonempty exact partition."""
-    if h not in (31,32,33,34):
+    if h not in (31,32,33,34,35):
         raise ValueError("unsupported dependency chain")
     caps = widths(h)
     used = {}
@@ -110,7 +110,7 @@ def check(h,path):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("depth",type=int,choices=[31,32,33,34])
+    parser.add_argument("depth",type=int,choices=[31,32,33,34,35])
     parser.add_argument("path",type=Path)
     parser.add_argument("--generate",action="store_true")
     args = parser.parse_args()

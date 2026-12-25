@@ -58,7 +58,60 @@ jobs:
       - run: |
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
+          python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
           for file in RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done
+  noise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir noise
+          python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
+          python -m pip freeze > noise/environment.txt
+          python -m phase11.noise --native > noise/noise.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r02
+          path: noise/
+          retention-days: 30
+  ramp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONHASHSEED: "4"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m phase11.filter_drift --workers 3 > evidence/filter_drift.json
+          diff runs/20261225-phase-xi/filter_drift.json evidence/filter_drift.json
+          python -m phase11.filter_check > evidence/filter_check.json
+          python -m phase11.filter_limits > evidence/filter_limits.json
+          diff runs/20261225-phase-xi/filter_limits.json evidence/filter_limits.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ramp
+          path: evidence/
+          retention-days: 30

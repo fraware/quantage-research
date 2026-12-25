@@ -1,0 +1,383 @@
+[
+  {
+    "id": "G01",
+    "cases": [
+      {
+        "function": "create_bell_circuit",
+        "bindings": {},
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [
+          3
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 3,
+          "z": 0,
+          "flip": 0,
+          "weight": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "cases": []
+  },
+  {
+    "id": "G03",
+    "cases": [
+      {
+        "function": "create_ghz_state",
+        "bindings": {
+          "n_qubits": 3
+        },
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ],
+          [
+            "cx",
+            1,
+            2
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [
+          3,
+          5,
+          6
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 7,
+          "z": 0,
+          "flip": 0,
+          "weight": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "cases": [
+      {
+        "function": "create_bell_circuit",
+        "bindings": {},
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ]
+        ],
+        "measurement_present": false,
+        "nonzero_Z": [
+          3
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 3,
+          "z": 0,
+          "flip": 0,
+          "weight": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "cases": [
+      {
+        "function": "create_ghz_circuit",
+        "bindings": {
+          "n_qubits": 6
+        },
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ],
+          [
+            "cx",
+            1,
+            2
+          ],
+          [
+            "cx",
+            2,
+            3
+          ],
+          [
+            "cx",
+            3,
+            4
+          ],
+          [
+            "cx",
+            4,
+            5
+          ]
+        ],
+        "measurement_present": false,
+        "nonzero_Z": [
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          15,
+          17,
+          18,
+          20,
+          23,
+          24,
+          27,
+          29,
+          30,
+          33,
+          34,
+          36,
+          39,
+          40,
+          43,
+          45,
+          46,
+          48,
+          51,
+          53,
+          54,
+          57,
+          58,
+          60,
+          63
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 63,
+          "z": 0,
+          "flip": 0,
+          "weight": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "cases": []
+  },
+  {
+    "id": "G07",
+    "cases": [
+      {
+        "function": "create_bell_state",
+        "bindings": {},
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [
+          3
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 3,
+          "z": 0,
+          "flip": 0,
+          "weight": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "cases": [
+      {
+        "function": "create_ghz_state",
+        "bindings": {
+          "n_qubits": 5
+        },
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ],
+          [
+            "cx",
+            0,
+            2
+          ],
+          [
+            "cx",
+            0,
+            3
+          ],
+          [
+            "cx",
+            0,
+            4
+          ]
+        ],
+        "measurement_present": false,
+        "nonzero_Z": [
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          15,
+          17,
+          18,
+          20,
+          23,
+          24,
+          27,
+          29,
+          30
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 31,
+          "z": 0,
+          "flip": 0,
+          "weight": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "G09",
+    "cases": []
+  },
+  {
+    "id": "G10",
+    "cases": []
+  },
+  {
+    "id": "G11",
+    "cases": [
+      {
+        "function": "ghz_state_circuit_qiskit",
+        "bindings": {
+          "n_qubits": 3
+        },
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ],
+          [
+            "cx",
+            1,
+            2
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [
+          3,
+          5,
+          6
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 7,
+          "z": 0,
+          "flip": 0,
+          "weight": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "G12",
+    "cases": [
+      {
+        "function": "create_bell_circuit",
+        "bindings": {},
+        "gates": [
+          [
+            "h",
+            0
+          ],
+          [
+            "cx",
+            0,
+            1
+          ]
+        ],
+        "measurement_present": true,
+        "nonzero_Z": [
+          3
+        ],
+        "pure_sites": [],
+        "product_state": false,
+        "uniform_under_pauli_noise": false,
+        "phase_probe": {
+          "x": 3,
+          "z": 0,
+          "flip": 0,
+          "weight": 2
+        }
+      }
+    ]
+  }
+]

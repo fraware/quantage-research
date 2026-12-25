@@ -1,0 +1,43 @@
+name: Phase X verification
+on:
+  pull_request:
+    paths: ["formal/**", "phase10/**", "phase7/**", "phase6/**", "runs/20261225-phase-x/**", ".github/workflows/phase10.yml", "lean-toolchain"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pasqal-io/Pulser
+          ref: 03458f54d67d189f8f06217510838ad9c171d981
+          path: after
+          sparse-checkout: tutorials
+          persist-credentials: false
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          python -m phase10.device after > evidence/device.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-x
+          path: evidence/
+          retention-days: 30

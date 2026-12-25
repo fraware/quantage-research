@@ -54,3 +54,7 @@ Depuis la racine, avec [ces versions](packages.txt), le tutoriel Pulser fixé da
     lean formal/Identifiability.lean
 
 Le protocole humain de phase V attend toujours une garde indépendante. Aucun participant ni résultat attribué à un expert. C23 réservé. Priorité suivante, éprouver les erreurs de forme d’onde et de lecture et tester le diagnostic autonome sur des appels complets sous garde indépendante.
+
+## Complément exploratoire
+
+Sous un gain de lecture commun aux 96 entrées, la [comparaison appariée](../../phase10/ROBUST.md) limite le biais du contraste à 0,001033775 sur les amplitudes archivées normalisées. La différence attendue reste négative. La correction d’un détecteur indépendant et exactement calibré conduit à un budget suffisant de 2 130 624 tirs pour limiter à 5 % le risque d’inversion du signe sous ces hypothèses. Ces tirs sont un calcul de dimensionnement. La décision préenregistrée reste une abstention.

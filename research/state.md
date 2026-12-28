@@ -1,3 +1,7 @@
+# QuantAge — validité des observations
+
+[Phase XIII](../runs/20261227-phase-xiii/summary.md). Zéro réfutation scientifique autonome confirmée. La revue a décelé une prédiction incompatible avec le circuit et un ajustement sur un temps absent des commandes. Recouvrement nominal de référence supérieur à 0,9224 en simulation certifiée par calcul rationnel. Extension écrite du résultat adaptatif aux tailles paires. Cible prioritaire, établir une contradiction depuis la chaîne complète sur des sources sous garde externe. Ne pas attribuer les résultats de la revue au système. C23 réservé.
+
 # QuantAge — coût de lecture et préparation continue
 
 [Phase XII](../runs/20261227-phase-xii/summary.md). Une sonde conditionnelle confirmée sur onze entrées, aucune erreur historique établie. La préparation continue entre dans la borne de biais avec 208 ns de garde supplémentaire. L’adaptation déterministe conserve le coefficient minimax au premier ordre. Prochaine priorité, remonter de l’expérience exécutée à son bruit et à sa question physique sous garde indépendante. C23 réservé.

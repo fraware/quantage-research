@@ -1143,5 +1143,96 @@
     ],
     "verification_report": "runs/20261227-phase-xii/summary.md",
     "limitations": "Preuve écrite avec seuil existentiel. Aucun contrôle Lean de ce théorème ni validation de priorité."
+  },
+  {
+    "id": "P13-DISCOVERY",
+    "status": "verified",
+    "statement": "Aucune réfutation scientifique autonome confirmée dans le lot A. Une prédiction de probabilité de désaccord vérifiée.",
+    "evidence": [
+      "phase13/DISCOVERY.md",
+      "phase13/extract.py",
+      "runs/20261227-phase-xiii/predictions.json",
+      "runs/20261227-phase-xiii/second.json",
+      "phase13/SECOND_REVIEW.md"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Sélection interne et couverture limitée. Les deux gels posent des questions différentes."
+  },
+  {
+    "id": "P13-SENSOR",
+    "status": "verified",
+    "statement": "Dans A03 la valeur attendue de ZZ sur Φ+ est (1+3d)/4 pour les taux indiqués, en conflit avec la formule d.",
+    "evidence": [
+      "phase13/REVIEW.md",
+      "phase13/aer.py",
+      "runs/20261227-phase-xiii/reconstruction.json"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Circuit source sans changement des portes exposées. Conclusion après revue."
+  },
+  {
+    "id": "P13-DRIFT",
+    "status": "verified",
+    "statement": "Dans A08 la mesure en Z ne dépend pas du temps. La règle sur κ signale une dérive dans 956 répétitions nulles sur mille.",
+    "evidence": [
+      "phase13/null.py",
+      "phase13/contrast.py",
+      "runs/20261227-phase-xiii/notebook_null.json",
+      "runs/20261227-phase-xiii/contrast.json",
+      "phase13/DISCOVERY.md"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Reconstruction sur lois indépendantes, une graine, 15 échecs de convergence, attribution après revue."
+  },
+  {
+    "id": "P13-PREP",
+    "status": "verified",
+    "statement": "Le recouvrement carré de référence nominal excède 0,9224 et la borne uniforme excède 0,6491 sous gain mesurable de préparation à ±1 %.",
+    "evidence": [
+      "phase13/PREP.md",
+      "phase13/prep.json",
+      "phase13/prep_cert.py",
+      "phase13/prep_cert.json",
+      "runs/20261227-phase-xiii/optimized.json"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Modèle unitaire filtré, état de référence à la coupure, calcul rationnel et démonstration écrite."
+  },
+  {
+    "id": "P13-TEST",
+    "status": "verified",
+    "statement": "1200 tirs suffisent sous les hypothèses indiquées pour séparer les deux hypothèses à moins de 5 % pour chaque risque.",
+    "evidence": [
+      "phase13/PREP.md",
+      "phase13/prep_witness.py",
+      "phase13/prep_witness.json",
+      "runs/20261227-phase-xiii/audit.json"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Plan conditionnel, dissipation hypothétique, calibration exacte, indépendance de la phase. Aucun tir."
+  },
+  {
+    "id": "P13-ADAPTIVE",
+    "status": "verified",
+    "statement": "Pour tout n fixé au moins deux, à populations positives et petite erreur, le risque minimax déterministe est égal à celui du balayage régulier.",
+    "evidence": [
+      "phase13/THEORY.md",
+      "phase13/GAME.md",
+      "phase13/ODD.md",
+      "phase13/theory.json"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Preuve écrite proposée, seuil optimal non évalué, sans validation externe ni Lean de la preuve analytique."
+  },
+  {
+    "id": "P13-LEAN",
+    "status": "verified",
+    "statement": "Les réductions sur catalogues et chemins communs sont vérifiées dans Lean.",
+    "evidence": [
+      "formal/Intervention.lean",
+      ".github/workflows/phase11.yml"
+    ],
+    "verification_report": "runs/20261227-phase-xiii/summary.md",
+    "limitations": "Pas de preuve de la réduction de la physique au catalogue ni de la construction analytique des états."
   }
 ]

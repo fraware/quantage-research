@@ -39,6 +39,12 @@ jobs:
           sha256sum -c runs/20261227-phase-xiii/*.sha256
           python -m phase13.extract phase13/examples.json > evidence/predicted13.json
           diff runs/20261227-phase-xiii/predictions.json evidence/predicted13.json
+          python -m phase13.questions phase13/examples.json > evidence/refit.json
+          diff runs/20261227-phase-xiii/refit.json evidence/refit.json
+          python -m phase13.questions phase13/second.json > evidence/second.json
+          diff runs/20261227-phase-xiii/second.json evidence/second.json
+          python -m phase13.audit > evidence/audit.json
+          python -m phase13.contrast > evidence/contrast.json
           python -m phase13.theory > evidence/theory.json
           diff phase13/theory.json evidence/theory.json
           python -m phase13.prep_witness > evidence/prep_witness.json
@@ -166,6 +172,7 @@ jobs:
           python -m phase13.aer > notebook/reconstruction.json
           python -m phase13.null > notebook/notebook_null.json
           cat notebook/notebook_null.json
+          python -m phase13.check_replay
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: notebook

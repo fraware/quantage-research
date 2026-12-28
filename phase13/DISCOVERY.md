@@ -1,0 +1,39 @@
+# Source, experiment and interpretation
+
+[Protocol](../runs/20261227-phase-xiii/protocol.md) at a079f189. [Frozen recognizer](extract.py) at d5a16c7d before the [A collection](SOURCES.md). [Outputs](../runs/20261227-phase-xiii/predictions.json) sealed at c77bde41 before [assessment](REVIEW.md). The curator selected the sources and assessed them independently of predictions. Selection was purposive. The same project supplied development context and assessment. No replacement for external custody or a matched expert evaluation is implied. The systems read text. All native experiments are separate reconstructions, never imports of candidate Python files.
+
+## The primary result is negative
+
+Zero autonomous scientific contradictions in eight cases. One source-level hypothesis, A07. Its predicted odd probability was 1/200 instead of 1/20 from the Phase XII injected schedule. Transpilation changed H to RZ, SX, RZ. The actual reconstructed odd probability stayed 1/200 since the control-only errors precede CX. Backward propagation of ZZ leaves just target Z. A correct number did not entail correct gate exposure. Seven abstentions. In particular class state and function calls prevented A03, and partial measurement and the sweep structure prevented A08. Text cues alone do not count as diagnoses. The frozen procedure has no general interpretation of Python effects or the scientific contract. It labels a candidate, not an execution certificate.
+
+## Post-review findings
+
+The [reconstruction](aer.py) ran with Qiskit 2.2.3 and 2.3.0, Aer 0.17.2, in separate jobs. [Numerical results](../runs/20261227-phase-xiii/reconstruction.json) match across those runs. A02 rejects a one-qubit error attached to CX. For A03 all 20 cells (four Bell variants, five decay factors) agree with the corrected prediction in [the review](REVIEW.md). At a decay of 1/2, a positive Bell pair gives ZZ = 5/8. This falsifies the supplied analytical equality in the modeled domain. To preserve the implemented experiment, use signed (1−p) to the power 1 plus the number of extra X and Z gates. To impose the specified ZZ decay instead, prepare the ideal Bell variant and use one replacement channel of rate 1−d on the pair afterwards. That is a different channel. For pure phase damping retain the distinction between ZZ and the coherence observable XX. No downstream cost or historical impact has been established.
+
+### A08, identifying the physical parameter before fitting it
+
+The time labels enter the fit only. The original measurements have expectation zero for both widths, with and without the specified depolarization. With independent shots the zero counts are independent Binomial(8192,1/2). Adding more shots does not insert a dependence on time. The stored notebook output and decision code are outside the frozen excerpt. They prompted this exploratory stress test. The captured output is not treated as an authenticated run.
+
+[Null replay](null.py) draws 1,000 pairs of 12-point series with NumPy seed 271213. Per replicate rerun both unrestricted two-parameter exponential fits and the bounded four-parameter fit using the original initial parameters and iteration limits. Reconstruct the notebook's two separate decisions. The supplied information criteria are equivalent to thresholding 12 log(RSS_simple/RSS_extended) at 4 and 2 log 12. The second decision tests absolute fitted κ against 0.001. No model selection adjustment is made in that branch.
+
+| Outcome | Replicates |
+|---|---:|
+| Drift flag with neither criterion favouring the extension | 888 |
+| Drift flag with AIC alone | 25 |
+| Drift flag with both criteria | 43 |
+| No flag on a completed fit | 29 |
+| One or more fits failed | 15 |
+
+One warning occurred in a completed replicate. Counting only actual flags yields 956/1000, exact binomial 95% interval 0.9414–0.9679 for the rate under this simulation protocol. On completed fits it is 956/985. This estimates a false flag rate conditional on the specified null generator, fitting procedure and decision rule. No historical frequency follows. The [local run](../runs/20261227-phase-xiii/null.json) and [notebook-version run](../runs/20261227-phase-xiii/notebook_null.json) used the same draws. These are reproducibility checks, not 2,000 independent trials. Each file includes the first unambiguous counterexample counts. The [archived package list](../runs/20261227-phase-xiii/packages.txt) is the reconstructed environment using the notebook's recorded core versions.
+
+**Repair and ablation.** First bind time to a physical channel. After the listed preparation and fixed gate noise, use independent phase damping of parameter 1−exp(−2t/n) on each of n sites. Then record X for a single site and XX for two. Each complementary coherence is multiplied by exp(−t), giving normalized contrast exp(−t). The change introduces an explicit positive control. It does not identify a novel microscopic drift mechanism. [Aer](aer.py) checks 12 compiler seeds per original width, the full decay grid and both bases. The original compilation drops the explicit identities. The positive control preserves them before the added channels. Analysis rotations are ideal.
+
+[Trend test](contrast.py) is an exploratory alternative, chosen after seeing the failed fit. At the same 8,192 shots per point compute S = Σ (11−2j) mⱼ for j=0,…,11, with mⱼ the observed signed mean. Flag a decrease at S≥0.75. This tests a different target from a nonzero fitted coefficient. For independent ±1 shots with constant mean the weights sum to zero. Their squared sum is 572. Hoeffding bounds the family false-positive probability across two widths by 2 exp(−8192·0.75²/(2·572)) < 0.0357. The test recorded three family flags in the original 1,000 simulated pairs. At each width it flagged all 1,000 high-signal positive controls, zero basis-only controls and at most two channel-only controls. [Outputs](../runs/20261227-phase-xiii/contrast.json). The controls establish sensitivity to this introduced decay. A longitudinal study would still need randomized schedules, calibrated errors, and competing mechanisms.
+
+## New transfer after revision
+
+[Question screen](TRANSFER.md) at bd81baf4 after the A review. It retrospectively catches the A02 arity mismatch and the two A08 unreferenced parameters associated with a fit. It misses the scientific correlation error in A03. The [B collection](SECOND.md) has eight further repositories. [Results](../runs/20261227-phase-xiii/second.json) sealed at cbdf554e. Across six sources the screen visited 23 gate registrations and five simulation loops. Two sources provided no supported checks. No alerts. [Separate source review](SECOND_REVIEW.md) found neither targeted problem. This set cannot establish sensitivity. The documentation of B04 conflicts with equal flip probabilities, outside the two questions. The original full hypothesis extractor returned no candidate in a retrospective run on B. The next test needs full call-path reconstruction, including the compiler and actual measurement subset, and externally held examples of valid and invalid claims.
+
+## Verification boundary
+
+[Lean](../formal/Intervention.lean) checks a finite integer-scaled model. Any supported contrast is an integer linear combination of catalog terms of cost at most k. A differing contrast exists exactly when some such term differs, provided singleton rows are admissible. A supplied matching lower bound and witness establish minimality. The algebra of physically implementable product measurements and its reduction to a catalog are external. The common transcript lemma handles arbitrary list lengths. The estimator takes reports in chronological order and the policy state stores the past newest first. Separation and joint feasibility are hypotheses, not consequences of the Lean proof. There is no Lean result here on the continuous dynamics or the analytic minimax lower bound.

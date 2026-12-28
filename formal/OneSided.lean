@@ -117,6 +117,25 @@ theorem feedback (k : Nat) (h : Bool) :
     rw [tree, ih h, ih (!h), units]
     simp [plus, add, Int.mul_add]
 
+
+-- Decode by dividing by the common denominator. Only normalization
+-- and products of exactly representable rationals enter this bridge.
+theorem optimum (k : Nat) (h : Bool) (s : Scalars R) (read : Quad → R)
+    (norm : read (4 * units k, 0) = s.u)
+    (product : ∀ a b t : Int, a*b = (4 * units k)*t →
+      s.mul (read (a,0)) (read (b,0)) = read (t,0)) :
+    let g := tree k h
+    let c := read (2 * units k, 0)
+    read g.a = s.u ∧ read g.b = c ∧
+    bounds s c (read g.a) (read g.b) (read g.d) ∧
+    ∀ x y t, bounds s c x y t → x = s.u → s.le (read g.d) t := by
+  have sq := product (2 * units k) (2 * units k) (units k) (by grind)
+  rw [feedback]
+  dsimp only
+  rw [norm, ← sq]
+  exact ⟨rfl, rfl, attained s _, fun x y t ht hx => (lower s _ x y t ht hx).2⟩
+
+#print axioms optimum
 #print axioms lower
 #print axioms attained
 #print axioms projectors

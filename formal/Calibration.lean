@@ -38,6 +38,13 @@ def energy (mu : Int) (xs : List Int) : Int :=
 def failures (u l : Int) (alt : Bool) (xs : List Int) : Nat :=
   (xs.filter fun x => if alt then decide (2*x < u+l) else decide (u+l ≤ 2*x)).length
 
+private theorem sqNonneg (x : Int) : 0 ≤ x*x := by
+  by_cases h : 0 ≤ x
+  · exact Int.mul_nonneg h h
+  · have hn : 0 ≤ -x := by omega
+    have := Int.mul_nonneg hn hn
+    grind
+
 theorem tail (mu u l : Int) (alt : Bool) (xs : List Int)
     (gap : u < l) (side : if alt then l ≤ mu else mu ≤ u) :
     (failures u l alt xs : Int) * (l-u)^2 ≤ 4 * energy mu xs := by
@@ -45,7 +52,7 @@ theorem tail (mu u l : Int) (alt : Bool) (xs : List Int)
   | nil => simp [energy, failures]
   | cons x xs ih =>
     have sq : 0 ≤ (x-mu)^2 := by
-      have := Int.mul_self_nonneg (x-mu)
+      have := sqNonneg (x-mu)
       grind
     have right (h : l-u ≤ 2*(x-mu)) : (l-u)^2 ≤ 4*(x-mu)^2 := by
       have := Int.mul_nonneg (show 0 ≤ 2*(x-mu)-(l-u) by omega)
@@ -56,7 +63,7 @@ theorem tail (mu u l : Int) (alt : Bool) (xs : List Int)
         (show 0 ≤ 2*(mu-x)+(l-u) by omega)
       grind
     unfold failures energy at *
-    cases alt <;> simp [List.filter] at * <;> split <;> simp <;> grind
+    cases alt <;> simp [List.filter] at * <;> split <;> (try simp) <;> grind
 
 theorem fivePercent (mu u l : Int) (alt : Bool) (xs : List Int)
     (gap : u < l) (side : if alt then l ≤ mu else mu ≤ u)
@@ -67,7 +74,7 @@ theorem fivePercent (mu u l : Int) (alt : Bool) (xs : List Int)
   intro hn
   have count : (xs.length : Int) ≤ 20 * (failures u l alt xs : Int) := by omega
   have sq : 0 ≤ (l-u)^2 := by
-    have := Int.mul_self_nonneg (l-u)
+    have := sqNonneg (l-u)
     grind
   have := Int.mul_le_mul_of_nonneg_right count sq
   grind

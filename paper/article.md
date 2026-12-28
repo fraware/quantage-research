@@ -197,3 +197,15 @@ Ces résultats proviennent de la revue. L’analyse gelée ne découvre aucune c
 Sur le dispositif analogique, les 940 ns disponibles suffisent à atteindre un recouvrement carré de référence supérieur à 0,9224 en régime nominal. Même sous gain de préparation variable de ±1 %, la borne de 0,6491 excède la limite biseparable de 1/2 dans le modèle unitaire. Le calcul du [test conditionnel](../phase13/PREP.md) exploite cette marge sous un modèle dissipatif hypothétique. Il s’agit d’une prédiction expérimentale.
 
 Enfin, deux réponses possibles à l’avant-dernière requête du même expérimentateur contraignent deux mesures finales distinctes. La [preuve proposée](../phase13/THEORY.md) s’appuie sur cette contrainte pour étendre aux tailles paires l’égalité du risque adaptatif déterministe avec le risque du balayage régulier à petite erreur. Le [jeu scalaire](../phase13/GAME.md) réduit la recherche du seuil universel à des populations uniformes.
+
+## XIV. Choisir la préparation qui départage deux interprétations
+
+Dans [C08](../phase14/REVIEW.md), le commentaire désigne un X contrôlé. L’appel applique un Z contrôlé. Sur l’état préparé, le premier donne 000 ou 100 à parts égales. Le second donne toujours 100. Le code est cohérent avec une estimation de phase de Z. Remplacer la porte en suivant le commentaire modifierait donc la mesure. L’intention reste inconnue.
+
+Le [transfert gelé](../runs/20261228-phase-xiv/summary.md) a manqué ce cas et les sept autres fichiers ont également donné lieu à une abstention. La reconstruction rétrospective retrouve huit écarts sur douze comparaisons de corrélation et deux séries ajustées sur un temps absent des commandes. Le succès rétrospectif laisse ouverte la question centrale de la découverte autonome.
+
+Pour C08, si l’on conserve uniquement le registre de comptage, choisir la préparation revient à choisir une mesure binaire sur deux états purs connus. La [réduction](../phase14/PROBES.md) relie le diagnostic à la discrimination adaptative étudiée par Acín et ses coauteurs. À probabilités initiales égales sur deux essais idéaux, l’erreur vaut 12,5 % avec la préparation initiale, 8,37 % avec la meilleure préparation identique et 6,70 % en adaptant la seconde à la première observation.
+
+La calibration impose une autre limite. Les [lois explicites](../phase14/PHYSICAL.md) de deux hypothèses élargies coïncident sur les 256 mots rapportés malgré des occupations initiales distinctes. Elles autorisent des canaux différents sous contraintes marginales identiques. Une calibration jointe ou des contraintes physiques supplémentaires pourraient exclure ces témoins. Le calcul à 5 MHz révèle en outre la dépendance de la lecture à la bande passante.
+
+Enfin, la [reconstruction quantitative](../phase14/AUDIT.md) propose des intervalles suffisants explicites pour le risque adaptatif déterministe. La réduction des pertes extrêmes à des moyennes de permutations et l’étude de deux dernières mesures distinctes interviennent à des étapes séparées. La preuve analytique attend une revue externe. Les identités algébriques vérifiées en Lean ont une portée plus restreinte.

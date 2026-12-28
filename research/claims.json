@@ -1234,5 +1234,90 @@
     ],
     "verification_report": "runs/20261227-phase-xiii/summary.md",
     "limitations": "Pas de preuve de la réduction de la physique au catalogue ni de la construction analytique des états."
+  },
+  {
+    "id": "P14-TRANSFER",
+    "status": "verified",
+    "statement": "Les trois systèmes gelés se sont abstenus sur huit fichiers.",
+    "evidence": [
+      "runs/20261228-phase-xiv/predictions.json",
+      "runs/20261228-phase-xiv/questions.json",
+      "runs/20261228-phase-xiv/baseline.json",
+      "phase14/SOURCES.md",
+      "phase14/REVIEW.md"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Sélection interne, aucune estimation de fréquence ni comparaison sous garde externe."
+  },
+  {
+    "id": "P14-DEVELOPMENT",
+    "status": "verified",
+    "statement": "Huit divergences sur douze comparaisons et deux séries sans commande temporelle sont retrouvées.",
+    "evidence": [
+      "runs/20261228-phase-xiv/development.json",
+      "phase14/check.json",
+      "phase14/check.py"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Cas connus et fragment Python restreint."
+  },
+  {
+    "id": "P14-PROBES",
+    "status": "verified",
+    "statement": "Les deux lectures de C08 donnent des lois distinctes, confirmées par reconstruction idéale.",
+    "evidence": [
+      "phase14/PROBES.md",
+      "phase14/native.py",
+      "phase14/qpe.json",
+      "phase14/feedback.json"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Revue après gel, intention inconnue. La formule adaptative est une application de la discrimination binaire."
+  },
+  {
+    "id": "P14-READOUT",
+    "status": "verified",
+    "statement": "Deux lois rapportées identiques existent aux taux marginaux de 2,5 % et 10 % dans les classes élargies.",
+    "evidence": [
+      "phase14/PHYSICAL.md",
+      "phase14/physical.py",
+      "phase14/physical.json"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Canaux distincts autorisés, réalisabilité physique inconnue."
+  },
+  {
+    "id": "P14-BANDWIDTH",
+    "status": "verified",
+    "statement": "Le recouvrement simulé passe de 0,92240 à 0,78244 sous la convention de filtrage tronqué.",
+    "evidence": [
+      "phase14/PHYSICAL.md",
+      "phase14/surrogate.json",
+      "phase14/layout.json"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Sensibilité numérique, treize blocs sous le minimum, aucune exécution matérielle."
+  },
+  {
+    "id": "P14-ADAPTIVE",
+    "status": "hypothesis",
+    "statement": "Les intervalles suffisants proposés pour δ/r sont K⁻⁴⁰ aux tailles paires et K⁻¹² aux tailles impaires.",
+    "evidence": [
+      "phase14/AUDIT.md",
+      "phase14/proof.json"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Preuve écrite interne, seuil optimal inconnu."
+  },
+  {
+    "id": "P14-LEAN",
+    "status": "verified",
+    "statement": "Lean vérifie la conservation de masse à travers le suffixe abstrait et des identités de corrélation et de mise à jour.",
+    "evidence": [
+      "formal/PhaseBlind.lean",
+      ".github/workflows/phase11.yml"
+    ],
+    "verification_report": "runs/20261228-phase-xiv/summary.md",
+    "limitations": "Ni la traduction Python ni le théorème minimax ne sont formalisés."
   }
 ]

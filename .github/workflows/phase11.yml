@@ -30,26 +30,29 @@ jobs:
           python -m pip freeze > evidence/packages.txt
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
           sha256sum -c runs/20261227-phase-xii/*.sha256
+          mkdir evidence/phase14
           d=runs/20261228-phase-xiv
           sha256sum -c "$d"/*.sha256
-          python -m phase14.discover phase13/examples.json > evidence/development.json
-          python -m phase14.discover phase14/examples.json > evidence/predictions.json
-          python -m phase13.extract phase14/examples.json > evidence/baseline.json
-          python -m phase13.questions phase14/examples.json > evidence/questions.json
+          python -m phase14.discover phase13/examples.json > evidence/phase14/development.json
+          python -m phase14.discover phase14/examples.json > evidence/phase14/predictions.json
+          python -m phase13.extract phase14/examples.json > evidence/phase14/baseline.json
+          python -m phase13.questions phase14/examples.json > evidence/phase14/questions.json
           for name in development predictions baseline questions; do
-            diff "$d/$name.json" "evidence/$name.json"
+            diff "$d/$name.json" "evidence/phase14/$name.json"
           done
-          python -m phase14.feedback > evidence/feedback.json
-          python -m phase14.post > evidence/post.json
-          diff phase14/post.json evidence/post.json
-          python -m phase14.check > evidence/check14.json
-          diff phase14/check.json evidence/check14.json
-          python -m phase14.proof > evidence/proof.json
-          diff phase14/proof.json evidence/proof.json
-          python -m phase14.physical > evidence/physical.json
-          diff phase14/physical.json evidence/physical.json
-          python -m phase14.physical --native > evidence/layout14.json
-          python -m phase14.physical --surrogate > evidence/surrogate.json
+          python -m phase14.feedback > evidence/phase14/feedback.json
+          python -m phase14.post > evidence/phase14/post.json
+          diff phase14/post.json evidence/phase14/post.json
+          python -m phase14.check > evidence/phase14/check14.json
+          diff phase14/check.json evidence/phase14/check14.json
+          python -m phase14.proof > evidence/phase14/proof.json
+          diff phase14/proof.json evidence/phase14/proof.json
+          python -m phase14.physical > evidence/phase14/physical.json
+          diff phase14/physical.json evidence/phase14/physical.json
+          python -m phase14.physical --native > evidence/phase14/layout14.json
+          python -m phase14.physical --surrogate > evidence/phase14/surrogate.json
+          diff phase14/layout.json evidence/phase14/layout14.json
+          python -m phase14.compare evidence/phase14
           python -m phase12.verify > evidence/verification.json
           diff runs/20261227-phase-xii/verification.json evidence/verification.json
           python -m phase12.adaptive_check > evidence/adaptive_check.json
@@ -135,6 +138,7 @@ jobs:
           python -m pip freeze > noise/environment.txt
           python -m phase13.aer > noise/aer.json
           python -m phase14.native > noise/qpe.json
+          diff phase14/qpe.json noise/qpe.json
           python -m phase12.native
           python -m phase11.noise --native > noise/noise.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

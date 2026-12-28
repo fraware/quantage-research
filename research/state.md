@@ -1,3 +1,7 @@
+# QuantAge — choix du témoin et limites de calibration
+
+[Phase XIV](../runs/20261228-phase-xiv/summary.md). Huit abstentions en transfert. La revue a repéré une contradiction locale porte/commentaire. La discrimination adaptative atteint 6,70 % d’erreur sur deux essais idéaux à probabilités égales. La calibration marginale admet des observations identiques dans les classes élargies. Intervalles explicites proposés pour le risque adaptatif. Prochaine priorité, geler une analyse dépendant de l’état avant transfert sous garde externe et obtenir des garanties de calibration jointe. C23 réservé.
+
 # QuantAge — validité des observations
 
 [Phase XIII](../runs/20261227-phase-xiii/summary.md). Zéro réfutation scientifique autonome confirmée. La revue a décelé une prédiction incompatible avec le circuit et un ajustement sur un temps absent des commandes. Recouvrement nominal de référence supérieur à 0,9224 en simulation certifiée par calcul rationnel. Extension écrite du résultat adaptatif aux tailles paires. Cible prioritaire, établir une contradiction depuis la chaîne complète sur des sources sous garde externe. Ne pas attribuer les résultats de la revue au système. C23 réservé.

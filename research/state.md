@@ -1,3 +1,7 @@
+# QuantAge — coût de lecture et préparation continue
+
+[Phase XII](../runs/20261227-phase-xii/summary.md). Une sonde conditionnelle confirmée sur onze entrées, aucune erreur historique établie. La préparation continue entre dans la borne de biais avec 208 ns de garde supplémentaire. L’adaptation déterministe conserve le coefficient minimax au premier ordre. Prochaine priorité, remonter de l’expérience exécutée à son bruit et à sa question physique sous garde indépendante. C23 réservé.
+
 # QuantAge — du circuit au pouvoir discriminant
 
 [Phase XI](../runs/20261225-phase-xi/summary.md). Z ne distingue pas la dépolarisation sur R02 sous les hypothèses étudiées. Cette découverte suit la revue. Aucun diagnostic autonome primaire confirmé. Huit sondes de phase transférées. Risque minimax exact sur populations uniformes et menus fixes. Biais filtré sous rampe inférieur à 1,367 point. Profondeur 34 atteinte. Priorité à la mémoire de préparation et aux contrats sous garde indépendante. C23 réservé.

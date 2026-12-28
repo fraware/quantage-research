@@ -123,6 +123,7 @@ jobs:
           mkdir evidence
           python scripts/check.py
           python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m phase12.continuous > evidence/continuous.json
           python -m phase11.filter_drift --workers 3 > evidence/filter_drift.json
           diff runs/20261225-phase-xi/filter_drift.json evidence/filter_drift.json
           python -m phase11.filter_check > evidence/filter_check.json

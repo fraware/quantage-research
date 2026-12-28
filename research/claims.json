@@ -1101,5 +1101,47 @@
     ],
     "verification_report": "runs/20261225-phase-xi/summary.md",
     "limitations": "Deux rejeux Python, dépendance aux constructions terminales et préfixes précédents."
+  },
+  {
+    "id": "P12-READOUT",
+    "status": "verified",
+    "statement": "Sur onze circuits QASMBench après gel, sept diagnostics vérifiés, dont un contraste nul en Z et positif sur un seul axe modifié.",
+    "evidence": [
+      "phase12/READOUT.md",
+      "phase12/readout.py",
+      "phase12/verify.py",
+      "phase12/native.py",
+      "phase12/SOURCES.md",
+      "runs/20261227-phase-xii/verification.json"
+    ],
+    "verification_report": "runs/20261227-phase-xii/summary.md",
+    "limitations": "Bruit injecté et suite de convenance interne. Aucun défaut historique identifié."
+  },
+  {
+    "id": "P12-MEMORY",
+    "status": "verified",
+    "statement": "Sur le modèle unitaire à filtre global et une attente additionnelle de 208 ns, le biais de lecture sous rampe est inférieur à 0,017941.",
+    "evidence": [
+      "phase12/MEMORY.md",
+      "phase12/memory.py",
+      "phase12/memory.json",
+      "phase12/continuous.py",
+      "runs/20261227-phase-xii/continuous.json"
+    ],
+    "verification_report": "runs/20261227-phase-xii/summary.md",
+    "limitations": "Comparaison à la coupure de référence après attente. Argument écrit et calculs rationnels, aucun matériel ni décohérence."
+  },
+  {
+    "id": "P12-ADAPTIVE",
+    "status": "verified",
+    "statement": "Sous populations strictement positives, le coefficient minimax à petite erreur est inchangé par adaptation déterministe. Égalité exacte locale pour n impair.",
+    "evidence": [
+      "phase12/ADAPTIVE.md",
+      "phase12/adaptive_check.py",
+      "phase12/adaptive_check.json",
+      "phase11/COMPLEX.md"
+    ],
+    "verification_report": "runs/20261227-phase-xii/summary.md",
+    "limitations": "Preuve écrite avec seuil existentiel. Aucun contrôle Lean de ce théorème ni validation de priorité."
   }
 ]

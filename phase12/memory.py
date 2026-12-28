@@ -124,6 +124,10 @@ def native_check(hist, read, filter_channel):
     from pulser import Pulse, Register, Sequence
     from pulser.devices import AnalogDevice
     from pulser.sampler import sample
+    from pulser_simulation import QutipBackendV2
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    runs = json.loads((root/"runs/20261227-phase-xii/continuous.json").read_text())
 
     points = [(1,0),(2,0),(2,1),(2,2),(1,2),(0,2),(0,1),(1,1)]
     reg = Register(dict(enumerate(5*np.array(points, float))))
@@ -132,6 +136,7 @@ def native_check(hist, read, filter_channel):
         cmd = np.vstack((hist, np.zeros((gap,2)), read))
         amp, det = (filter_channel(x, i) for i, x in enumerate(cmd.T))
         errors = []
+        probabilities = []
         for phi in np.arange(9)*2*np.pi/9:
             seq = Sequence(reg, AnalogDevice)
             seq.declare_channel("ising","rydberg_global")
@@ -149,9 +154,17 @@ def native_check(hist, read, filter_channel):
             phase = np.where(np.arange(len(cmd)) < len(hist)+gap+182, 0., phi)
             errors.append(float(max(abs(actual-amp*np.exp(1j*phase)).max(),
                                     abs(ch.det.as_array()-det).max())))
+            config = QutipBackendV2.default_config.with_changes(with_modulation=True)
+            out = QutipBackendV2(seq,config=config).run().final_state
+            probabilities.append(float(out.bitstring_probabilities(cutoff=0.).get("00000000",0.)))
+        direct = next(r["probabilities"] for r in runs if r["gap"]==gap and not r["ramp"])
+        solver_error = float(np.max(np.abs(np.array(probabilities)-direct)))
+        if not np.isfinite(solver_error) or solver_error > 2e-5:
+            raise ArithmeticError(f"solver mismatch {solver_error}, {probabilities}")
         if not np.isfinite(errors).all() or max(errors) > 1e-8:
             raise ArithmeticError(f"modulation discrepancy {errors}")
-        checks[gap] = dict(duration_ns=len(cmd), max_error=max(errors))
+        checks[gap] = dict(duration_ns=len(cmd), max_error=max(errors),
+                           probabilities=probabilities, solver_error=solver_error)
     return checks
 
 

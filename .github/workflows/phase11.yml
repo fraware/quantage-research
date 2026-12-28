@@ -1,7 +1,7 @@
 name: Phase XI verification
 on:
   pull_request:
-    paths: ["formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
+    paths: ["phase12/**", "runs/20261227-phase-xii/**", "formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,14 @@ jobs:
           python -m pip install pulser==1.9.0 qutip==5.3.1
           python -m pip freeze > evidence/packages.txt
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
+          sha256sum -c runs/20261227-phase-xii/*.sha256
+          python -m phase12.verify > evidence/verification.json
+          diff runs/20261227-phase-xii/verification.json evidence/verification.json
+          python -m phase12.adaptive_check > evidence/adaptive_check.json
+          python -m phase12.memory > evidence/memory.json
+          diff phase12/memory.json evidence/memory.json
+          python -m phase12.memory --probe > evidence/probe.json
+          python -m phase12.memory --native > evidence/concatenated.json
           python -m phase11.reason phase11/blind.json > evidence/predictions.json
           diff runs/20261225-phase-xi/predictions.json evidence/predictions.json
           python -m phase11.transfer phase11/fresh.json > evidence/fresh_predictions.json
@@ -89,6 +97,7 @@ jobs:
           mkdir noise
           python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
           python -m pip freeze > noise/environment.txt
+          python -m phase12.native
           python -m phase11.noise --native > noise/noise.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

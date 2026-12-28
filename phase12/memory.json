@@ -1,0 +1,96 @@
+{
+  "scale": 1000000000000000,
+  "max_preparation_ns": 100000,
+  "gaps_ns": {
+    "176": {
+      "radius_ns": 12,
+      "extra_upper": 97121764451616,
+      "static_upper": 101337915451616,
+      "ramp_upper": 110782813451616
+    },
+    "184": {
+      "radius_ns": 13,
+      "extra_upper": 46330619151786,
+      "static_upper": 50546770151786,
+      "ramp_upper": 59991668151786
+    },
+    "192": {
+      "radius_ns": 13,
+      "extra_upper": 21479866779616,
+      "static_upper": 25696017779616,
+      "ramp_upper": 35140915779616
+    },
+    "196": {
+      "radius_ns": 14,
+      "extra_upper": 14446651734669,
+      "static_upper": 18662802734669,
+      "ramp_upper": 28107700734669
+    },
+    "200": {
+      "radius_ns": 14,
+      "extra_upper": 9700617501594,
+      "static_upper": 13916768501594,
+      "ramp_upper": 23361666501594
+    },
+    "204": {
+      "radius_ns": 15,
+      "extra_upper": 6452690231336,
+      "static_upper": 10668841231336,
+      "ramp_upper": 20113739231336
+    },
+    "208": {
+      "radius_ns": 15,
+      "extra_upper": 4279143510786,
+      "static_upper": 8495294510786,
+      "ramp_upper": 17940192510786
+    },
+    "224": {
+      "radius_ns": 17,
+      "extra_upper": 780135914467,
+      "static_upper": 4996286914467,
+      "ramp_upper": 14441184914467
+    },
+    "240": {
+      "radius_ns": 20,
+      "extra_upper": 129290337352,
+      "static_upper": 4345441337352,
+      "ramp_upper": 13790339337352
+    },
+    "256": {
+      "radius_ns": 22,
+      "extra_upper": 19631280574,
+      "static_upper": 4235782280574,
+      "ramp_upper": 13680680280574
+    },
+    "280": {
+      "radius_ns": 26,
+      "extra_upper": 969304978,
+      "static_upper": 4217120304978,
+      "ramp_upper": 13662018304978
+    },
+    "300": {
+      "radius_ns": 30,
+      "extra_upper": 64886319,
+      "static_upper": 4216215886319,
+      "ramp_upper": 13661113886319
+    },
+    "320": {
+      "radius_ns": 34,
+      "extra_upper": 3688285,
+      "static_upper": 4216154688285,
+      "ramp_upper": 13661052688285
+    },
+    "352": {
+      "radius_ns": 41,
+      "extra_upper": 26777,
+      "static_upper": 4216151026777,
+      "ramp_upper": 13661049026777
+    },
+    "400": {
+      "radius_ns": 53,
+      "extra_upper": 463,
+      "static_upper": 4216151000463,
+      "ramp_upper": 13661049000463
+    }
+  }
+}

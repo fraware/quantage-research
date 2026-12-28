@@ -46,10 +46,18 @@ theorem attainable (m p x f : Int) (h : inside m p x f) :
     Fits (realize m p x f) m p x f := by
   by_cases hx : x < 0
   · simp only [inside, mag, hx, if_true] at h
-    simp only [Fits, realize, hx, if_true]
+    rw [realize, if_pos hx]
+    change 0 ≤ 2*p-f ∧ 0 ≤ f ∧ 0 ≤ m-2*p+x+f ∧ 0 ≤ m-x-f ∧
+      2*p-f + f = 2*p ∧ m-2*p+x+f + (m-x-f) = 2*(m-p) ∧
+      2*p-f - f + (m-2*p+x+f) - (m-x-f) = 2*x ∧
+      (2*p-f = f ∨ f = f) ∧ 2*p-f ≤ f ∧ f ≤ f
     omega
   · simp only [inside, mag, hx, if_false] at h
-    simp only [Fits, realize, hx, if_false]
+    rw [realize, if_neg hx]
+    change 0 ≤ f ∧ 0 ≤ 2*p-f ∧ 0 ≤ m+x-f ∧ 0 ≤ m-2*p-x+f ∧
+      f + (2*p-f) = 2*p ∧ m+x-f + (m-2*p-x+f) = 2*(m-p) ∧
+      f - (2*p-f) + (m+x-f) - (m-2*p-x+f) = 2*x ∧
+      (f = f ∨ 2*p-f = f) ∧ f ≤ f ∧ 2*p-f ≤ f
     omega
 
 theorem sharp (m p x f : Int) :

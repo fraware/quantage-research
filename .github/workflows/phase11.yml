@@ -31,7 +31,10 @@ jobs:
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
           sha256sum -c runs/20261227-phase-xii/*.sha256
           sha256sum -c runs/20261228-phase-xvii/freeze.sha256
-          for module in oracle regression robust; do
+          d=runs/20261228-phase-xvii
+          sha256sum -c $d/fold.freeze
+          grep -h "  runs/" $d/{results,fold}.sha256 | sha256sum -c -
+          for module in oracle regression robust audit stages; do
             python -m phase17.$module > evidence/$module-17.json
             diff phase17/$module.json evidence/$module-17.json
           done
@@ -135,7 +138,7 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
           python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
-          for file in Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+          for file in Profiles Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done
@@ -157,6 +160,7 @@ jobs:
           python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
           python -m pip freeze > noise/environment.txt
           python -m phase13.aer > noise/aer.json
+          python -m phase17.native > noise/native17.json
           python -m phase16.native > noise/native16.json
           python -m phase15.native > noise/native15.json
           python -m phase14.native > noise/qpe.json

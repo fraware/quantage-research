@@ -1,0 +1,164 @@
+[
+  {
+    "source": "H04",
+    "line": 54,
+    "scope": "build_angle_encoding_map",
+    "receiver": "qc",
+    "registers": {
+      "qc": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bindings": {
+      "n_qubits": 3
+    },
+    "stage": 63,
+    "gates": 3,
+    "boundary": "unresolved",
+    "predicate": "superposition",
+    "purities": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reason": "incomplete trace",
+    "decision": "defer"
+  },
+  {
+    "source": "H04",
+    "line": 55,
+    "scope": "build_angle_encoding_map",
+    "receiver": "qc",
+    "registers": {
+      "qc": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bindings": {
+      "n_qubits": 3
+    },
+    "stage": 63,
+    "gates": 3,
+    "boundary": "unresolved",
+    "predicate": "entangled",
+    "purities": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reason": "incomplete trace",
+    "decision": "defer"
+  },
+  {
+    "source": "H05",
+    "line": 45,
+    "scope": "create_entangled_state_circuit",
+    "receiver": "qc",
+    "registers": {
+      "qc": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bindings": {
+      "num_qubits": 3
+    },
+    "stage": 55,
+    "gates": 7,
+    "boundary": "qc.measure_all",
+    "predicate": "entangled",
+    "purities": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reason": null,
+    "decision": "conflict"
+  },
+  {
+    "source": "H05",
+    "line": 49,
+    "scope": "create_entangled_state_circuit",
+    "receiver": "qc",
+    "registers": {
+      "qc": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bindings": {
+      "num_qubits": 3
+    },
+    "stage": 50,
+    "gates": 3,
+    "boundary": "qc.measure_all",
+    "predicate": "superposition",
+    "purities": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reason": null,
+    "decision": "compatible"
+  },
+  {
+    "source": "H05",
+    "line": 52,
+    "scope": "create_entangled_state_circuit",
+    "receiver": "qc",
+    "registers": {
+      "qc": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bindings": {
+      "num_qubits": 3
+    },
+    "stage": 55,
+    "gates": 7,
+    "boundary": "qc.measure_all",
+    "predicate": "entangled",
+    "purities": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reason": null,
+    "decision": "conflict"
+  },
+  {
+    "source": "H05",
+    "line": 52,
+    "scope": "create_entangled_state_circuit",
+    "receiver": "qc",
+    "registers": {
+      "qc": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bindings": {
+      "num_qubits": 3
+    },
+    "stage": 55,
+    "gates": 7,
+    "boundary": "qc.measure_all",
+    "predicate": "entangled",
+    "purities": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "reason": null,
+    "decision": "conflict"
+  }
+]

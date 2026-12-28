@@ -1404,5 +1404,64 @@
     ],
     "verification_report": "runs/20261228-phase-xv/summary.md",
     "limitations": "Aucun expert engagé ni résultat externe."
+  },
+  {
+    "id": "P16-G",
+    "status": "verified",
+    "statement": "Aucune découverte primaire confirmée.",
+    "evidence": [
+      "phase16/check.json",
+      "phase16/REVIEW.md"
+    ],
+    "verification_report": "runs/20261228-phase-xvi/summary.md",
+    "limitations": "Cohorte interne. Cinq exclusions."
+  },
+  {
+    "id": "P16-H",
+    "status": "verified",
+    "statement": "H05 produit un état produit. La correction scellée intrique deux sites.",
+    "evidence": [
+      "phase16/FINDINGS.md",
+      "phase16/native.py",
+      "phase16/H05-sealed.patch",
+      "formal/Fanout.lean"
+    ],
+    "verification_report": "runs/20261228-phase-xvi/summary.md",
+    "limitations": "Étude exploratoire. Aucun résultat de performance."
+  },
+  {
+    "id": "P16-TEST",
+    "status": "verified",
+    "statement": "Acceptation erronée optimale de 1/4 pour la paire idéale à acceptation parfaite.",
+    "evidence": [
+      "phase16/ONESIDED.md",
+      "formal/OneSided.lean"
+    ],
+    "verification_report": "runs/20261228-phase-xvi/summary.md",
+    "limitations": "Réduction aux contraintes de Gram justifiée sur papier."
+  },
+  {
+    "id": "P16-CAL",
+    "status": "verified",
+    "statement": "Les 200 vérifications entières respectent le seuil de 5 %.",
+    "evidence": [
+      "phase16/binomial.json",
+      "formal/Calibration.lean",
+      "formal/Corner.lean",
+      "phase16/CALIBRATION.md"
+    ],
+    "verification_report": "runs/20261228-phase-xvi/summary.md",
+    "limitations": "Calcul compilé, hypothèses idéales."
+  },
+  {
+    "id": "P16-DEVICE",
+    "status": "inconclusive",
+    "statement": "La calibration réelle et la comparaison externe restent ouvertes.",
+    "evidence": [
+      "phase16/CONTROLS.md",
+      "phase15/CUSTODY.md"
+    ],
+    "verification_report": "runs/20261228-phase-xvi/summary.md",
+    "limitations": "Aucun tir matériel ni résultat indépendant."
   }
 ]

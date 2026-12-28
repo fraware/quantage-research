@@ -33,7 +33,7 @@ jobs:
           d=runs/20261228-phase-xvi
           sha256sum -c $d/freeze.sha256 $d/h.freeze
           grep -h "  runs/" $d/{results,h}.sha256 | sha256sum -c -
-          for m in check flow witness; do
+          for m in check flow witness gate; do
             OPENBLAS_NUM_THREADS=1 python -m phase16.$m > evidence/$m.json
             diff phase16/$m.json evidence/$m.json
           done

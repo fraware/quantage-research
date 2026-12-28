@@ -1,5 +1,7 @@
 # QuantAge — état et étape de la mesure
 
+[Phase XVI](../runs/20261228-phase-xvi/summary.md). Aucun succès primaire. Dans la cohorte exploratoire, H05 est détecté et corrigé localement avant lecture. Le registre complet est corrigé après revue. Garde indépendante et calibration physique en attente. C23 réservé.
+
 [Phase XV](../runs/20261228-phase-xv/summary.md). Aucune contradiction scientifique autonome confirmée. E09 repéré en revue, espérance idéale de zéro au lieu de quatre. Quatre réparations minimales dans la famille fixée. Deux alertes erronées au décodage de F01. Calibration de référence conditionnelle, données réelles absentes. Priorité au rattachement des assertions aux étapes, puis au pilote sous garde indépendante. C23 réservé.
 
 # QuantAge — choix du témoin et limites de calibration

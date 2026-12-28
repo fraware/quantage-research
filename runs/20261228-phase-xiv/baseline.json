@@ -1,0 +1,51 @@
+[
+  {
+    "id": "C01",
+    "cue_lines": [],
+    "hypotheses": []
+  },
+  {
+    "id": "C02",
+    "cue_lines": [
+      3,
+      12,
+      15,
+      16,
+      17,
+      22,
+      23,
+      66
+    ],
+    "hypotheses": []
+  },
+  {
+    "id": "C03",
+    "cue_lines": [],
+    "hypotheses": []
+  },
+  {
+    "id": "C04",
+    "cue_lines": [],
+    "hypotheses": []
+  },
+  {
+    "id": "C05",
+    "cue_lines": [],
+    "hypotheses": []
+  },
+  {
+    "id": "C06",
+    "cue_lines": [],
+    "hypotheses": []
+  },
+  {
+    "id": "C07",
+    "cue_lines": [],
+    "hypotheses": []
+  },
+  {
+    "id": "C08",
+    "cue_lines": [],
+    "hypotheses": []
+  }
+]

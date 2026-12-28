@@ -1,7 +1,7 @@
 name: Phase XI verification
 on:
   pull_request:
-    paths: ["phase15/**", "runs/20261228-phase-xv/**", "phase14/**", "runs/20261228-phase-xiv/**", "phase13/**", "runs/20261227-phase-xiii/**", "phase12/**", "runs/20261227-phase-xii/**", "formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
+    paths: ["phase16/**", "runs/20261228-phase-xvi/**", "phase15/**", "runs/20261228-phase-xv/**", "phase14/**", "runs/20261228-phase-xiv/**", "phase13/**", "runs/20261227-phase-xiii/**", "phase12/**", "runs/20261227-phase-xii/**", "formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
   workflow_dispatch:
 
 permissions:
@@ -116,7 +116,7 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
           python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
-          for file in JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+          for file in OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done

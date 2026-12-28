@@ -1,0 +1,370 @@
+{
+  "source": "Geller & Sun 2020, C8, Tables III and VII",
+  "scope": "conditional transfer only, no science observations",
+  "empirical_vacuum": [
+    "550585939181015343939/976562500000000000000",
+    "85608342305471586109/125000000000000000000"
+  ],
+  "empirical_false_upper": {
+    "identity": "2541010394234918207/7812500000000000000",
+    "random_cyclic": "70559146728262445242659/500000000000000000000000",
+    "layout_reflection": "16250859606362025113/78125000000000000000"
+  },
+  "tail_radius": "7/500",
+  "layout": {
+    "group": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        7
+      ]
+    ],
+    "orbits": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        7
+      ]
+    ],
+    "assignments": 420,
+    "best_channel_orbits": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "false_upper": "16250859606362025113/78125000000000000000"
+  },
+  "cases": [
+    {
+      "scenario": "ideal_transfer",
+      "method": "identity",
+      "assumptions": {
+        "calibration_prep": "0",
+        "epoch_drift": "0",
+        "science_prep": "0",
+        "reference_prep": "0",
+        "pair_drift": "0",
+        "routing": "0"
+      },
+      "plan": {
+        "c_min": "536914064181015343939/976562500000000000000",
+        "false_max": "2650385394234918207/7812500000000000000",
+        "null_mass_max": "532689/1000000",
+        "alternative_mass_min": "210397/250000",
+        "null_upper": "1238554248965313862231377/7812500000000000000000000",
+        "alternative_lower": "165852217511451458727413161/976562500000000000000000000",
+        "gap": "2758234097696806487122759/244140625000000000000000000",
+        "status": "conditional plan",
+        "pairs": 64772,
+        "shots": 129544,
+        "threshold": "160335749316057845753167643/976562500000000000000000000"
+      }
+    },
+    {
+      "scenario": "ideal_transfer",
+      "method": "random_cyclic",
+      "assumptions": {
+        "calibration_prep": "0",
+        "epoch_drift": "0",
+        "science_prep": "0",
+        "reference_prep": "0",
+        "pair_drift": "0",
+        "routing": "0"
+      },
+      "plan": {
+        "c_min": "536914064181015343939/976562500000000000000",
+        "false_max": "77559146728262445242659/500000000000000000000000",
+        "null_mass_max": "532689/1000000",
+        "alternative_mass_min": "210397/250000",
+        "null_upper": "36244242416731051548792219949/500000000000000000000000000000",
+        "alternative_lower": "165852217511451458727413161/976562500000000000000000000",
+        "gap": "48672092949132095319643318483/500000000000000000000000000000",
+        "status": "conditional plan",
+        "pairs": 873,
+        "shots": 1746,
+        "threshold": "121160577782594198417227758381/1000000000000000000000000000000"
+      }
+    },
+    {
+      "scenario": "ideal_transfer",
+      "method": "layout_reflection",
+      "assumptions": {
+        "calibration_prep": "0",
+        "epoch_drift": "0",
+        "science_prep": "0",
+        "reference_prep": "0",
+        "pair_drift": "0",
+        "routing": "0"
+      },
+      "plan": {
+        "c_min": "536914064181015343939/976562500000000000000",
+        "false_max": "17344609606362025113/78125000000000000000",
+        "null_mass_max": "532689/1000000",
+        "alternative_mass_min": "210397/250000",
+        "null_upper": "8105326859758644317581143/78125000000000000000000000",
+        "alternative_lower": "165852217511451458727413161/976562500000000000000000000",
+        "gap": "129071263528936809515297747/1953125000000000000000000000",
+        "status": "conditional plan",
+        "pairs": 1894,
+        "shots": 3788,
+        "threshold": "534337606516869025394354897/3906250000000000000000000000"
+      }
+    },
+    {
+      "scenario": "stress",
+      "method": "identity",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/100",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/200",
+        "routing": "0"
+      },
+      "plan": {
+        "c_min": "522265626681015343939/976562500000000000000",
+        "false_max": "2767572894234918207/7812500000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "1321486345431639271196377/7812500000000000000000000",
+        "alternative_lower": "150853804408703805288023161/976562500000000000000000000",
+        "gap": "-3582997192562775902880991/244140625000000000000000000",
+        "status": "abstain",
+        "reason": "overlap"
+      }
+    },
+    {
+      "scenario": "stress",
+      "method": "random_cyclic",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/100",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/200",
+        "routing": "1/500"
+      },
+      "plan": {
+        "c_min": "522265626681015343939/976562500000000000000",
+        "false_max": "85059146728262445242659/500000000000000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "43012224183089739322578924949/500000000000000000000000000000",
+        "alternative_lower": "148900679408703805288023161/976562500000000000000000000",
+        "gap": "33224923674166608984888933483/500000000000000000000000000000",
+        "status": "conditional plan",
+        "pairs": 1881,
+        "shots": 3762,
+        "threshold": "119249372040346087630046783381/1000000000000000000000000000000"
+      }
+    },
+    {
+      "scenario": "stress",
+      "method": "layout_reflection",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/100",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/200",
+        "routing": "1/500"
+      },
+      "plan": {
+        "c_min": "522265626681015343939/976562500000000000000",
+        "false_max": "18516484606362025113/78125000000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "9136694046101834192016143/78125000000000000000000000",
+        "alternative_lower": "148900679408703805288023161/976562500000000000000000000",
+        "gap": "69384007664861755775642747/1953125000000000000000000000",
+        "status": "conditional plan",
+        "pairs": 6579,
+        "shots": 13158,
+        "threshold": "526218709969953465376449897/3906250000000000000000000000"
+      }
+    },
+    {
+      "scenario": "large_drift",
+      "method": "identity",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/20",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/50",
+        "routing": "0"
+      },
+      "plan": {
+        "c_min": "483203126681015343939/976562500000000000000",
+        "false_max": "3080072894234918207/7812500000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "1528968962619139271196377/7812500000000000000000000",
+        "alternative_lower": "131301758510266305288023161/976562500000000000000000000",
+        "gap": "-14954840454281525902880991/244140625000000000000000000",
+        "status": "abstain",
+        "reason": "overlap"
+      }
+    },
+    {
+      "scenario": "large_drift",
+      "method": "random_cyclic",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/20",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/50",
+        "routing": "1/500"
+      },
+      "plan": {
+        "c_min": "483203126681015343939/976562500000000000000",
+        "false_max": "105059146728262445242659/500000000000000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "56291111683089739322578924949/500000000000000000000000000000",
+        "alternative_lower": "129348633510266305288023161/976562500000000000000000000",
+        "gap": "9935388674166608984888933483/500000000000000000000000000000",
+        "status": "conditional plan",
+        "pairs": 21026,
+        "shots": 42052,
+        "threshold": "122517612040346087630046783381/1000000000000000000000000000000"
+      }
+    },
+    {
+      "scenario": "large_drift",
+      "method": "layout_reflection",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/20",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/50",
+        "routing": "1/500"
+      },
+      "plan": {
+        "c_min": "483203126681015343939/976562500000000000000",
+        "false_max": "21641484606362025113/78125000000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "11211520217976834192016143/78125000000000000000000000",
+        "alternative_lower": "129348633510266305288023161/976562500000000000000000000",
+        "gap": "-21590738428888244224357253/1953125000000000000000000000",
+        "status": "abstain",
+        "reason": "overlap"
+      }
+    },
+    {
+      "scenario": "imprecise_routing",
+      "method": "identity",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/100",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/200",
+        "routing": "0"
+      },
+      "plan": {
+        "c_min": "522265626681015343939/976562500000000000000",
+        "false_max": "2767572894234918207/7812500000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "1321486345431639271196377/7812500000000000000000000",
+        "alternative_lower": "150853804408703805288023161/976562500000000000000000000",
+        "gap": "-3582997192562775902880991/244140625000000000000000000",
+        "status": "abstain",
+        "reason": "overlap"
+      }
+    },
+    {
+      "scenario": "imprecise_routing",
+      "method": "random_cyclic",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/100",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/200",
+        "routing": "1/20"
+      },
+      "plan": {
+        "c_min": "522265626681015343939/976562500000000000000",
+        "false_max": "85059146728262445242659/500000000000000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "67012224183089739322578924949/500000000000000000000000000000",
+        "alternative_lower": "102025679408703805288023161/976562500000000000000000000",
+        "gap": "-14775076325833391015111066517/500000000000000000000000000000",
+        "status": "abstain",
+        "reason": "overlap"
+      }
+    },
+    {
+      "scenario": "imprecise_routing",
+      "method": "layout_reflection",
+      "assumptions": {
+        "calibration_prep": "1/200",
+        "epoch_drift": "1/100",
+        "science_prep": "1/200",
+        "reference_prep": "1/200",
+        "pair_drift": "1/200",
+        "routing": "1/20"
+      },
+      "plan": {
+        "c_min": "522265626681015343939/976562500000000000000",
+        "false_max": "18516484606362025113/78125000000000000000",
+        "null_mass_max": "537689/1000000",
+        "alternative_mass_min": "209147/250000",
+        "null_upper": "12886694046101834192016143/78125000000000000000000000",
+        "alternative_lower": "102025679408703805288023161/976562500000000000000000000",
+        "gap": "-118115992335138244224357253/1953125000000000000000000000",
+        "status": "abstain",
+        "reason": "overlap"
+      }
+    }
+  ]
+}

@@ -28,7 +28,9 @@ theorem lower (pair : Bool) (m p r w : Int) (hr : r ≤ m)
   · have := hpair small
     simp only [optimum, upperExcess, lowerExcess, small, if_true]
     split <;> split <;> omega
-  · simp only [optimum, upperExcess, small, if_false]
+  · have hf : pair = false := by cases pair <;> simp_all
+    rw [optimum, hf, if_neg (by decide : (false = true) → False)]
+    unfold upperExcess
     split <;> omega
 
 -- Vertices in (p,r) order are (0,0), (1,0), (1/2,1), (0,1), (1,1).

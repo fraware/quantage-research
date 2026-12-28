@@ -31,7 +31,7 @@ jobs:
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
           sha256sum -c runs/20261227-phase-xii/*.sha256
           sha256sum -c runs/20261228-phase-xvii/freeze.sha256
-          for module in oracle regression; do
+          for module in oracle regression robust; do
             python -m phase17.$module > evidence/$module-17.json
             diff phase17/$module.json evidence/$module-17.json
           done

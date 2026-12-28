@@ -1,0 +1,25 @@
+{
+  "scale": 1000000000000,
+  "nominal": [
+    922404514111,
+    922404514334
+  ],
+  "residual_upper": 1,
+  "sample_propagation_upper": 111,
+  "static_by_cell_lower": [
+    920144266754,
+    920854347557,
+    921467634132,
+    921984289061,
+    922404514064,
+    922728550580,
+    922956679673,
+    923089221264
+  ],
+  "static_lower": 920144266754,
+  "area_upper": 8745060980502,
+  "chord_upper": 349802439221,
+  "arbitrary_gain_lower": 649185947608,
+  "recorded_static_prep_ramp_read_lower": 902204074243,
+  "recorded_arbitrary_prep_ramp_read_lower": 631245755097
+}

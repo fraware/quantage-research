@@ -1,0 +1,604 @@
+{
+  "seed": 9,
+  "commands": [
+    [
+      12.55,
+      0.0
+    ],
+    [
+      12.55,
+      -48.0
+    ],
+    [
+      12.55,
+      -48.0
+    ],
+    [
+      12.55,
+      24.731266
+    ],
+    [
+      12.55,
+      -2.698313
+    ],
+    [
+      12.55,
+      -28.171608
+    ],
+    [
+      12.55,
+      13.036902
+    ],
+    [
+      12.55,
+      43.786088
+    ],
+    [
+      12.55,
+      14.728146
+    ],
+    [
+      12.55,
+      5.989077
+    ],
+    [
+      12.55,
+      -8.030025
+    ],
+    [
+      12.55,
+      43.590725
+    ],
+    [
+      12.55,
+      37.691555
+    ],
+    [
+      12.540439,
+      29.696109
+    ],
+    [
+      0.01255,
+      4.771911
+    ],
+    [
+      0.01255,
+      -36.757524
+    ],
+    [
+      0.01255,
+      35.212512
+    ],
+    [
+      0.01255,
+      29.21329
+    ],
+    [
+      0.01255,
+      26.679697
+    ],
+    [
+      10.898605,
+      18.334783
+    ],
+    [
+      9.490212,
+      27.590121
+    ],
+    [
+      1.040273,
+      24.789309
+    ],
+    [
+      12.414733,
+      20.066561
+    ],
+    [
+      12.55,
+      36.398271
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      6.404625,
+      48.0
+    ],
+    [
+      0.01255,
+      48.0
+    ],
+    [
+      0.01255,
+      -33.290004
+    ],
+    [
+      0.01255,
+      -48.0
+    ],
+    [
+      0.01255,
+      -44.323342
+    ],
+    [
+      0.01255,
+      48.0
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      12.55,
+      24.158198
+    ],
+    [
+      12.55,
+      14.588791
+    ],
+    [
+      12.55,
+      44.74622
+    ],
+    [
+      12.55,
+      24.010109
+    ],
+    [
+      12.55,
+      23.336198
+    ],
+    [
+      12.55,
+      15.427314
+    ],
+    [
+      12.55,
+      28.301568
+    ],
+    [
+      6.189271,
+      -3.638797
+    ],
+    [
+      12.55,
+      27.017627
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      12.55,
+      48.0
+    ],
+    [
+      12.55,
+      48.0
+    ]
+  ],
+  "trace": [
+    {
+      "step": 4,
+      "error": 7.123257539376482e-11,
+      "initial": 0.041343623963007455,
+      "best": 0.9222262822842865,
+      "evaluations": 268,
+      "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "step": 1,
+      "error": 1.4493466919673903e-08,
+      "initial": 0.9222464796379286,
+      "best": 0.9224029147098707,
+      "evaluations": 135,
+      "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+  ],
+  "all_runs": [
+    {
+      "seed": 0,
+      "trace": [
+        {
+          "step": 4,
+          "error": 7.104872246088689e-11,
+          "initial": 0.03679341470922689,
+          "best": 0.7912102144682405,
+          "evaluations": 274,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.2788658743101422e-09,
+          "initial": 0.7912464691031746,
+          "best": 0.7917439834446571,
+          "evaluations": 139,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "trace": [
+        {
+          "step": 4,
+          "error": 1.2088822651246112e-10,
+          "initial": 0.004350750896404346,
+          "best": 0.6741934090168065,
+          "evaluations": 275,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.1844455048704017e-08,
+          "initial": 0.6741503729647604,
+          "best": 0.6753408219078183,
+          "evaluations": 141,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "trace": [
+        {
+          "step": 4,
+          "error": 8.68005750609413e-10,
+          "initial": 0.07203680684826559,
+          "best": 0.9106500978726394,
+          "evaluations": 288,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 8.297808537505169e-09,
+          "initial": 0.9106838041881231,
+          "best": 0.9110499600582508,
+          "evaluations": 139,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "trace": [
+        {
+          "step": 4,
+          "error": 1.422130607720007e-10,
+          "initial": 0.03828358417931431,
+          "best": 0.7163472898899415,
+          "evaluations": 277,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 2.6336749392452674e-08,
+          "initial": 0.7163478903568611,
+          "best": 0.716730756729035,
+          "evaluations": 141,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "trace": [
+        {
+          "step": 4,
+          "error": 7.152188962605832e-10,
+          "initial": 0.03501474119245036,
+          "best": 0.6778948293766747,
+          "evaluations": 273,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 7.715166380761751e-09,
+          "initial": 0.6778604125158342,
+          "best": 0.6782354330331872,
+          "evaluations": 156,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "trace": [
+        {
+          "step": 4,
+          "error": 1.4134555748057664e-09,
+          "initial": 0.14182501104722262,
+          "best": 0.9209407730443635,
+          "evaluations": 263,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.9849369827483476e-08,
+          "initial": 0.920960972113178,
+          "best": 0.9216460421081775,
+          "evaluations": 143,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "trace": [
+        {
+          "step": 4,
+          "error": 1.6764991478401825e-10,
+          "initial": 0.02598286261131738,
+          "best": 0.9104308240065028,
+          "evaluations": 278,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 5.659641809027671e-09,
+          "initial": 0.9104704267789017,
+          "best": 0.910645892226623,
+          "evaluations": 142,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "trace": [
+        {
+          "step": 4,
+          "error": 1.1025493851235524e-09,
+          "initial": 0.08254342145040647,
+          "best": 0.6774486044526437,
+          "evaluations": 280,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.7285179329529221e-09,
+          "initial": 0.6774231342194734,
+          "best": 0.6780835519258788,
+          "evaluations": 146,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "trace": [
+        {
+          "step": 4,
+          "error": 2.862779457935005e-10,
+          "initial": 0.04698408814282293,
+          "best": 0.9210623399304793,
+          "evaluations": 267,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 6.196551667614347e-09,
+          "initial": 0.9210811551610517,
+          "best": 0.9217334791088114,
+          "evaluations": 153,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "trace": [
+        {
+          "step": 4,
+          "error": 7.123257539376482e-11,
+          "initial": 0.041343623963007455,
+          "best": 0.9222262822842865,
+          "evaluations": 268,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.4493466919673903e-08,
+          "initial": 0.9222464796379286,
+          "best": 0.9224029147098707,
+          "evaluations": 135,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "trace": [
+        {
+          "step": 4,
+          "error": 6.394015872324132e-10,
+          "initial": 0.09138326854885717,
+          "best": 0.6794560432284443,
+          "evaluations": 279,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 3.973756795838668e-09,
+          "initial": 0.6794310322475478,
+          "best": 0.6803998472896805,
+          "evaluations": 148,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "trace": [
+        {
+          "step": 4,
+          "error": 8.940107508459416e-11,
+          "initial": 0.008400000023714303,
+          "best": 0.6801267375304452,
+          "evaluations": 271,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.2704513954742147e-08,
+          "initial": 0.6802281432241442,
+          "best": 0.680519971933461,
+          "evaluations": 142,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "trace": [
+        {
+          "step": 4,
+          "error": 5.345310860604968e-10,
+          "initial": 0.10829639804482985,
+          "best": 0.5803838291247851,
+          "evaluations": 279,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.209176384020516e-09,
+          "initial": 0.5805008304983772,
+          "best": 0.5808420930326064,
+          "evaluations": 146,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "trace": [
+        {
+          "step": 4,
+          "error": 6.361541987631725e-10,
+          "initial": 0.04380880616489534,
+          "best": 0.6775158388206797,
+          "evaluations": 279,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 6.713081396325649e-09,
+          "initial": 0.6774828577685291,
+          "best": 0.6780835282338571,
+          "evaluations": 147,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "trace": [
+        {
+          "step": 4,
+          "error": 2.399528839513998e-11,
+          "initial": 0.008014494230842925,
+          "best": 0.6959575279337005,
+          "evaluations": 275,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 8.889340909201682e-09,
+          "initial": 0.695902362982738,
+          "best": 0.6964624042762577,
+          "evaluations": 150,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "trace": [
+        {
+          "step": 4,
+          "error": 2.1335498645580486e-10,
+          "initial": 0.04762019961073635,
+          "best": 0.9215163035933153,
+          "evaluations": 262,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 2.1545283871229892e-08,
+          "initial": 0.9215383524890357,
+          "best": 0.9223337563352831,
+          "evaluations": 141,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "trace": [
+        {
+          "step": 4,
+          "error": 5.361821542315681e-10,
+          "initial": 0.04112835805237424,
+          "best": 0.7907370478987363,
+          "evaluations": 274,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.0802384497327067e-08,
+          "initial": 0.7907775157229402,
+          "best": 0.7928193700191901,
+          "evaluations": 134,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "trace": [
+        {
+          "step": 4,
+          "error": 9.01145824627747e-12,
+          "initial": 0.06751226750025051,
+          "best": 0.921462739290994,
+          "evaluations": 269,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "step": 1,
+          "error": 1.163903788625742e-08,
+          "initial": 0.9214853741891345,
+          "best": 0.922371953973317,
+          "evaluations": 141,
+          "termination": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ]
+    }
+  ],
+  "truth": 0.9224045142184039,
+  "probabilities": [
+    0.9217768878405315,
+    0.92359520864084,
+    0.92334089700206,
+    0.9218168013360833,
+    0.9201165580083385,
+    0.9197070665693517,
+    0.9217921747269803,
+    0.9223690603106839,
+    0.9210550736900803
+  ],
+  "bias": -0.0006745444267428624
+}

@@ -36,6 +36,9 @@ jobs:
           python -m phase12.memory > evidence/memory.json
           diff phase12/memory.json evidence/memory.json
           python -m phase12.memory --probe > evidence/probe.json
+          python -m phase13.native > evidence/optimized.json
+          python -m phase13.prep_cert --workers 3 > evidence/prep_cert.json
+          diff phase13/prep_cert.json evidence/prep_cert.json
           python -m phase12.memory --native > evidence/concatenated.json
           python -m phase11.reason phase11/blind.json > evidence/predictions.json
           diff runs/20261225-phase-xi/predictions.json evidence/predictions.json
@@ -123,6 +126,7 @@ jobs:
           mkdir evidence
           python scripts/check.py
           python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m phase13.prep --workers 3 > evidence/prep.json
           python -m phase12.continuous > evidence/continuous.json
           python -m phase11.filter_drift --workers 3 > evidence/filter_drift.json
           diff runs/20261225-phase-xi/filter_drift.json evidence/filter_drift.json

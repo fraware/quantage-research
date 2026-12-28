@@ -1,0 +1,5 @@
+# Exploratory mechanism transfer H
+
+G is closed. It emitted zero conflicts in 30 selected files. Review surfaced a normalized-counts routine described as a state vector, a local preparation applied to an already entangled input and a deliberately edited W circuit. None is a prospective discovery. The original G result stands.
+
+This separate high-risk-stratum test studies two mechanisms, phase information lost in computational counts and a product input left invariant by nominally entangling operations. Search for direct state-vector-from-counts claims and comments describing entanglement in circuits with H layers. Freeze before any new collection. Up to 20 files, no owner reuse from G. Seal predictions, intervention and repaired source before any inspection. No additional collections after this. Count exact scope, contract, matched controls and preserved dependent behavior separately. Abstain on ambiguous fidelity conventions and on mere names for entangling gates. A changed scientific objective or a diagnostic suggesting an experiment is not a successful repair. No combination with G, no prevalence estimate or external status.

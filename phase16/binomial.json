@@ -1,0 +1,13 @@
+{
+  "science": 92,
+  "reference": 38,
+  "boxes": 100,
+  "null": {
+    "box": 29,
+    "upper_ppb": 49282965
+  },
+  "alternative": {
+    "box": 0,
+    "upper_ppb": 46069523
+  }
+}

@@ -1,0 +1,255 @@
+[
+  {
+    "id": "B01",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "B02",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "B03",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "sx",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "x",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "rz",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "ry",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "rx",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 17,
+        "gate": "u",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 18,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "registration",
+        "line": 18,
+        "gate": "cz",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "sweep",
+        "line": 42,
+        "axis": "n",
+        "read": true,
+        "fits": []
+      },
+      {
+        "kind": "sweep",
+        "line": 52,
+        "axis": "d",
+        "read": true,
+        "fits": []
+      },
+      {
+        "kind": "sweep",
+        "line": 145,
+        "axis": "f",
+        "read": true,
+        "fits": [
+          149,
+          150
+        ]
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "B04",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 24,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "B05",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 63,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 63,
+        "gate": "x",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 63,
+        "gate": "z",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 64,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "B06",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 66,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 69,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 72,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "B07",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "sweep",
+        "line": 40,
+        "axis": "p2",
+        "read": true,
+        "fits": []
+      },
+      {
+        "kind": "sweep",
+        "line": 47,
+        "axis": "t",
+        "read": true,
+        "fits": []
+      },
+      {
+        "kind": "registration",
+        "line": 43,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "registration",
+        "line": 44,
+        "gate": "sx",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 44,
+        "gate": "x",
+        "channel": 1,
+        "arity": 1
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "B08",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 28,
+        "gate": "ry",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 28,
+        "gate": "rz",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 28,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      }
+    ],
+    "questions": []
+  }
+]

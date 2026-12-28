@@ -15,15 +15,19 @@ theorem localStep (cz control result : Bool) :
 
 -- Chain amplitude conditional on its first output bit, before dividing
 -- by 2^length. The common initial amplitude is omitted.
+def scale : Nat → Int
+  | 0 => 1
+  | n+1 => 2 * scale n
+
 def amp (cz control : Bool) : List Bool → Int
   | [] => 1
   | x :: xs => step cz control x * amp cz x xs
 
 theorem chain (cz control : Bool) (xs : List Bool) :
     amp cz control xs =
-      if xs = List.replicate xs.length (cz && control) then (2:Int)^xs.length else 0 := by
+      if xs = List.replicate xs.length (cz && control) then scale xs.length else 0 := by
   induction xs generalizing control with
-  | nil => simp [amp]
+  | nil => simp [amp, scale]
   | cons x xs ih =>
     rw [amp, localStep, ih]
     by_cases h : x = (cz && control)
@@ -32,7 +36,7 @@ theorem chain (cz control : Bool) (xs : List Bool) :
         cases cz <;> cases control <;> decide
       rw [hh]
       simp only [List.length_cons, List.replicate_succ, List.cons.injEq, true_and,
-        if_true, pow_succ]
+        if_true, scale]
       split <;> grind
     · simp [List.replicate_succ, h]
 

@@ -1,0 +1,378 @@
+{
+  "original": [
+    {
+      "line": 20,
+      "method": "prepare_state",
+      "site": null,
+      "target": "0",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ]
+      ],
+      "wire": 0,
+      "purity": 0.5,
+      "fidelity": 0.5
+    },
+    {
+      "line": 22,
+      "method": "prepare_state",
+      "site": 0,
+      "target": "1",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "x",
+          [
+            0
+          ],
+          null,
+          22
+        ]
+      ],
+      "wire": 0,
+      "purity": 0.5,
+      "fidelity": 0.5
+    },
+    {
+      "line": 24,
+      "method": "prepare_state",
+      "site": 0,
+      "target": "+",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          24
+        ]
+      ],
+      "wire": 0,
+      "purity": 0.5,
+      "fidelity": 0.5
+    },
+    {
+      "line": 27,
+      "method": "prepare_state",
+      "site": 0,
+      "target": "-",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "x",
+          [
+            0
+          ],
+          null,
+          26
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          27
+        ]
+      ],
+      "wire": 0,
+      "purity": 0.5,
+      "fidelity": 0.5
+    }
+  ],
+  "local_only": [
+    {
+      "line": 22,
+      "method": "prepare_state",
+      "site": null,
+      "target": "0",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          19
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          20
+        ]
+      ],
+      "wire": 0,
+      "purity": 1.0,
+      "fidelity": 1.0
+    },
+    {
+      "line": 24,
+      "method": "prepare_state",
+      "site": 0,
+      "target": "1",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          19
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          20
+        ],
+        [
+          "x",
+          [
+            0
+          ],
+          null,
+          24
+        ]
+      ],
+      "wire": 0,
+      "purity": 1.0,
+      "fidelity": 1.0
+    },
+    {
+      "line": 26,
+      "method": "prepare_state",
+      "site": 0,
+      "target": "+",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          19
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          20
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          26
+        ]
+      ],
+      "wire": 0,
+      "purity": 1.0,
+      "fidelity": 1.0
+    },
+    {
+      "line": 29,
+      "method": "prepare_state",
+      "site": 0,
+      "target": "-",
+      "origin": 12,
+      "n": 2,
+      "gates": [
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          13
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          14
+        ],
+        [
+          "cx",
+          [
+            0,
+            1
+          ],
+          null,
+          19
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          20
+        ],
+        [
+          "x",
+          [
+            0
+          ],
+          null,
+          28
+        ],
+        [
+          "h",
+          [
+            0
+          ],
+          null,
+          29
+        ]
+      ],
+      "wire": 0,
+      "purity": 1.0,
+      "fidelity": 1.0
+    }
+  ]
+}

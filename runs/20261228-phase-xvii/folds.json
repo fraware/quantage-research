@@ -1,0 +1,88 @@
+[
+  {
+    "id": "J01",
+    "hypotheses": [
+      {
+        "line": 8,
+        "method": "fold_circuit_global",
+        "abstention": "unsupported path"
+      },
+      {
+        "line": 19,
+        "method": "fold_circuit_local",
+        "abstention": "unsupported path"
+      }
+    ]
+  },
+  {
+    "id": "J02",
+    "hypotheses": [
+      {
+        "line": 37,
+        "method": "fold_global_unitary",
+        "abstention": "unsupported path"
+      }
+    ]
+  },
+  {
+    "id": "J03",
+    "hypotheses": [
+      {
+        "line": 4,
+        "method": "fold_global_circuit",
+        "abstention": "unsupported path"
+      }
+    ]
+  },
+  {
+    "id": "J04",
+    "hypotheses": [
+      {
+        "line": 13,
+        "method": "build_folded_ansatz",
+        "abstention": "unsupported path"
+      }
+    ]
+  },
+  {
+    "id": "J05",
+    "hypotheses": []
+  },
+  {
+    "id": "J06",
+    "hypotheses": []
+  },
+  {
+    "id": "J07",
+    "hypotheses": [
+      {
+        "line": 55,
+        "method": "fold_gates",
+        "abstention": "unsupported path"
+      },
+      {
+        "line": 81,
+        "method": "fold_circuit",
+        "abstention": "unsupported path"
+      }
+    ]
+  },
+  {
+    "id": "J08",
+    "hypotheses": []
+  },
+  {
+    "id": "J09",
+    "hypotheses": []
+  },
+  {
+    "id": "J10",
+    "hypotheses": [
+      {
+        "line": 17,
+        "method": "fold_gates",
+        "abstention": "unsupported path"
+      }
+    ]
+  }
+]

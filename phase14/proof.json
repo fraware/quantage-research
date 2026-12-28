@@ -1,0 +1,97 @@
+{
+  "rank_certificates": [
+    {
+      "K": 3,
+      "prime": 120097,
+      "root": 3069,
+      "principal_minor": 80066
+    },
+    {
+      "K": 5,
+      "prime": 200201,
+      "root": 7480,
+      "principal_minor": 14143
+    },
+    {
+      "K": 7,
+      "prime": 280253,
+      "root": 3327,
+      "principal_minor": 178407
+    },
+    {
+      "K": 9,
+      "prime": 360289,
+      "root": 2514,
+      "principal_minor": 28282
+    },
+    {
+      "K": 11,
+      "prime": 440441,
+      "root": 3033,
+      "principal_minor": 360834
+    },
+    {
+      "K": 13,
+      "prime": 521041,
+      "root": 6057,
+      "principal_minor": 156019
+    },
+    {
+      "K": 15,
+      "prime": 600421,
+      "root": 68238,
+      "principal_minor": 436319
+    },
+    {
+      "K": 17,
+      "prime": 680681,
+      "root": 1143,
+      "principal_minor": 201209
+    },
+    {
+      "K": 19,
+      "prime": 760913,
+      "root": 14484,
+      "principal_minor": 671104
+    },
+    {
+      "K": 21,
+      "prime": 840589,
+      "root": 11334,
+      "principal_minor": 609202
+    },
+    {
+      "K": 23,
+      "prime": 920921,
+      "root": 18801,
+      "principal_minor": 918905
+    },
+    {
+      "K": 25,
+      "prime": 1001401,
+      "root": 1866,
+      "principal_minor": 166264
+    },
+    {
+      "K": 27,
+      "prime": 1080757,
+      "root": 22440,
+      "principal_minor": 7689
+    },
+    {
+      "K": 29,
+      "prime": 1160813,
+      "root": 20286,
+      "principal_minor": 899384
+    },
+    {
+      "K": 31,
+      "prime": 1241489,
+      "root": 17508,
+      "principal_minor": 1133340
+    }
+  ],
+  "permutations": 5912,
+  "paired_witness_trials": 80,
+  "stress_delta_over_r": 0.001
+}

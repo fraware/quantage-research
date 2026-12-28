@@ -5,6 +5,13 @@ namespace QuantAge.Profiles
 def response (a b c d e f s t : Int) :=
   a + b*s + c*t + d*s*s + e*s*t + f*t*t
 
+theorem six (a b c d e f : Int) :
+    let g := response a b c d e f
+    90*g 1 0 - 30*(g 3 2 + g 3 (-2)) + 4*g 5 2
+      + 6*g 5 4 + 8*g 5 (-4) = 48*a := by
+  dsimp [response]
+  omega
+
 theorem seven (a b c d e f : Int) :
     let g := response a b c d e f
     90*g 1 0 - 30*(g 3 2 + g 3 (-2)) + 2*(g 5 2 + g 5 (-2))
@@ -45,6 +52,7 @@ theorem optimal (xs : List (Int × Int)) (m : Int)
   rw [← exactness]
   exact lower xs bounded
 
+#print axioms six
 #print axioms seven
 #print axioms optimal
 end QuantAge.Profiles

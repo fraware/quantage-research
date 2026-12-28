@@ -1,0 +1,5 @@
+{
+  "status": "complete",
+  "question": "Une réparation prospective préserve-t-elle toutes les dépendances scientifiques du circuit mesuré ?",
+  "next_action": "Tester les dépendances de couche et les domaines explicites sur des transitions inédites sous garde indépendante. Obtenir les données conjointes et les bornes de dérive du dispositif. C23 réservé."
+}

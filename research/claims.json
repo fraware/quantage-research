@@ -1463,5 +1463,75 @@
     ],
     "verification_report": "runs/20261228-phase-xvi/summary.md",
     "limitations": "Aucun tir matériel ni résultat indépendant."
+  },
+  {
+    "id": "P17-I",
+    "status": "verified",
+    "statement": "Dix-huit chemins mesurés dans cinq fichiers retenus. Aucune réparation prospective complète.",
+    "evidence": [
+      "phase17/audit.json",
+      "phase17/REVIEW.md",
+      "phase17/stages.json"
+    ],
+    "verification_report": "runs/20261228-phase-xvii/summary.md",
+    "limitations": "Les sondes de taille sont dépendantes. La sensibilité reste inconnue."
+  },
+  {
+    "id": "P17-J",
+    "status": "verified",
+    "statement": "Les huit fonctions candidates de la seconde étude entraînent une abstention.",
+    "evidence": [
+      "phase17/J_REVIEW.md",
+      "runs/20261228-phase-xvii/folds.json"
+    ],
+    "verification_report": "runs/20261228-phase-xvii/summary.md",
+    "limitations": "Étude exploratoire ciblée après lecture de I02."
+  },
+  {
+    "id": "P17-GHZ",
+    "status": "verified",
+    "statement": "Intervalle exact dans le modèle rationnel à quatre masses. Garantie de déviation sur les trajectoires bernoulliennes.",
+    "evidence": [
+      "formal/Sharp.lean",
+      "formal/Weight.lean",
+      "phase17/SHARP.md",
+      "phase17/oracle.json"
+    ],
+    "verification_report": "runs/20261228-phase-xvii/summary.md",
+    "limitations": "Réduction physique et interprétation probabiliste sur papier."
+  },
+  {
+    "id": "P17-LAYERS",
+    "status": "verified",
+    "statement": "Six profils non uniformes sauf au point de base atteignent la variation minimale de 7/2 pour une réponse quadratique et un contraste imposé.",
+    "evidence": [
+      "phase17/PROFILES.md",
+      "formal/Profiles.lean",
+      "phase17/profiles.json"
+    ],
+    "verification_report": "runs/20261228-phase-xvii/summary.md",
+    "limitations": "Résultat rétrospectif. La règle quadratique uniforme gagne sur le biais synthétique."
+  },
+  {
+    "id": "P17-TRANSFER",
+    "status": "verified",
+    "statement": "Le scénario de transfert sous perturbation donne 3 762 tirs par permutation cyclique aléatoire.",
+    "evidence": [
+      "phase17/ROBUST.md",
+      "phase17/robust.json"
+    ],
+    "verification_report": "runs/20261228-phase-xvii/summary.md",
+    "limitations": "Données historiques sur une autre plateforme. Coût de calibration exclu."
+  },
+  {
+    "id": "P17-EXTERNAL",
+    "status": "inconclusive",
+    "statement": "Garde indépendante, comparaison humaine et validation matérielle restent ouvertes.",
+    "evidence": [
+      "phase17/PILOT.md",
+      "phase17/ROBUST.md"
+    ],
+    "verification_report": "runs/20261228-phase-xvii/summary.md",
+    "limitations": "Aucun résultat expérimental sur le registre cible."
   }
 ]

@@ -223,3 +223,11 @@ La [calibration conjointe](../phase15/PHYSICAL.md) ajoute une observation de ré
 Dans la [cohorte primaire](../runs/20261228-phase-xvi/summary.md), aucune réparation autonome ne satisfait le critère annoncé. La cohorte exploratoire isole un écart de portée. Avant lecture, le système détecte que H05 laisse le registre séparable et propose une porte de Hadamard. Deux sites deviennent intriqués. Les autres restent dans leur état zéro. Après lecture, une substitution de porte prépare un état GHZ sur le registre entier. Les deux interventions répondent à des questions scientifiques distinctes.
 
 La [mesure conjointe](../phase16/CALIBRATION.md) réduit le budget suffisant à 130 tirs dans le modèle idéal. La stabilité de la réponse du détecteur et la borne sur les faux vides restent à mesurer. La comparaison sous garde indépendante reste ouverte.
+
+## XVII. Que perd la réduction à une seule variable ?
+
+Sur [deux cohortes](../runs/20261228-phase-xvii/summary.md), aucune réparation prospective ne satisfait toutes les obligations. Dans I10, une assertion correcte après la première porte présente une fidélité de 1/4 à la lecture. Le suivi du registre doit conserver le point exact où la prédiction est formulée.
+
+La revue de J04 met en évidence une autre perte. Pour deux couches dont les réponses linéaires ont des pentes b et c, la régression sur la moyenne des facteurs laisse un terme (c−b)/6 à l’origine. [Six profils](../phase17/PROFILES.md) annulent tous les termes quadratiques sous la contrainte de contraste. Leur variation totale minimale vaut 7/2. Le contrôle quadratique uniforme obtient un biais inférieur sur les quatre essais synthétiques.
+
+Pour la [fidélité GHZ](../phase17/SHARP.md), deux résumés fixent un intervalle exact. Dans un exemple, la conservation de la distribution des mots en base Z réduit cet intervalle de [9/20,13/20] à la valeur 11/20. Les bornes de population et la couverture statistique des fréquences empiriques constituent deux questions distinctes.

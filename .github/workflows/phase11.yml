@@ -32,9 +32,9 @@ jobs:
           sha256sum -c runs/20261227-phase-xii/*.sha256
           sha256sum -c runs/20261228-phase-xvii/freeze.sha256
           d=runs/20261228-phase-xvii
-          sha256sum -c $d/fold.freeze
+          sha256sum -c $d/fold.freeze $d/retained.sha256
           grep -h "  runs/" $d/{results,fold}.sha256 | sha256sum -c -
-          for module in oracle regression robust audit stages; do
+          for module in oracle regression robust audit stages profiles transfer histogram preflight; do
             python -m phase17.$module > evidence/$module-17.json
             diff phase17/$module.json evidence/$module-17.json
           done

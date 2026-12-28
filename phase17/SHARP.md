@@ -118,3 +118,13 @@ for m in range(1, 11):
             tails += 1
 print(count, weight, tails)
 ```
+
+## What is lost by discarding the Z histogram?
+
+Suppose all Z word probabilities q are available along with signed X parity. For each complementary pair i,j the real coherence contribution lies in [−b,b] for b = 2√(qᵢ qⱼ). This is necessary by the principal minor and sufficient by taking a real two-by-two block with these diagonals and half that contribution off diagonal. Independent blocks preserve every Z probability. Let A be the endpoint b and B the sum of all remaining b. Compatibility is exactly R ≤ A+B. The absolute endpoint contribution ranges sharply over
+
+    [max(0,R−B), min(A,R+B)].
+
+Indeed orient the endpoint contribution to the sign of X. The remaining signed difference has magnitude at most B and is distributed proportionally across the other blocks, taking zero when B=0. Add P and divide by two to obtain the fidelity interval. This written extension concerns the complete Z histogram and only one X statistic. The full X histogram could constrain it further.
+
+[Exact population example](histogram.py). Put 2/5 on each of 000 and 111, and use X parity 3/10. Splitting the remainder equally across 001 and 110 permits fidelity from 9/20 to 13/20. Moving it all to 001 forces fidelity 11/20, certifying genuine entanglement. Both examples have identical two summaries. The script uses rational outward rounding of radicals with an abstention on unresolved compatibility. The population calculation must not be used as a finite-shot interval. In particular a zero observed count does not prove a zero cell probability.

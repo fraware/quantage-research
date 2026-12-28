@@ -1,0 +1,11 @@
+{
+  "unpaired": [
+    "11/20",
+    "11/20"
+  ],
+  "paired": [
+    "9/20",
+    "13/20"
+  ],
+  "infeasible": "rejected"
+}

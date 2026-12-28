@@ -1,0 +1,790 @@
+[
+  {
+    "id": "A01",
+    "pairs": [],
+    "sweeps": [],
+    "questions": []
+  },
+  {
+    "id": "A02",
+    "pairs": [],
+    "sweeps": [],
+    "questions": [
+      {
+        "kind": "registration",
+        "line": 21,
+        "gate": "cx",
+        "channel": 1,
+        "arity": 2
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "pairs": [
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PHI_MINUS",
+        "time_in_log2": 1,
+        "theory": "1/2",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "25/64",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "z",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "3/8",
+            "3/8",
+            "3/8"
+          ],
+          "law": {
+            "00": "89/256",
+            "01": "39/256",
+            "10": "39/256",
+            "11": "89/256"
+          },
+          "shots": 1
+        },
+        "difference": "-7/64"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PHI_MINUS",
+        "time_in_log2": 2,
+        "theory": "1/4",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "49/256",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "z",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "9/16",
+            "9/16",
+            "9/16"
+          ],
+          "law": {
+            "00": "305/1024",
+            "01": "207/1024",
+            "10": "207/1024",
+            "11": "305/1024"
+          },
+          "shots": 1
+        },
+        "difference": "-15/256"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PHI_MINUS",
+        "time_in_log2": 0,
+        "theory": "1",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "1",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "z",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "0",
+            "0",
+            "0"
+          ],
+          "law": {
+            "00": "1/2",
+            "01": "0",
+            "10": "0",
+            "11": "1/2"
+          },
+          "shots": 1
+        },
+        "difference": "0"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PHI_PLUS",
+        "time_in_log2": 1,
+        "theory": "1/2",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "5/8",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "3/8",
+            "3/8"
+          ],
+          "law": {
+            "00": "13/32",
+            "01": "3/32",
+            "10": "3/32",
+            "11": "13/32"
+          },
+          "shots": 1
+        },
+        "difference": "1/8"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PHI_PLUS",
+        "time_in_log2": 2,
+        "theory": "1/4",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "7/16",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "9/16",
+            "9/16"
+          ],
+          "law": {
+            "00": "23/64",
+            "01": "9/64",
+            "10": "9/64",
+            "11": "23/64"
+          },
+          "shots": 1
+        },
+        "difference": "3/16"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PHI_PLUS",
+        "time_in_log2": 0,
+        "theory": "1",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "1",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "0",
+            "0"
+          ],
+          "law": {
+            "00": "1/2",
+            "01": "0",
+            "10": "0",
+            "11": "1/2"
+          },
+          "shots": 1
+        },
+        "difference": "0"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PSI_MINUS",
+        "time_in_log2": 1,
+        "theory": "-1/2",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "-125/512",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "z",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "3/8",
+            "3/8",
+            "3/8",
+            "3/8"
+          ],
+          "law": {
+            "00": "387/2048",
+            "01": "637/2048",
+            "10": "637/2048",
+            "11": "387/2048"
+          },
+          "shots": 1
+        },
+        "difference": "131/512"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PSI_MINUS",
+        "time_in_log2": 2,
+        "theory": "-1/4",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "-343/4096",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "z",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "9/16",
+            "9/16",
+            "9/16",
+            "9/16"
+          ],
+          "law": {
+            "00": "3753/16384",
+            "01": "4439/16384",
+            "10": "4439/16384",
+            "11": "3753/16384"
+          },
+          "shots": 1
+        },
+        "difference": "681/4096"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PSI_MINUS",
+        "time_in_log2": 0,
+        "theory": "-1",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "-1",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "z",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "law": {
+            "00": "0",
+            "01": "1/2",
+            "10": "1/2",
+            "11": "0"
+          },
+          "shots": 1
+        },
+        "difference": "0"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PSI_PLUS",
+        "time_in_log2": 1,
+        "theory": "-1/2",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "-25/64",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "x",
+              1
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "3/8",
+            "3/8",
+            "3/8"
+          ],
+          "law": {
+            "00": "39/256",
+            "01": "89/256",
+            "10": "89/256",
+            "11": "39/256"
+          },
+          "shots": 1
+        },
+        "difference": "7/64"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PSI_PLUS",
+        "time_in_log2": 2,
+        "theory": "-1/4",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "-49/256",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "x",
+              1
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "9/16",
+            "9/16",
+            "9/16"
+          ],
+          "law": {
+            "00": "207/1024",
+            "01": "305/1024",
+            "10": "305/1024",
+            "11": "207/1024"
+          },
+          "shots": 1
+        },
+        "difference": "15/256"
+      },
+      {
+        "pair": [
+          "theoretical_correlation",
+          "correlation"
+        ],
+        "enum": "BellState.PSI_PLUS",
+        "time_in_log2": 0,
+        "theory": "-1",
+        "statistic": {
+          "00": "1",
+          "01": "-1",
+          "10": "-1",
+          "11": "1"
+        },
+        "mean": "-1",
+        "trace": {
+          "line": 61,
+          "n": 2,
+          "bits": 2,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "x",
+              1
+            ]
+          ],
+          "read": {
+            "0": 0,
+            "1": 1
+          },
+          "rates": [
+            "0",
+            "0",
+            "0"
+          ],
+          "law": {
+            "00": "0",
+            "01": "1/2",
+            "10": "1/2",
+            "11": "0"
+          },
+          "shots": 1
+        },
+        "difference": "0"
+      }
+    ],
+    "sweeps": [],
+    "questions": []
+  },
+  {
+    "id": "A04",
+    "pairs": [],
+    "sweeps": [],
+    "questions": []
+  },
+  {
+    "id": "A05",
+    "pairs": [],
+    "sweeps": [],
+    "questions": []
+  },
+  {
+    "id": "A06",
+    "pairs": [],
+    "sweeps": [],
+    "questions": []
+  },
+  {
+    "id": "A07",
+    "pairs": [],
+    "sweeps": [],
+    "questions": []
+  },
+  {
+    "id": "A08",
+    "pairs": [],
+    "sweeps": [
+      {
+        "line": 47,
+        "axis": "t",
+        "series": "z_A",
+        "fits": [
+          91
+        ],
+        "trace": {
+          "line": 54,
+          "n": 1,
+          "bits": 1,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "id",
+              0
+            ]
+          ],
+          "read": {
+            "0": 0
+          },
+          "compiled": true,
+          "rates": [
+            "1/100",
+            "1/100"
+          ],
+          "law": {
+            "0": "1/2",
+            "1": "1/2"
+          },
+          "shots": 8192
+        },
+        "point_scores": {
+          "0": "1",
+          "1": "-1"
+        },
+        "point_mean": "0"
+      },
+      {
+        "line": 69,
+        "axis": "t",
+        "series": "z_B",
+        "fits": [
+          92,
+          93
+        ],
+        "trace": {
+          "line": 78,
+          "n": 2,
+          "bits": 1,
+          "gates": [
+            [
+              "h",
+              0
+            ],
+            [
+              "cx",
+              0,
+              1
+            ],
+            [
+              "id",
+              0
+            ],
+            [
+              "id",
+              1
+            ]
+          ],
+          "read": {
+            "0": 0
+          },
+          "compiled": true,
+          "rates": [
+            "1/100",
+            "1/50",
+            "1/100",
+            "1/100"
+          ],
+          "law": {
+            "0": "1/2",
+            "1": "1/2"
+          },
+          "shots": 8192
+        },
+        "point_scores": {
+          "0": "1",
+          "1": "-1"
+        },
+        "point_mean": "0"
+      }
+    ],
+    "questions": []
+  }
+]

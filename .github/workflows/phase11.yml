@@ -36,6 +36,13 @@ jobs:
           python -m phase12.memory > evidence/memory.json
           diff phase12/memory.json evidence/memory.json
           python -m phase12.memory --probe > evidence/probe.json
+          sha256sum -c runs/20261227-phase-xiii/*.sha256
+          python -m phase13.extract phase13/examples.json > evidence/predicted13.json
+          diff runs/20261227-phase-xiii/predictions.json evidence/predicted13.json
+          python -m phase13.theory > evidence/theory.json
+          diff phase13/theory.json evidence/theory.json
+          python -m phase13.prep_witness > evidence/prep_witness.json
+          diff phase13/prep_witness.json evidence/prep_witness.json
           python -m phase13.native > evidence/optimized.json
           python -m phase13.prep_cert --workers 3 > evidence/prep_cert.json
           diff phase13/prep_cert.json evidence/prep_cert.json
@@ -100,6 +107,7 @@ jobs:
           mkdir noise
           python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
           python -m pip freeze > noise/environment.txt
+          python -m phase13.aer > noise/aer.json
           python -m phase12.native
           python -m phase11.noise --native > noise/noise.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -137,4 +145,29 @@ jobs:
         with:
           name: ramp
           path: evidence/
+          retention-days: 30
+  notebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir notebook
+          python -m pip install qiskit==2.3.0 qiskit-aer==0.17.2 numpy==2.0.2 scipy==1.16.3
+          python -m pip freeze > notebook/packages.txt
+          python -m phase13.aer > notebook/reconstruction.json
+          python -m phase13.null > notebook/notebook_null.json
+          cat notebook/notebook_null.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook
+          path: notebook/
           retention-days: 30

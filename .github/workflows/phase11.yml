@@ -30,6 +30,7 @@ jobs:
           python -m pip freeze > evidence/packages.txt
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
           sha256sum -c runs/20261227-phase-xii/*.sha256
+          bash phase15/replay.sh evidence/phase15
           mkdir evidence/phase14
           d=runs/20261228-phase-xiv
           sha256sum -c "$d"/*.sha256
@@ -137,6 +138,7 @@ jobs:
           python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
           python -m pip freeze > noise/environment.txt
           python -m phase13.aer > noise/aer.json
+          python -m phase15.native > noise/native15.json
           python -m phase14.native > noise/qpe.json
           diff phase14/qpe.json noise/qpe.json
           python -m phase12.native

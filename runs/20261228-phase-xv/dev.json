@@ -1,0 +1,890 @@
+[
+  {
+    "id": "C01",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "C02",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "C03",
+    "word": "1111111111",
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "C04",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "C05",
+    "word": null,
+    "conflicts": [],
+    "experiments": [
+      {
+        "trace": {
+          "scope": "run_phase_exp",
+          "args": {
+            "theta": 0,
+            "label": "theta=0    (I)"
+          },
+          "start": 9,
+          "end": 13,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              10
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              0,
+              11
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "0": 1.0
+        },
+        "probes": [
+          {
+            "index": 1,
+            "source": {
+              "word": "0",
+              "swing": 1.0,
+              "angle": 0.0,
+              "center": 0.5
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": []
+      },
+      {
+        "trace": {
+          "scope": "run_phase_exp",
+          "args": {
+            "theta": 1.5707963267948966,
+            "label": "theta=pi/2 (S)"
+          },
+          "start": 9,
+          "end": 13,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              10
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              1.5707963267948966,
+              11
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "probes": [
+          {
+            "index": 1,
+            "source": {
+              "word": "0",
+              "swing": 1.0,
+              "angle": 0.0,
+              "center": 0.5
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": []
+      },
+      {
+        "trace": {
+          "scope": "run_phase_exp",
+          "args": {
+            "theta": 3.141592653589793,
+            "label": "theta=pi   (Z)"
+          },
+          "start": 9,
+          "end": 13,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              10
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              3.141592653589793,
+              11
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "1": 1.0
+        },
+        "probes": [
+          {
+            "index": 1,
+            "source": {
+              "word": "0",
+              "swing": 1.0,
+              "angle": 0.0,
+              "center": 0.5
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": []
+      },
+      {
+        "trace": {
+          "scope": "run_phase_exp",
+          "args": {
+            "theta": 4.71238898038469,
+            "label": "theta=3pi/2  "
+          },
+          "start": 9,
+          "end": 13,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              10
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              4.71238898038469,
+              11
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "probes": [
+          {
+            "index": 1,
+            "source": {
+              "word": "0",
+              "swing": 1.0,
+              "angle": 0.0,
+              "center": 0.5
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "word": null,
+    "conflicts": [],
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_phase_estimation_circuit",
+          "args": {
+            "n_counting_qubits": 3
+          },
+          "start": 8,
+          "end": 23,
+          "n": 4,
+          "gates": [
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              10
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              12
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              12
+            ],
+            [
+              "cp",
+              [
+                0,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "cp",
+              [
+                1,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "cp",
+              [
+                1,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              0.7853981633974483,
+              17
+            ],
+            [
+              "iqft",
+              [
+                0,
+                1,
+                2
+              ],
+              null,
+              21
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ]
+        },
+        "law": {
+          "001": 1.0
+        },
+        "probes": [
+          {
+            "index": 4,
+            "source": {
+              "word": "101",
+              "swing": 1.0,
+              "angle": -2.356194490192,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 5,
+            "source": {
+              "word": "001",
+              "swing": 1.0,
+              "angle": 0.785398163397,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 6,
+            "source": {
+              "word": "001",
+              "swing": 1.0,
+              "angle": 0.785398163397,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 7,
+            "source": {
+              "word": "001",
+              "swing": 1.0,
+              "angle": 0.785398163397,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 8,
+            "source": {
+              "word": "001",
+              "swing": 1.0,
+              "angle": 0.785398163397,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 9,
+            "source": {
+              "word": "001",
+              "swing": 1.0,
+              "angle": 0.785398163397,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 10,
+            "source": {
+              "word": "001",
+              "swing": 1.0,
+              "angle": 0.785398163397,
+              "center": 0.5
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "word": null,
+    "conflicts": [],
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 18,
+          "end": 38,
+          "n": 4,
+          "gates": [
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              22
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              26
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              26
+            ],
+            [
+              "cz",
+              [
+                0,
+                3
+              ],
+              null,
+              30
+            ],
+            [
+              "swap",
+              [
+                0,
+                2
+              ],
+              null,
+              10
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ],
+            [
+              "cp",
+              [
+                0,
+                1
+              ],
+              -1.5707963267948966,
+              13
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              14
+            ],
+            [
+              "cp",
+              [
+                0,
+                2
+              ],
+              -0.7853981633974483,
+              13
+            ],
+            [
+              "cp",
+              [
+                1,
+                2
+              ],
+              -1.5707963267948966,
+              13
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              14
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ]
+        },
+        "law": {
+          "100": 1.0
+        },
+        "probes": [
+          {
+            "index": 7,
+            "source": {
+              "word": "000",
+              "swing": 0.0,
+              "angle": 0.0,
+              "center": 0.0
+            },
+            "intervention": {
+              "before": [
+                [
+                  "x",
+                  [
+                    2
+                  ],
+                  null,
+                  0
+                ]
+              ],
+              "after": [],
+              "result": {
+                "word": "011",
+                "swing": 0.853553390593,
+                "angle": 3.14159265359,
+                "center": 0.426776695297
+              }
+            }
+          },
+          {
+            "index": 9,
+            "source": {
+              "word": "000",
+              "swing": 0.0,
+              "angle": 0.0,
+              "center": 0.0
+            },
+            "intervention": {
+              "before": [
+                [
+                  "x",
+                  [
+                    2
+                  ],
+                  null,
+                  0
+                ]
+              ],
+              "after": [],
+              "result": {
+                "word": "111",
+                "swing": 0.5,
+                "angle": 1.570796326795,
+                "center": 0.25
+              }
+            }
+          },
+          {
+            "index": 10,
+            "source": {
+              "word": "000",
+              "swing": 0.0,
+              "angle": 0.0,
+              "center": 0.0
+            },
+            "intervention": {
+              "before": [
+                [
+                  "x",
+                  [
+                    1
+                  ],
+                  null,
+                  0
+                ]
+              ],
+              "after": [],
+              "result": {
+                "word": "010",
+                "swing": 1.0,
+                "angle": -3.14159265359,
+                "center": 0.5
+              }
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "word": null,
+    "conflicts": [
+      {
+        "line": 15,
+        "applied": "cz",
+        "comment": "cx"
+      }
+    ],
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 7,
+          "end": 18,
+          "n": 4,
+          "gates": [
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              9
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              11
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              11
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              11
+            ],
+            [
+              "cp",
+              [
+                0,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "cp",
+              [
+                1,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "cp",
+              [
+                1,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "cp",
+              [
+                2,
+                3
+              ],
+              3.141592653589793,
+              15
+            ],
+            [
+              "iqft",
+              [
+                0,
+                1,
+                2
+              ],
+              null,
+              17
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ]
+        },
+        "law": {
+          "100": 1.0
+        },
+        "probes": [
+          {
+            "index": 4,
+            "source": {
+              "word": "000",
+              "swing": 1.0,
+              "angle": 0.0,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 5,
+            "source": {
+              "word": "100",
+              "swing": 1.0,
+              "angle": -3.14159265359,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 6,
+            "source": {
+              "word": "100",
+              "swing": 1.0,
+              "angle": -3.14159265359,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 7,
+            "source": {
+              "word": "100",
+              "swing": 1.0,
+              "angle": -3.14159265359,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 8,
+            "source": {
+              "word": "100",
+              "swing": 1.0,
+              "angle": -3.14159265359,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 9,
+            "source": {
+              "word": "100",
+              "swing": 1.0,
+              "angle": -3.14159265359,
+              "center": 0.5
+            }
+          },
+          {
+            "index": 10,
+            "source": {
+              "word": "100",
+              "swing": 1.0,
+              "angle": -3.14159265359,
+              "center": 0.5
+            }
+          }
+        ],
+        "claims": [],
+        "alternatives": [
+          {
+            "line": 15,
+            "law": {
+              "000": 0.5,
+              "100": 0.5
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "E09",
+    "line": 18,
+    "kind": "ket",
+    "last_gate": 28,
+    "stage": "conflict",
+    "final": "conflict"
+  },
+  {
+    "id": "F01",
+    "line": 11,
+    "kind": "bell",
+    "last_gate": 14,
+    "stage": "compatible",
+    "final": "conflict"
+  },
+  {
+    "id": "F01",
+    "line": 11,
+    "kind": "entangled",
+    "last_gate": 14,
+    "stage": "compatible",
+    "final": "conflict"
+  }
+]

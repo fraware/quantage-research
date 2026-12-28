@@ -1319,5 +1319,90 @@
     ],
     "verification_report": "runs/20261228-phase-xiv/summary.md",
     "limitations": "Ni la traduction Python ni le théorème minimax ne sont formalisés."
+  },
+  {
+    "id": "P15-TRANSFER",
+    "status": "verified",
+    "statement": "Le système gelé extrait deux lois sur dix en D, puis aucune réponse angulaire sur dix en E.",
+    "evidence": [
+      "runs/20261228-phase-xv/predictions.json",
+      "runs/20261228-phase-xv/second.json",
+      "phase15/REVIEW.md",
+      "phase15/SECOND_REVIEW.md"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "Cohortes et systèmes différents, sélection interne."
+  },
+  {
+    "id": "P15-SCOPE",
+    "status": "verified",
+    "statement": "En F, deux fausses alertes concernent une seule assertion appliquée après décodage.",
+    "evidence": [
+      "runs/20261228-phase-xv/third.json",
+      "phase15/THIRD_REVIEW.md",
+      "phase15/stage.json"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "Correctif exploratoire après revue, aucune sensibilité estimée."
+  },
+  {
+    "id": "P15-REPAIR",
+    "status": "verified",
+    "statement": "E09 produit une espérance idéale nulle au lieu de quatre. Quatre réparations minimales modifient deux appels.",
+    "evidence": [
+      "phase15/SECOND_REVIEW.md",
+      "phase15/repair.py",
+      "phase15/repair.json",
+      "phase15/native.py"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "Découverte manuelle, séquence de portes fixée, aucune correction historique présumée."
+  },
+  {
+    "id": "P15-TEST",
+    "status": "verified",
+    "statement": "Les essais numériques de discrimination locale reproduisent une acceptation erronée de 1/4 aux tailles 2 à 10.",
+    "evidence": [
+      "phase15/METHOD.md",
+      "phase15/witness.py",
+      "phase15/witness.json"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "Paire connue, cible toujours acceptée, mesures locales idéales."
+  },
+  {
+    "id": "P15-CALIBRATION",
+    "status": "verified",
+    "statement": "À 0,80 et 0,10 sans dérive, le minimum entier du critère de Bernstein est de 38 693 tirs.",
+    "evidence": [
+      "phase15/PHYSICAL.md",
+      "phase15/design.py",
+      "phase15/design.json",
+      "phase15/verify_design.py"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "Critère suffisant et hypothèses de stabilité. Aucune calibration mesurée."
+  },
+  {
+    "id": "P15-LEAN",
+    "status": "verified",
+    "statement": "Trois réductions algébriques de calibration ont été vérifiées en Lean.",
+    "evidence": [
+      "formal/JointReadout.lean",
+      ".github/workflows/phase11.yml"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "La concentration et le lien au dispositif restent hors Lean."
+  },
+  {
+    "id": "P15-EXPERT",
+    "status": "inconclusive",
+    "statement": "La comparaison indépendante reste en attente.",
+    "evidence": [
+      "phase15/CUSTODY.md",
+      "phase15/custody.py"
+    ],
+    "verification_report": "runs/20261228-phase-xv/summary.md",
+    "limitations": "Aucun expert engagé ni résultat externe."
   }
 ]

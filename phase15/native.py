@@ -113,7 +113,7 @@ def replay(path):
             trace=experiment['trace']
             check_word_law(law(trace,trace['gates']),experiment['law'])
             counts['experiments']+=1
-            for alt in experiment['alternatives']:
+            for alt in experiment.get('alternatives',[]):
                 conflict,=[x for x in row['conflicts'] if x['line']==alt['line']]
                 gates=[[conflict['comment'],q,None,i] if i==alt['line'] and name in ('cp','cz','cx')
                         else [name,q,t,i] for name,q,t,i in trace['gates']]

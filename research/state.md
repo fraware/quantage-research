@@ -1,3 +1,7 @@
+# QuantAge — état et étape de la mesure
+
+[Phase XV](../runs/20261228-phase-xv/summary.md). Aucune contradiction scientifique autonome confirmée. E09 repéré en revue, espérance idéale de zéro au lieu de quatre. Quatre réparations minimales dans la famille fixée. Deux alertes erronées au décodage de F01. Calibration de référence conditionnelle, données réelles absentes. Priorité au rattachement des assertions aux étapes, puis au pilote sous garde indépendante. C23 réservé.
+
 # QuantAge — choix du témoin et limites de calibration
 
 [Phase XIV](../runs/20261228-phase-xiv/summary.md). Huit abstentions en transfert. La revue a repéré une contradiction locale porte/commentaire. La discrimination adaptative atteint 6,70 % d’erreur sur deux essais idéaux à probabilités égales. La calibration marginale admet des observations identiques dans les classes élargies. Intervalles explicites proposés pour le risque adaptatif. Prochaine priorité, geler une analyse dépendant de l’état avant transfert sous garde externe et obtenir des garanties de calibration jointe. C23 réservé.

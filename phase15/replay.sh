@@ -20,7 +20,7 @@ python -m phase15.controls > "$out/controls.json"
 for name in dev predictions support previous refit second comparison previous_e preparation third controls; do
     diff "$d/$name.json" "$out/$name.json"
 done
-for name in repair physical design; do
+for name in repair physical design witness stage; do
     python -m "phase15.$name" > "$out/$name.json"
     diff "phase15/$name.json" "$out/$name.json"
 done

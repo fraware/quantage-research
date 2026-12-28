@@ -1,0 +1,1385 @@
+[
+  {
+    "id": "H01",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H02",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H03",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H04",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "build_angle_encoding_map",
+          "bindings": {
+            "n_qubits": 3
+          },
+          "receiver": "qc",
+          "start": 60,
+          "first": 50,
+          "groups": [
+            [
+              62,
+              63,
+              0,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              63
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              63
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              63
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 54,
+              "text": "The Hadamard layer creates superposition, Ry rotations encode feature",
+              "kind": "superposition",
+              "end": 63,
+              "count": 3,
+              "anchor": 62,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.125,
+                "001": 0.125,
+                "010": 0.125,
+                "011": 0.125,
+                "100": 0.125,
+                "101": 0.125,
+                "110": 0.125,
+                "111": 0.125
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 55,
+              "text": "values as angles on the Bloch sphere, CX gates entangle neighboring qubits,",
+              "kind": "entangled",
+              "end": 63,
+              "count": 3,
+              "anchor": 62,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.125,
+                "001": 0.125,
+                "010": 0.125,
+                "011": 0.125,
+                "100": 0.125,
+                "101": 0.125,
+                "110": 0.125,
+                "111": 0.125
+              },
+              "decision": "conflict"
+            },
+            "repair": {
+              "edit": {
+                "first": 64,
+                "last": 63,
+                "replacement": "    qc.cz(0, 1)\n"
+              },
+              "trace": {
+                "scope": "build_angle_encoding_map",
+                "bindings": {
+                  "n_qubits": 3
+                },
+                "receiver": "qc",
+                "start": 60,
+                "first": 50,
+                "groups": [
+                  [
+                    62,
+                    63,
+                    0,
+                    3
+                  ],
+                  [
+                    64,
+                    64,
+                    3,
+                    4
+                  ]
+                ],
+                "gates": [
+                  [
+                    "h",
+                    [
+                      0
+                    ],
+                    null,
+                    63
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    63
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    63
+                  ],
+                  [
+                    "cz",
+                    [
+                      0,
+                      1
+                    ],
+                    null,
+                    64
+                  ]
+                ],
+                "n": 3,
+                "registers": {
+                  "qc": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "boundary": "unresolved"
+              },
+              "checkpoint": {
+                "line": 55,
+                "text": "values as angles on the Bloch sphere, CX gates entangle neighboring qubits,",
+                "kind": "entangled",
+                "end": 64,
+                "count": 4,
+                "anchor": 62,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "law": {
+                  "000": 0.125,
+                  "001": 0.125,
+                  "010": 0.125,
+                  "011": 0.125,
+                  "100": 0.125,
+                  "101": 0.125,
+                  "110": 0.125,
+                  "111": 0.125
+                },
+                "decision": "compatible"
+              }
+            }
+          }
+        ],
+        "layers": []
+      }
+    ],
+    "count_questions": []
+  },
+  {
+    "id": "H05",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_entangled_state_circuit",
+          "bindings": {
+            "num_qubits": 3
+          },
+          "receiver": "qc",
+          "start": 47,
+          "first": 38,
+          "groups": [
+            [
+              50,
+              50,
+              0,
+              3
+            ],
+            [
+              53,
+              55,
+              3,
+              7
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              50
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              54
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              55
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              54
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              55
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "qc.measure_all"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 45,
+              "text": "QuantumCircuit generating entangled states",
+              "kind": "entangled",
+              "end": 55,
+              "count": 7,
+              "anchor": 50,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.5,
+                "001": 0.5
+              },
+              "decision": "conflict"
+            },
+            "repair": {
+              "edit": {
+                "first": 53,
+                "last": 52,
+                "replacement": "    qc.h(1)\n"
+              },
+              "trace": {
+                "scope": "create_entangled_state_circuit",
+                "bindings": {
+                  "num_qubits": 3
+                },
+                "receiver": "qc",
+                "start": 47,
+                "first": 38,
+                "groups": [
+                  [
+                    50,
+                    50,
+                    0,
+                    3
+                  ],
+                  [
+                    53,
+                    53,
+                    3,
+                    4
+                  ],
+                  [
+                    54,
+                    56,
+                    4,
+                    8
+                  ]
+                ],
+                "gates": [
+                  [
+                    "h",
+                    [
+                      0
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    53
+                  ],
+                  [
+                    "cx",
+                    [
+                      0,
+                      1
+                    ],
+                    null,
+                    55
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    56
+                  ],
+                  [
+                    "cx",
+                    [
+                      1,
+                      2
+                    ],
+                    null,
+                    55
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    56
+                  ]
+                ],
+                "n": 3,
+                "registers": {
+                  "qc": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "boundary": "qc.measure_all"
+              },
+              "checkpoint": {
+                "line": 45,
+                "text": "QuantumCircuit generating entangled states",
+                "kind": "entangled",
+                "end": 56,
+                "count": 8,
+                "anchor": 50,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "law": {
+                  "000": 0.25,
+                  "001": 0.25,
+                  "010": 0.25,
+                  "011": 0.25
+                },
+                "decision": "compatible"
+              }
+            }
+          },
+          {
+            "spec": {
+              "line": 49,
+              "text": "Create superposition",
+              "kind": "superposition",
+              "end": 50,
+              "count": 3,
+              "anchor": 50,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.125,
+                "001": 0.125,
+                "010": 0.125,
+                "011": 0.125,
+                "100": 0.125,
+                "101": 0.125,
+                "110": 0.125,
+                "111": 0.125
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 52,
+              "text": "Create entanglement",
+              "kind": "entangled",
+              "end": 55,
+              "count": 7,
+              "anchor": 53,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.5,
+                "001": 0.5
+              },
+              "decision": "conflict"
+            },
+            "repair": {
+              "edit": {
+                "first": 53,
+                "last": 52,
+                "replacement": "    qc.h(1)\n"
+              },
+              "trace": {
+                "scope": "create_entangled_state_circuit",
+                "bindings": {
+                  "num_qubits": 3
+                },
+                "receiver": "qc",
+                "start": 47,
+                "first": 38,
+                "groups": [
+                  [
+                    50,
+                    50,
+                    0,
+                    3
+                  ],
+                  [
+                    53,
+                    53,
+                    3,
+                    4
+                  ],
+                  [
+                    54,
+                    56,
+                    4,
+                    8
+                  ]
+                ],
+                "gates": [
+                  [
+                    "h",
+                    [
+                      0
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    53
+                  ],
+                  [
+                    "cx",
+                    [
+                      0,
+                      1
+                    ],
+                    null,
+                    55
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    56
+                  ],
+                  [
+                    "cx",
+                    [
+                      1,
+                      2
+                    ],
+                    null,
+                    55
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    56
+                  ]
+                ],
+                "n": 3,
+                "registers": {
+                  "qc": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "boundary": "qc.measure_all"
+              },
+              "checkpoint": {
+                "line": 52,
+                "text": "Create entanglement",
+                "kind": "entangled",
+                "end": 56,
+                "count": 8,
+                "anchor": 53,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "law": {
+                  "000": 0.25,
+                  "001": 0.25,
+                  "010": 0.25,
+                  "011": 0.25
+                },
+                "decision": "compatible"
+              }
+            }
+          }
+        ],
+        "layers": [
+          {
+            "spec": {
+              "kind": "entangled",
+              "line": 52,
+              "text": "Create entanglement",
+              "anchor": 53,
+              "end": 55,
+              "count": 7,
+              "inline": false,
+              "interpretation": "nonproduct at layer exit"
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.5,
+                "001": 0.5
+              },
+              "decision": "conflict"
+            },
+            "repair": {
+              "edit": {
+                "first": 53,
+                "last": 52,
+                "replacement": "    qc.h(1)\n"
+              },
+              "trace": {
+                "scope": "create_entangled_state_circuit",
+                "bindings": {
+                  "num_qubits": 3
+                },
+                "receiver": "qc",
+                "start": 47,
+                "first": 38,
+                "groups": [
+                  [
+                    50,
+                    50,
+                    0,
+                    3
+                  ],
+                  [
+                    53,
+                    53,
+                    3,
+                    4
+                  ],
+                  [
+                    54,
+                    56,
+                    4,
+                    8
+                  ]
+                ],
+                "gates": [
+                  [
+                    "h",
+                    [
+                      0
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    50
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    53
+                  ],
+                  [
+                    "cx",
+                    [
+                      0,
+                      1
+                    ],
+                    null,
+                    55
+                  ],
+                  [
+                    "h",
+                    [
+                      1
+                    ],
+                    null,
+                    56
+                  ],
+                  [
+                    "cx",
+                    [
+                      1,
+                      2
+                    ],
+                    null,
+                    55
+                  ],
+                  [
+                    "h",
+                    [
+                      2
+                    ],
+                    null,
+                    56
+                  ]
+                ],
+                "n": 3,
+                "registers": {
+                  "qc": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "boundary": "qc.measure_all"
+              },
+              "checkpoint": {
+                "kind": "entangled",
+                "line": 52,
+                "text": "Create entanglement",
+                "anchor": 53,
+                "end": 56,
+                "count": 8,
+                "inline": false,
+                "interpretation": "nonproduct at layer exit"
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "law": {
+                  "000": 0.25,
+                  "001": 0.25,
+                  "010": 0.25,
+                  "011": 0.25
+                },
+                "decision": "compatible"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "count_questions": []
+  },
+  {
+    "id": "H06",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "N": 3
+          },
+          "receiver": "qc",
+          "start": 8,
+          "first": 8,
+          "groups": [
+            [
+              9,
+              9,
+              0,
+              1
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              9
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [],
+        "layers": []
+      }
+    ],
+    "count_questions": []
+  },
+  {
+    "id": "H07",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "random_proposal_circuit",
+          "bindings": {
+            "n_qubits": 3,
+            "n_layers": 3
+          },
+          "receiver": "qc",
+          "start": 26,
+          "first": 13,
+          "groups": [
+            [
+              27,
+              27,
+              0,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              27
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              27
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              27
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [],
+        "layers": []
+      },
+      {
+        "trace": {
+          "scope": "hardware_efficient_ansatz",
+          "bindings": {
+            "n_qubits": 3,
+            "n_layers": 3
+          },
+          "receiver": "qc",
+          "start": 57,
+          "first": 45,
+          "groups": [
+            [
+              58,
+              58,
+              0,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              58
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              58
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              58
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [],
+        "layers": []
+      }
+    ],
+    "count_questions": []
+  },
+  {
+    "id": "H08",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H09",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H10",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H11",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H12",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H13",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H14",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "module",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 7,
+          "first": 1,
+          "groups": [
+            [
+              8,
+              8,
+              0,
+              1
+            ],
+            [
+              9,
+              9,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              8
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              9
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 6,
+              "text": "The Bell state (|00\u27e9 + |11\u27e9)/\u221a2. Keep qc free of measurements.",
+              "kind": "ket",
+              "end": 9,
+              "count": 2,
+              "anchor": 8,
+              "inline": false,
+              "words": [
+                "00",
+                "11"
+              ],
+              "phase": "+"
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          }
+        ],
+        "layers": []
+      }
+    ],
+    "count_questions": []
+  },
+  {
+    "id": "H15",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H16",
+    "circuits": [],
+    "count_questions": [
+      {
+        "line": 69,
+        "method": "counts_to_statevector",
+        "parameters": [
+          "counts"
+        ],
+        "assumption": "arbitrary pure inputs, only Z outcomes supplied",
+        "states": [
+          "(|0> + |1>)/sqrt(2)",
+          "(|0> - |1>)/sqrt(2)"
+        ],
+        "common_law": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "x_expectations": [
+          1,
+          -1
+        ],
+        "verdict": "review input domain",
+        "repair": null
+      }
+    ]
+  },
+  {
+    "id": "H17",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H18",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "test_qkrylov_offdiagonal_measurement_bases",
+          "bindings": {},
+          "receiver": "prep",
+          "start": 78,
+          "first": 73,
+          "groups": [
+            [
+              79,
+              79,
+              0,
+              1
+            ],
+            [
+              80,
+              80,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "ry",
+              [
+                0
+              ],
+              0.23,
+              79
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              -0.41,
+              80
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "prep": [
+              0,
+              1
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [],
+        "layers": []
+      },
+      {
+        "trace": {
+          "scope": "test_qkrylov_offdiagonal_measurement_bases",
+          "bindings": {},
+          "receiver": "ui",
+          "start": 81,
+          "first": 73,
+          "groups": [
+            [
+              82,
+              82,
+              0,
+              1
+            ],
+            [
+              83,
+              83,
+              1,
+              2
+            ],
+            [
+              84,
+              84,
+              2,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "ry",
+              [
+                0
+              ],
+              0.47,
+              82
+            ],
+            [
+              "rx",
+              [
+                1
+              ],
+              -0.91,
+              83
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              84
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "ui": [
+              0,
+              1
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [],
+        "layers": []
+      },
+      {
+        "trace": {
+          "scope": "test_qkrylov_offdiagonal_measurement_bases",
+          "bindings": {},
+          "receiver": "uj",
+          "start": 85,
+          "first": 73,
+          "groups": [
+            [
+              86,
+              86,
+              0,
+              1
+            ],
+            [
+              87,
+              87,
+              1,
+              2
+            ],
+            [
+              88,
+              88,
+              2,
+              3
+            ],
+            [
+              89,
+              89,
+              3,
+              4
+            ]
+          ],
+          "gates": [
+            [
+              "rx",
+              [
+                0
+              ],
+              0.63,
+              86
+            ],
+            [
+              "ry",
+              [
+                1
+              ],
+              1.14,
+              87
+            ],
+            [
+              "cx",
+              [
+                1,
+                0
+              ],
+              null,
+              88
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              0.29,
+              89
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "uj": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Statevector.from_instruction"
+        },
+        "assertions": [],
+        "layers": []
+      }
+    ],
+    "count_questions": []
+  },
+  {
+    "id": "H19",
+    "circuits": [],
+    "count_questions": []
+  },
+  {
+    "id": "H20",
+    "circuits": [],
+    "count_questions": []
+  }
+]

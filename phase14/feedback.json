@@ -1,0 +1,9 @@
+{
+  "cases": 221,
+  "equal_prior_two_shots": {
+    "original": 0.125,
+    "repeated_one_shot_optimum": 0.14644660940672627,
+    "best_identical": 0.08372616540180483,
+    "adaptive": 0.06698729810778067
+  }
+}

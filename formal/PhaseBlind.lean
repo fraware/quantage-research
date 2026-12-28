@@ -69,6 +69,20 @@ theorem mismatch (d s : Int) (h : d < s) :
     4*d < 4*s-3*(s-d) := by
   omega
 
+-- Counting-only X/Z feedback. Homogeneous identities after clearing
+-- denominators. A and B have common integer scale. These do not assert
+-- square-root existence, optimality or the analytic affinity bound.
+theorem bayesSign (a b r : Int) (hr : r^2 = a^2+b^2) :
+    (a*(r+a)-b*(r-b))*(a+b) = r*(a*(r+a)+b*(r-b)) ∧
+    (a*(r-a)-b*(r+b))*(a+b) = -r*(a*(r-a)+b*(r+b)) := by
+  constructor <;> grind
+
+theorem productUpdate (a b r : Int) (hr : r^2 = a^2+b^2) :
+    (a+b)^2-r^2 = 2*a*b := by
+  grind
+
+#print axioms bayesSign
+#print axioms productUpdate
 #print axioms invisible
 #print axioms rotation
 #print axioms replacement

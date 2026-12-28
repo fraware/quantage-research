@@ -129,14 +129,14 @@ U, L = endpoints(0)
 CRITICAL = (L-U)/(1+8*Q)
 
 
-def distribution(null, e):
+def distribution(null, e, *, fp=A, fn=B, alternative=Q):
     """Extremizing joint law. Nonzero true words have weight 1 or 8."""
-    a, b = (A-e, B+e) if null else (A, B)
+    a, b = (fp-e, fn+e) if null else (fp, fn)
     s = (7*a-b)/7
-    h = 0 if null else ((A-e)/(1-Q)-s)/(1-8*b/7-s)
+    h = 0 if null else ((fp-e)/(1-alternative)-s)/(1-8*b/7-s)
     require(0 <= h <= 1)
     singles = [1 << i for i in range(8)]
-    p = P if null else Q
+    p = P if null else alternative
     inputs = {0:p, 255:(1-p)*h, **{x:(1-p)*(1-h)/8 for x in singles}}
     result = [F(0)]*256
     for x, mass in inputs.items():
@@ -144,7 +144,7 @@ def distribution(null, e):
             continue
         if x == 0:
             row = {0:1-a, 255:a} if null else {
-                0:1-8*(A+e), **{y:A+e for y in singles}}
+                0:1-8*(fp+e), **{y:fp+e for y in singles}}
         elif x == 255:
             row = {255:1-8*b/7, **{y:b/7 for y in singles}}
         elif null:
@@ -154,10 +154,10 @@ def distribution(null, e):
         require(sum(row.values()) == 1 and min(row.values()) >= 0)
         for mask in singles:
             rate = sum(v for y,v in row.items() if (x^y)&mask)
-            require(abs(rate-(B if x&mask else A)) <= e)
+            require(abs(rate-(fn if x&mask else fp)) <= e)
         for y, v in row.items():
             result[y] += mass*v
-    require(sum(result) == 1 and result[255] == A-e)
+    require(sum(result) == 1 and result[255] == fp-e)
     return result
 
 
@@ -179,7 +179,16 @@ def exact():
     tail = F(sum(math.comb(1200,i)*a**i*(d-a)**(1200-i)
                  for i in range(cutoff,1201)), d**1200)
     require(tail > F(9,10))
-    return dict(critical=CRITICAL, rows=report, old_cutoff=cutoff,
+    # Published example marginals. Enlarge the alternative vacuum mass
+    # until its disjoint-error lower envelope meets the null ceiling.
+    fp, fn = F(1,40), F(1,10)
+    q_star = (P*(1-fp)+(1-P)*fn)/(1-8*fp)
+    require(Q <= q_star < 1)
+    null, alt = [distribution(flag, F(0), fp=fp, fn=fn, alternative=q_star)
+                 for flag in (True,False)]
+    require(null == alt)
+    collision = dict(alternative=q_star, vacuum=null[0], singleton=null[1], ones=null[-1])
+    return dict(snapshot_collision=collision, critical=CRITICAL, rows=report, old_cutoff=cutoff,
                 old_false_positive_ppm_floor=int(tail*10**6),
                 below_min_prep=[i for i,(a,_) in enumerate(PREP['commands']) if 0<a<math.pi/10],
                 below_min_read=[i for i,(a,_) in enumerate(REVERSE[::-1]) if 0<a/1e9<math.pi/10])

@@ -39,11 +39,17 @@ jobs:
           for name in development predictions baseline questions; do
             diff "$d/$name.json" "evidence/$name.json"
           done
+          python -m phase14.feedback > evidence/feedback.json
+          python -m phase14.post > evidence/post.json
+          diff phase14/post.json evidence/post.json
+          python -m phase14.check > evidence/check14.json
+          diff phase14/check.json evidence/check14.json
           python -m phase14.proof > evidence/proof.json
           diff phase14/proof.json evidence/proof.json
           python -m phase14.physical > evidence/physical.json
           diff phase14/physical.json evidence/physical.json
           python -m phase14.physical --native > evidence/layout14.json
+          python -m phase14.physical --surrogate > evidence/surrogate.json
           python -m phase12.verify > evidence/verification.json
           diff runs/20261227-phase-xii/verification.json evidence/verification.json
           python -m phase12.adaptive_check > evidence/adaptive_check.json
@@ -128,6 +134,7 @@ jobs:
           python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
           python -m pip freeze > noise/environment.txt
           python -m phase13.aer > noise/aer.json
+          python -m phase14.native > noise/qpe.json
           python -m phase12.native
           python -m phase11.noise --native > noise/noise.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

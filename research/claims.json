@@ -1533,5 +1533,89 @@
     ],
     "verification_report": "runs/20261228-phase-xvii/summary.md",
     "limitations": "Aucun résultat expérimental sur le registre cible."
+  },
+  {
+    "id": "P18-REPLAY",
+    "status": "verified",
+    "statement": "Sur 59 fichiers connus, une contradiction, quatre conflits conditionnels, une ambiguïté et huit compatibilités locales.",
+    "evidence": [
+      "core/qualify.json",
+      "runs/20261229-phase-xviii/records.jsonl"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Développement rétrospectif. Aucune certification de flux complet."
+  },
+  {
+    "id": "P18-REPAIR",
+    "status": "verified",
+    "statement": "La substitution CX vers CZ sur H05 rétablit une intrication sur toutes les coupes aux tailles deux à huit.",
+    "evidence": [
+      "core/checks.py",
+      "core/native.py",
+      "runs/20261229-phase-xviii/H05.patch"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Correction connue. Effets temporels non établis."
+  },
+  {
+    "id": "P18-MEASURE",
+    "status": "verified",
+    "statement": "Pour quatre hypothèses idéales et des mesures locales X/Z, les exposants binaires optimaux valent 1 et 2/3.",
+    "evidence": [
+      "core/ADAPTIVE.md",
+      "formal/Decision.lean",
+      "core/experiment.json",
+      "core/decision.json"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Preuve asymptotique sur papier. Calcul fini compilé pour quatre tirs."
+  },
+  {
+    "id": "P18-HIST",
+    "status": "verified",
+    "statement": "Identification exacte dans le modèle entier de capacités complémentaires.",
+    "evidence": [
+      "formal/Histogram.lean",
+      "core/HISTOGRAM.md",
+      "core/interval.json"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "La réduction physique et les réels relèvent de la preuve sur papier."
+  },
+  {
+    "id": "P18-ORBIT",
+    "status": "verified",
+    "statement": "Le plan cyclique sous perturbations prévoit 57 869 tirs, calibration incluse.",
+    "evidence": [
+      "core/calibration.json",
+      "core/CALIBRATION.md"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Plan conditionnel. Aucune exécution matérielle."
+  },
+  {
+    "id": "P18-TRIAL",
+    "status": "inconclusive",
+    "statement": "La comparaison externe reste ouverte.",
+    "evidence": [
+      "core/README.md",
+      "phase17/PILOT.md"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Aucun expert ni résultat sous garde indépendante."
+  },
+  {
+    "id": "P18-EXACT",
+    "status": "verified",
+    "statement": "Pour h copies, le risque adaptatif optimal vaut 2^(-h) − 4^(-h)/4.",
+    "evidence": [
+      "core/ALL_HORIZONS.md",
+      "core/horizons.py",
+      "core/horizons.json",
+      "core/independent.py",
+      "core/independent.json"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Quatre hypothèses idéales équiprobables, largeur ≥ 3, bases locales X/Z, adaptation entre tirs. Induction hors Lean."
   }
 ]

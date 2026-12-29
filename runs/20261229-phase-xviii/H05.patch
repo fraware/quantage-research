@@ -1,0 +1,11 @@
+--- a/example_time_dilation.py
++++ b/example_time_dilation.py
+@@ -51,7 +51,7 @@
+     
+     # Create entanglement
+     for i in range(num_qubits - 1):
+-        qc.cx(i, i + 1)
++        qc.cz(i, i + 1)
+         qc.h(i + 1)
+     
+     qc.measure_all()

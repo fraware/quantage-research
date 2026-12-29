@@ -1,6 +1,8 @@
 """Development comparison on every retained position. No external scores."""
 from collections import Counter
 import json
+import sys
+from difflib import unified_diff
 from pathlib import Path
 from core.investigate import packet
 from phase17.pilot import decide
@@ -36,5 +38,22 @@ def compact(data):
                 repairs={key:r['edit'] for key,r in data.items() if r['edit']})
 
 
+def patch(records):
+    src = next(r['source'] for r in inputs() if r['id']=='H05')
+    edit = records['H05']['edit']
+    before = src.splitlines(True)
+    after = before.copy()
+    after[edit['line']-1] = edit['after']
+    path = 'example_time_dilation.py'
+    return ''.join(unified_diff(before,after,'a/'+path,'b/'+path))
+
+
 if __name__=='__main__':
-    print(json.dumps(compact(evaluate()),indent=2))
+    data = evaluate()
+    if sys.argv[1:]==['--records']:
+        for key,row in data.items():
+            print(json.dumps(dict(id=key,**row),sort_keys=True,separators=(',',':')))
+    elif sys.argv[1:]==['--patch']:
+        sys.stdout.write(patch(data))
+    else:
+        print(json.dumps(compact(data),indent=2))

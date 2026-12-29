@@ -1,5 +1,7 @@
 # QuantAge — état et étape de la mesure
 
+[Phase XVIII](../runs/20261229-phase-xviii/summary.md). H05 retrouvé sur les sept tailles testées. Quatorze résultats de portée limitée sur 59 fichiers connus. Exposants optimaux 1 et 2/3 pour la discrimination à quatre hypothèses. Qualification indépendante et calibration physique en attente. C23 réservé.
+
 [Phase XVII](../runs/20261228-phase-xvii/summary.md). Zéro réparation prospective complète. Intervalle GHZ et garanties de déviation dans Lean. Six profils suffisent pour annuler les termes quadratiques avec contraste imposé. Les réponses conjointes historiques ne valident pas le dispositif cible. Pilote externe en attente. C23 réservé.
 
 [Phase XVI](../runs/20261228-phase-xvi/summary.md). Aucun succès primaire. Dans la cohorte exploratoire, H05 est détecté et corrigé localement avant lecture. Le registre complet est corrigé après revue. Garde indépendante et calibration physique en attente. C23 réservé.

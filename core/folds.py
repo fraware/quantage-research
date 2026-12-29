@@ -128,7 +128,7 @@ def questions(tree):
         if len(fn.args.args)!=2 or fn.args.kwonlyargs or fn.args.vararg or fn.args.kwarg:
             continue
         q,k = [x.arg for x in fn.args.args]
-        if 'factor' not in k or not any(isinstance(x,ast.Attribute) and x.attr=='inverse'
+        if 'factor' not in k or not any(isinstance(x,ast.Attribute) and x.attr in ('inverse','compose','append')
                                        for x in ast.walk(fn)):
             continue
         try:

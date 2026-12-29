@@ -1,9 +1,10 @@
 {
   "totals": {
-    "abstain": 48,
+    "abstain": 45,
     "compatible": 8,
-    "conditional conflict": 2,
-    "contradiction": 1
+    "conditional conflict": 4,
+    "contradiction": 1,
+    "ambiguous": 1
   },
   "baseline": {
     "abstain": 59
@@ -115,8 +116,8 @@
       0
     ],
     "G27": [
-      "abstain",
-      "no supported claim",
+      "conditional conflict",
+      "unnormalized amplitude interpretation",
       0
     ],
     "G28": [
@@ -155,8 +156,8 @@
       7
     ],
     "H06": [
-      "abstain",
-      "no supported claim",
+      "conditional conflict",
+      "separable score above certification threshold",
       0
     ],
     "H07": [
@@ -195,8 +196,8 @@
       0
     ],
     "H16": [
-      "abstain",
-      "no supported claim",
+      "ambiguous",
+      "counts alone under arbitrary-state interpretation",
       0
     ],
     "H17": [

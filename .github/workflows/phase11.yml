@@ -31,7 +31,11 @@ jobs:
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
           sha256sum -c runs/20261227-phase-xii/*.sha256
           sha256sum -c runs/20261229-phase-xviii/freeze.sha256
-          for module in interval cost qualify calibration; do
+          python -m core.qualify --records > evidence/records18.jsonl
+          diff runs/20261229-phase-xviii/records.jsonl evidence/records18.jsonl
+          python -m core.qualify --patch | diff runs/20261229-phase-xviii/H05.patch -
+          python -m core.independent > evidence/independent-18.json
+          for module in interval cost qualify calibration experiment decision horizons checks; do
             python -m core.$module > evidence/$module-18.json
             diff core/$module.json evidence/$module-18.json
           done

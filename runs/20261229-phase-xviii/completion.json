@@ -1,0 +1,5 @@
+{
+  "status": "complete",
+  "question": "Le nouvel enquêteur retrouve-t-il les erreurs connues et propose-t-il une expérience discriminante ?",
+  "next_action": "Évaluer les décisions sur des cas de développement annotés indépendamment, puis figer le système avant une recherche prospective. Ne pas engager les 24 cas externes. C23 réservé."
+}

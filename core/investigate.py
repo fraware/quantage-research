@@ -7,6 +7,7 @@ import re
 import sys
 import tokenize
 from core.folds import questions
+from core.estimators import threshold_questions, erased_phase
 from phase17.pilot import decide as literal_law
 from core.dependencies import aliases, repetitions
 from core.infer import trajectories, phase_question
@@ -71,6 +72,8 @@ def investigate(src,context=''):
         local = list(aliases(src,tree))
         repeat = list(repetitions(tree))
         folds = list(questions(tree))
+        witnesses = list(threshold_questions(src,tree))
+        ambiguity = list(erased_phase(tree))
     except ERRORS as exc:
         return dict(decision='abstain',reason=type(exc).__name__,paths=[],edit=None)
     for p in rows:
@@ -85,6 +88,12 @@ def investigate(src,context=''):
         decision,reason = 'contradiction','ideal nonproduct claim'
     elif any(x['fidelity']==0.5 for item in local for x in item['records']):
         decision,reason = 'conditional conflict','local preparation interpretation'
+    elif witnesses:
+        decision,reason = 'conditional conflict','separable score above certification threshold'
+    elif any(x['normalization'] for x in ambiguity):
+        decision,reason = 'conditional conflict','unnormalized amplitude interpretation'
+    elif ambiguity:
+        decision,reason = 'ambiguous','counts alone under arbitrary-state interpretation'
     elif repeat:
         decision,reason = 'conditional conflict','literal copy count'
     elif any(p.get('stages') or p.get('tests') for p in rows):
@@ -102,7 +111,7 @@ def investigate(src,context=''):
         decision,reason = 'ambiguous','Z law alone leaves phase undetermined'
     elif rows:
         reason = 'unbound statement'
-    return dict(decision=decision,reason=reason,paths=rows,local=local,folds=folds,repetitions=repeat,edit=edit)
+    return dict(decision=decision,reason=reason,paths=rows,local=local,witnesses=witnesses,ambiguity=ambiguity,folds=folds,repetitions=repeat,edit=edit)
 
 
 def packet(raw):

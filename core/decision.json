@@ -1,0 +1,74 @@
+{
+  "horizons": [
+    {
+      "horizon": 1,
+      "denominator": 32,
+      "fixed": 14,
+      "adaptive": 14,
+      "schedules": 8
+    },
+    {
+      "horizon": 2,
+      "denominator": 256,
+      "fixed": 72,
+      "adaptive": 60,
+      "schedules": 64
+    },
+    {
+      "horizon": 3,
+      "denominator": 2048,
+      "fixed": 368,
+      "adaptive": 248,
+      "schedules": 512
+    },
+    {
+      "horizon": 4,
+      "denominator": 16384,
+      "fixed": 1728,
+      "adaptive": 1008,
+      "schedules": 4096
+    }
+  ],
+  "overlaps": {
+    "XXX": [
+      4,
+      4,
+      8
+    ],
+    "XXZ": [
+      4,
+      8,
+      4
+    ],
+    "XZX": [
+      4,
+      8,
+      4
+    ],
+    "XZZ": [
+      4,
+      8,
+      2
+    ],
+    "ZXX": [
+      4,
+      8,
+      4
+    ],
+    "ZXZ": [
+      4,
+      8,
+      2
+    ],
+    "ZZX": [
+      4,
+      8,
+      4
+    ],
+    "ZZZ": [
+      4,
+      8,
+      2
+    ]
+  }
+}

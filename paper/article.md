@@ -231,3 +231,9 @@ Sur [deux cohortes](../runs/20261228-phase-xvii/summary.md), aucune réparation 
 La revue de J04 met en évidence une autre perte. Pour deux couches dont les réponses linéaires ont des pentes b et c, la régression sur la moyenne des facteurs laisse un terme (c−b)/6 à l’origine. [Six profils](../phase17/PROFILES.md) annulent tous les termes quadratiques sous la contrainte de contraste. Leur variation totale minimale vaut 7/2. Le contrôle quadratique uniforme obtient un biais inférieur sur les quatre essais synthétiques.
 
 Pour la [fidélité GHZ](../phase17/SHARP.md), deux résumés fixent un intervalle exact. Dans un exemple, la conservation de la distribution des mots en base Z réduit cet intervalle de [9/20,13/20] à la valeur 11/20. Les bornes de population et la couverture statistique des fréquences empiriques constituent deux questions distinctes.
+
+## XVIII. Quand faut-il changer la mesure ?
+
+Sur [59 fichiers déjà étudiés](../runs/20261229-phase-xviii/summary.md), le système retrouve H05 et la substitution d’une porte contrôlée. La question expérimentale dépend des hypothèses retenues. Les deux réparations et la préparation initiale se distinguent à partir des populations dès trois sites. Une quatrième hypothèse, le mélange incohérent des deux mots constants, impose une mesure de la cohérence.
+
+Avec des préparations idéales indépendantes et des bases locales X ou Z, [le choix adaptatif](../core/ADAPTIVE.md) porte l’exposant binaire optimal de 2/3 à 1. Pour quatre tirs et une loi a priori uniforme, le risque passe de 27/256 à 63/1024. La réduction à trois sites et la limite asymptotique font l’objet de preuves écrites. Lean vérifie le calcul fini sur la table réduite. La validation expérimentale reste ouverte.

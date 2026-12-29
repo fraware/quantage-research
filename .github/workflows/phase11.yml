@@ -148,7 +148,7 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
           python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
-          for file in FixedCount AllCopies Decision Histogram Profiles Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+          for file in FixedCount FixedRisk AllCopies Decision Histogram Profiles Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done

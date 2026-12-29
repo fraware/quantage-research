@@ -1,0 +1,260 @@
+{
+  "commit": "03458f54d67d189f8f06217510838ad9c171d981",
+  "reports": {
+    "advanced_features/Local addressability with DMM": {
+      "decision": "abstain",
+      "expressions": 7,
+      "features": {
+        "code": [],
+        "markdown": [
+          [
+            [
+              "connected_candidate"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "inverse_candidate",
+              "6"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "sum"
+            ],
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      "legacy": {
+        "code": [],
+        "markdown": []
+      },
+      "links": [],
+      "sha256": "4b1d98313c043443df1e3c84b72283c3a0d8bf48314eeb2a6f75389f2e285d1c",
+      "skipped": []
+    },
+    "advanced_features/State Preparation with the SLM Mask": {
+      "decision": "abstain",
+      "expressions": 19,
+      "features": {
+        "code": [],
+        "markdown": [
+          [
+            [
+              "spin_candidate",
+              "x"
+            ],
+            [
+              2,
+              5,
+              31
+            ]
+          ]
+        ]
+      },
+      "legacy": {
+        "code": [],
+        "markdown": []
+      },
+      "links": [],
+      "sha256": "cf84984cd5b6d71927cb5fc1cfa28fdb27f85fbcbd494dda5d54a3bf6d321d33",
+      "skipped": []
+    },
+    "applications/QAA to solve a MWIS problem": {
+      "decision": "abstain",
+      "expressions": 67,
+      "features": {
+        "code": [
+          [
+            [
+              "inverse_candidate",
+              "6"
+            ],
+            [
+              21,
+              41
+            ]
+          ],
+          [
+            [
+              "ket_candidate",
+              "0110"
+            ],
+            [
+              44
+            ]
+          ],
+          [
+            [
+              "scalar",
+              "t",
+              "40000"
+            ],
+            [
+              41
+            ]
+          ]
+        ],
+        "markdown": [
+          [
+            [
+              "connected_candidate"
+            ],
+            [
+              14,
+              31
+            ]
+          ],
+          [
+            [
+              "inverse_candidate",
+              "6"
+            ],
+            [
+              14,
+              31
+            ]
+          ],
+          [
+            [
+              "ket_candidate",
+              "gggg"
+            ],
+            [
+              39
+            ]
+          ],
+          [
+            [
+              "scalar",
+              "z_i",
+              "0"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "scalar",
+              "z_j",
+              "0"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "sum"
+            ],
+            [
+              10,
+              12,
+              14,
+              31,
+              33
+            ]
+          ]
+        ]
+      },
+      "legacy": {
+        "code": [],
+        "markdown": []
+      },
+      "links": [
+        {
+          "code": [
+            "inverse_candidate",
+            "6"
+          ],
+          "code_cells": [
+            21,
+            41
+          ],
+          "equation": [
+            "inverse_candidate",
+            "6"
+          ],
+          "markdown_cells": [
+            14,
+            31
+          ]
+        }
+      ],
+      "sha256": "f54400473601c96fc27c90800b858202438701fc3390fe5bda3a5834980ea5e1",
+      "skipped": []
+    },
+    "quantum_simulation/Spin chain of 3 atoms in XY mode": {
+      "decision": "abstain",
+      "expressions": 18,
+      "features": {
+        "code": [],
+        "markdown": [
+          [
+            [
+              "connected_candidate"
+            ],
+            [
+              15
+            ]
+          ],
+          [
+            [
+              "inverse_candidate",
+              "3"
+            ],
+            [
+              1,
+              15
+            ]
+          ],
+          [
+            [
+              "inverse_candidate",
+              "6"
+            ],
+            [
+              1
+            ]
+          ],
+          [
+            [
+              "ket_candidate",
+              "100"
+            ],
+            [
+              11,
+              17
+            ]
+          ],
+          [
+            [
+              "sum"
+            ],
+            [
+              1,
+              15
+            ]
+          ]
+        ]
+      },
+      "legacy": {
+        "code": [],
+        "markdown": []
+      },
+      "links": [],
+      "sha256": "f50c27d3d70fcacca9fc5d3c685b84c35c7c09cbefbc64e994227edc53f600fc",
+      "skipped": []
+    }
+  }
+}

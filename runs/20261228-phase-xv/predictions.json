@@ -1,0 +1,154 @@
+[
+  {
+    "id": "D01",
+    "word": null,
+    "conflicts": [],
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_ghz_state",
+          "args": {
+            "n_qubits": 3
+          },
+          "start": 23,
+          "end": 27,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              24
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              26
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ]
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "probes": [],
+        "claims": [],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D03",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D04",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D05",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D06",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D07",
+    "word": null,
+    "conflicts": [],
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 6,
+          "end": 11,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              8
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              9
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ]
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "probes": [],
+        "claims": [],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D09",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "D10",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "records": {
+    "I01": {
+      "paths": 0,
+      "tested": 0,
+      "assertions": 0,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    },
+    "I02": {
+      "paths": 7,
+      "tested": 7,
+      "assertions": 14,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 1,
+      "previous_conflicts": 0
+    },
+    "I03": {
+      "paths": 0,
+      "tested": 0,
+      "assertions": 0,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 1,
+      "previous_conflicts": 0
+    },
+    "I04": {
+      "paths": 7,
+      "tested": 7,
+      "assertions": 14,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    },
+    "I05": {
+      "paths": 1,
+      "tested": 1,
+      "assertions": 1,
+      "stopped": 1,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 1,
+      "previous_conflicts": 0
+    },
+    "I08": {
+      "paths": 0,
+      "tested": 0,
+      "assertions": 0,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    },
+    "I09": {
+      "paths": 0,
+      "tested": 0,
+      "assertions": 0,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    },
+    "I10": {
+      "paths": 2,
+      "tested": 1,
+      "assertions": 2,
+      "stopped": 1,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 3,
+      "previous_conflicts": 1
+    },
+    "I11": {
+      "paths": 0,
+      "tested": 0,
+      "assertions": 0,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    },
+    "I13": {
+      "paths": 1,
+      "tested": 1,
+      "assertions": 1,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    },
+    "I14": {
+      "paths": 0,
+      "tested": 0,
+      "assertions": 0,
+      "stopped": 0,
+      "conflicts": 0,
+      "edits": 0,
+      "previous_assertions": 0,
+      "previous_conflicts": 0
+    }
+  },
+  "totals": {
+    "paths": 18,
+    "tested": 17,
+    "assertions": 32,
+    "stopped": 2,
+    "conflicts": 0,
+    "edits": 0,
+    "previous_assertions": 6,
+    "previous_conflicts": 1
+  }
+}

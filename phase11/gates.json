@@ -1,0 +1,62 @@
+[
+  {
+    "id": "G01",
+    "source": "from qiskit import QuantumCircuit\n\n\ndef create_bell_circuit() -> QuantumCircuit:\n    \"\"\"Bell state circuit — base test for backend comparison.\"\"\"\n    qc = QuantumCircuit(2, 2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.measure([0, 1], [0, 1])\n    return qc\n",
+    "n": 2
+  },
+  {
+    "id": "G02",
+    "source": "try:\n    from qiskit import QuantumCircuit\n    from qiskit.quantum_info import Clifford\n    QISKIT_DISPONIBLE = True\n    _ERROR_IMPORTACION = None\nexcept ImportError as _e:  # pragma: no cover (segun entorno)\n    QISKIT_DISPONIBLE = False\n    _ERROR_IMPORTACION = str(_e)\n\n\ndef _requiere_qiskit():\n    if not QISKIT_DISPONIBLE:\n        raise RuntimeError(\n            f\"qiskit no esta instalado o no se pudo importar ({_ERROR_IMPORTACION}). \"\n            \"Instalalo con 'pip install qiskit' para habilitar el formalismo \"\n            \"estabilizador. Sin el, este observable no puede medirse: no se \"\n            \"inventa un valor.\")\n\n\ndef cluster_state_1d(n):\n    \"\"\"Circuito Clifford que prepara el estado cluster (grafo lineal) de n qubits.\"\"\"\n    _requiere_qiskit()\n    qc = QuantumCircuit(n)\n    for q in range(n):\n        qc.h(q)\n    for q in range(n - 1):\n        qc.cz(q, q + 1)\n    return qc\n",
+    "n": 5
+  },
+  {
+    "id": "G03",
+    "source": "from qiskit import QuantumCircuit\n\n\ndef create_ghz_state(n_qubits: int = 3) -> QuantumCircuit:\n    \"\"\"Create an n-qubit GHZ state circuit (|00...0> + |11...1>) / sqrt(2).\n\n    Args:\n        n_qubits: Number of qubits (default 3).\n\n    Returns:\n        QuantumCircuit with GHZ state preparation and measurements.\n    \"\"\"\n    qc = QuantumCircuit(n_qubits, n_qubits)\n    qc.h(0)\n    for i in range(n_qubits - 1):\n        qc.cx(i, i + 1)\n    qc.measure(range(n_qubits), range(n_qubits))\n    return qc\n",
+    "n": 3
+  },
+  {
+    "id": "G04",
+    "source": "from qiskit import QuantumCircuit\n\n\ndef create_bell_circuit() -> QuantumCircuit:\n    \"\"\"Create the 2-qubit Bell state |Phi+> (no measurement).\n\n    Returns:\n        QuantumCircuit: H on qubit 0, then CNOT with qubit 0 as control.\n    \"\"\"\n    qc = QuantumCircuit(2, name=\"bell_phi_plus\")\n    qc.h(0)      # H: flat coin -> spinning coin (superposition)\n    qc.cx(0, 1)  # CNOT: \"if qubit 0 is 1, flip qubit 1\" -> links them\n    return qc\n",
+    "n": 2
+  },
+  {
+    "id": "G05",
+    "source": "from typing import Dict, Any\nfrom qiskit import QuantumCircuit\n\ndef create_ghz_circuit(n_qubits: int) -> Any:  # QuantumCircuit\n    \"\"\"\n    Create GHZ state circuit: (|000...0⟩ + |111...1⟩) / 2\n    \n    Args:\n        n_qubits: Number of qubits\n        \n    Returns:\n        Quantum circuit\n    \"\"\"\n    qc = QuantumCircuit(n_qubits)\n    \n    # Apply H to first qubit\n    qc.h(0)\n    \n    # Apply CNOT chain\n    for i in range(n_qubits - 1):\n        qc.cx(i, i + 1)\n    \n    return qc\n",
+    "n": 6
+  },
+  {
+    "id": "G06",
+    "source": "from qiskit import QuantumCircuit\n\n\ndef add_all_hadamards(qc, nqubits):\n    \"\"\"\n        Apply an H-gate to all 'qubits' in qc\n    \"\"\"\n    for q in nqubits:\n        qc.h(q)\n    return qc\n\n\ndef superposition_circuit(nqubits: int) -> QuantumCircuit:\n    \"\"\"\n        Create a new quantum circuit where all qubits are initialized to |+>\n    \"\"\"\n    qc_0 = QuantumCircuit(nqubits)\n    return add_all_hadamards(qc_0, range(nqubits))",
+    "n": 4
+  },
+  {
+    "id": "G07",
+    "source": "from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister\n\ndef create_bell_state():\n    \"\"\"\n    Creates a Bell state (maximally entangled two-qubit state).\n    \n    Returns:\n        QuantumCircuit: Circuit that creates |Φ+⟩ = (|00⟩ + |11⟩)/√2\n    \"\"\"\n    # Create quantum circuit with 2 qubits and 2 classical bits\n    qc = QuantumCircuit(2, 2)\n    \n    # Apply Hadamard gate to first qubit (creates superposition)\n    qc.h(0)\n    \n    # Apply CNOT gate (creates entanglement)\n    qc.cx(0, 1)\n    \n    # Add measurements\n    qc.measure_all()\n    \n    return qc\n",
+    "n": 2
+  },
+  {
+    "id": "G08",
+    "source": "from qiskit import QuantumCircuit\n\ndef create_ghz_state(n_qubits):\n    qc = QuantumCircuit(n_qubits)\n    qc.h(0)\n    for i in range(1, n_qubits):\n        qc.cx(0, i)\n    return qc\n",
+    "n": 5
+  },
+  {
+    "id": "G09",
+    "source": "from qiskit import QuantumCircuit\n\ndef create_bell_circuit(theta_a : float, theta_b : float):\n    \"\"\"\n    Prepares the singlet state |Ψ-⟩ = (|01⟩ - |10⟩)/√2 and performs projective \n    measurements along directions theta_a (Alice, qubit 0) and theta_b (Bob, qubit 1).\n    \n    Measurement along axis theta is implemented by rotating the state by -theta (ry(-theta)) \n    before measuring in the computational Z basis. This is equivalent to rotating the \n    measurement axis by +theta, since only the relative orientation between state and axis matters.\n    \"\"\"\n    qc = QuantumCircuit(2, 2)\n    # Bell singlet state\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.x(1)\n    qc.z(1)\n\n    # Measurement directions \n    qc.ry(-theta_a, 0)\n    qc.ry(-theta_b, 1)\n    qc.measure([0, 1], [0, 1])\n\n    return qc\n",
+    "n": 2
+  },
+  {
+    "id": "G10",
+    "source": "from __future__ import annotations\n\nimport math\nfrom typing import List, Optional, Sequence, Tuple\n\ntry:\n    from qiskit import QuantumCircuit\n    from qiskit.circuit.library import UCRYGate\n    from qiskit.quantum_info import Statevector\n\n    _QISKIT_AVAILABLE = True\nexcept ImportError:  # pragma: no cover - exercised only when qiskit is absent\n    _QISKIT_AVAILABLE = False\n\n\ndef _require_qiskit():\n    if not _QISKIT_AVAILABLE:\n        raise ImportError(\n            \"qang.circuits requires Qiskit. Install it with \"\n            \"`pip install qiskit` (and, to run circuits, `pip install qiskit-aer`).\"\n        )\n\n\ndef graph_state_circuit(n_qubits: int, edges: Sequence[Tuple[int, int]]) -> \"QuantumCircuit\":\n    \"\"\"\n    Graph state for an arbitrary graph on ``n_qubits`` vertices and the\n    given ``edges`` (each a (i, j) pair of qubit indices): H on every\n    qubit, then a CZ for every edge. This is the standard graph-state\n    construction (Hein, Eisert & Briegel, 2004); ``linear_cluster_state_circuit``\n    below is the special case where the graph is a path.\n\n    Correctness is checked in tests/test_circuits.py via the stabilizer\n    condition X_i * prod_{j in neighbors(i)} Z_j |psi> = +|psi> for every\n    vertex i, rather than by comparing raw amplitudes.\n    \"\"\"\n    _require_qiskit()\n    if n_qubits < 1:\n        raise ValueError(f\"n_qubits must be >= 1, got {n_qubits}.\")\n    qc = QuantumCircuit(n_qubits, name=f\"graph_state_{n_qubits}\")\n    for q in range(n_qubits):\n        qc.h(q)\n    for (i, j) in edges:\n        if not (0 <= i < n_qubits and 0 <= j < n_qubits) or i == j:\n            raise ValueError(f\"invalid edge {(i, j)!r} for n_qubits={n_qubits}.\")\n        qc.cz(i, j)\n    return qc\n\n\ndef linear_cluster_state_circuit(n_qubits: int) -> \"QuantumCircuit\":\n    \"\"\"\n    1-D cluster state on a path graph 0-1-2-...-(n_qubits-1): the\n    canonical resource state for measurement-based quantum computing on a\n    line. Just ``graph_state_circuit`` specialized to path edges.\n    \"\"\"\n    _require_qiskit()\n    if n_qubits < 1:\n        raise ValueError(f\"n_qubits must be >= 1, got {n_qubits}.\")\n    edges = [(i, i + 1) for i in range(n_qubits - 1)]\n    qc = graph_state_circuit(n_qubits, edges)\n    qc.name = f\"linear_cluster_{n_qubits}\"\n    return qc\n",
+    "n": 4
+  },
+  {
+    "id": "G11",
+    "source": "def ghz_state_circuit_qiskit(n_qubits: int = 3):\n    \"\"\"建立 Qiskit 的 GHZ 態電路：(|0...0⟩ + |1...1⟩)/√2。\"\"\"\n    from qiskit import QuantumCircuit\n\n    qc = QuantumCircuit(n_qubits, n_qubits)\n    qc.h(0)\n    for i in range(n_qubits - 1):\n        qc.cx(i, i + 1)\n    qc.measure(range(n_qubits), range(n_qubits))\n    return qc\n",
+    "n": 3
+  },
+  {
+    "id": "G12",
+    "source": "from qiskit import QuantumCircuit\n\ndef create_bell_circuit() -> QuantumCircuit:\n    \"\"\"Create a Bell state circuit (simple example).\"\"\"\n    qc = QuantumCircuit(2, 2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.measure([0, 1], [0, 1])\n    return qc\n",
+    "n": 2
+  }
+]

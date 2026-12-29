@@ -1,0 +1,63 @@
+{
+  "angle_tests": 1089,
+  "zero": 0.0,
+  "maximal": 1.0,
+  "circuits": [
+    {
+      "width": 2,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1"
+    },
+    {
+      "width": 3,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1/2"
+    },
+    {
+      "width": 4,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1/2"
+    },
+    {
+      "width": 5,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1/2"
+    },
+    {
+      "width": 6,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1/2"
+    },
+    {
+      "width": 7,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1/2"
+    },
+    {
+      "width": 8,
+      "H05_support": [
+        0,
+        1
+      ],
+      "G07_pair_fidelity": "1/2"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# P3-01 · 23 décembre 2026
+
+Base f2c75f790fa6c352f21e52bbfe2e5ffb35812b1b. Le contrôle de format a échoué et la revue ciblée a réussi en phase II. Question prioritaire du volet many_body : quelles classes admettent une identification exacte et le choix automatique des entrées peut-il réduire le coût de la découverte par rapport à une revue informée ?
+
+Développement exclusivement. Formaliser les monômes de tout ordre et les frontières d'identifiabilité. Comparer les séparateurs à la recherche exhaustive sur petits registres. Pour les polynômes multilinéaires de degré borné, vérifier l'interpolation par différences finies, y compris les termes signés et la constante. Les sondes sont des entrées mathématiques, sans hypothèse de préparation matérielle.
+
+Exécuter un moteur figé sans accès aux correctifs, aux numéros de cas ou aux étiquettes. Entrées autorisées : largeur, ordre, fonction de référence publique et accès par requête aux sorties. Réutiliser la table historique des fils comme contrôle de développement déjà exposé. Comparer extrêmes, recherche exhaustive, revue ciblée exploitant la sémantique du circuit et recherche automatique à budget égal de huit entrées. Mesurer requêtes, décisions, faux positifs, abstentions, CPU et temps écoulé hors simulation. Distinguer une première divergence d'une preuve d'accord. Vérifier les réparations disponibles sans en attribuer l'origine au moteur. Aucun temps humain imputé.
+
+Geler avant toute évaluation externe. Les dossiers sous garde externe, y compris changements corrects et cas ambigus, devront venir d'un tiers sans exposition préalable de l'équipe de développement. Aucun cas de calibration ne peut y entrer. Pas de soumission distante, de dépense, d'accès C23 ou de nouvelle inférence payante. Consigner séparément les résultats non conclusifs.

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "C01",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "C02",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "sweep",
+        "line": 44,
+        "axis": "shots",
+        "read": true,
+        "fits": []
+      },
+      {
+        "kind": "sweep",
+        "line": 46,
+        "axis": "_",
+        "read": false,
+        "fits": []
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "C03",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "C04",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "C05",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "C06",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "C07",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "C08",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  }
+]

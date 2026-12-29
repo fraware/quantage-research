@@ -1,0 +1,123 @@
+[
+  {
+    "id": "T01",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": []
+  },
+  {
+    "id": "T02",
+    "lexical": [],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ],
+    "functional_probes": []
+  },
+  {
+    "id": "T03",
+    "lexical": [
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": []
+  },
+  {
+    "id": "T04",
+    "lexical": [
+      "coherence",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": []
+  },
+  {
+    "id": "T05",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Is a second basis used to reject the equal classical mixture?"
+    ],
+    "functional_probes": [
+      {
+        "line": 2,
+        "field": "all_zeros",
+        "matches": "first endpoint",
+        "tests": 36
+      },
+      {
+        "line": 3,
+        "field": "all_ones",
+        "matches": "last endpoint",
+        "tests": 36
+      },
+      {
+        "line": 4,
+        "field": "ghz_fidelity",
+        "matches": "endpoint mass",
+        "tests": 36
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?"
+    ],
+    "functional_probes": []
+  },
+  {
+    "id": "T07",
+    "lexical": [
+      "ghz",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [
+      "Which basis and which mask define the measured parity?",
+      "Is a second basis used to reject the equal classical mixture?"
+    ],
+    "functional_probes": []
+  },
+  {
+    "id": "T08",
+    "lexical": [
+      "counts"
+    ],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": [
+      {
+        "line": 4,
+        "field": "p_000",
+        "matches": "first endpoint",
+        "tests": 20
+      },
+      {
+        "line": 5,
+        "field": "p_111",
+        "matches": "last endpoint",
+        "tests": 20
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "lexical": [
+      "coherence",
+      "parity"
+    ],
+    "candidate_expressions": [],
+    "questions": [],
+    "functional_probes": []
+  }
+]

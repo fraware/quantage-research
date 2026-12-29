@@ -1,3 +1,67 @@
+# QuantAge — état et étape de la mesure
+
+[Phase XIX](../runs/20261229-phase-xix/summary.md). Qualification interne bloquée. Accord des lecteurs sur 58/59 cas connus, une seule contradiction établie parmi trois alertes communes. Optimalité adaptative à tout horizon dans Lean et discrimination robuste sous dérive conditionnelle. Pilote externe 0/24. Aucun QPU.
+
+[Phase XVIII](../runs/20261229-phase-xviii/summary.md). H05 retrouvé sur les sept tailles testées. Quatorze résultats de portée limitée sur 59 fichiers connus. Exposants optimaux 1 et 2/3 pour la discrimination à quatre hypothèses. Qualification indépendante et calibration physique en attente. C23 réservé.
+
+[Phase XVII](../runs/20261228-phase-xvii/summary.md). Zéro réparation prospective complète. Intervalle GHZ et garanties de déviation dans Lean. Six profils suffisent pour annuler les termes quadratiques avec contraste imposé. Les réponses conjointes historiques ne valident pas le dispositif cible. Pilote externe en attente. C23 réservé.
+
+[Phase XVI](../runs/20261228-phase-xvi/summary.md). Aucun succès primaire. Dans la cohorte exploratoire, H05 est détecté et corrigé localement avant lecture. Le registre complet est corrigé après revue. Garde indépendante et calibration physique en attente. C23 réservé.
+
+[Phase XV](../runs/20261228-phase-xv/summary.md). Aucune contradiction scientifique autonome confirmée. E09 repéré en revue, espérance idéale de zéro au lieu de quatre. Quatre réparations minimales dans la famille fixée. Deux alertes erronées au décodage de F01. Calibration de référence conditionnelle, données réelles absentes. Priorité au rattachement des assertions aux étapes, puis au pilote sous garde indépendante. C23 réservé.
+
+# QuantAge — choix du témoin et limites de calibration
+
+[Phase XIV](../runs/20261228-phase-xiv/summary.md). Huit abstentions en transfert. La revue a repéré une contradiction locale porte/commentaire. La discrimination adaptative atteint 6,70 % d’erreur sur deux essais idéaux à probabilités égales. La calibration marginale admet des observations identiques dans les classes élargies. Intervalles explicites proposés pour le risque adaptatif. Prochaine priorité, geler une analyse dépendant de l’état avant transfert sous garde externe et obtenir des garanties de calibration jointe. C23 réservé.
+
+# QuantAge — validité des observations
+
+[Phase XIII](../runs/20261227-phase-xiii/summary.md). Zéro réfutation scientifique autonome confirmée. La revue a décelé une prédiction incompatible avec le circuit et un ajustement sur un temps absent des commandes. Recouvrement nominal de référence supérieur à 0,9224 en simulation certifiée par calcul rationnel. Extension écrite du résultat adaptatif aux tailles paires. Cible prioritaire, établir une contradiction depuis la chaîne complète sur des sources sous garde externe. Ne pas attribuer les résultats de la revue au système. C23 réservé.
+
+# QuantAge — coût de lecture et préparation continue
+
+[Phase XII](../runs/20261227-phase-xii/summary.md). Une sonde conditionnelle confirmée sur onze entrées, aucune erreur historique établie. La préparation continue entre dans la borne de biais avec 208 ns de garde supplémentaire. L’adaptation déterministe conserve le coefficient minimax au premier ordre. Prochaine priorité, remonter de l’expérience exécutée à son bruit et à sa question physique sous garde indépendante. C23 réservé.
+
+# QuantAge — du circuit au pouvoir discriminant
+
+[Phase XI](../runs/20261225-phase-xi/summary.md). Z ne distingue pas la dépolarisation sur R02 sous les hypothèses étudiées. Cette découverte suit la revue. Aucun diagnostic autonome primaire confirmé. Huit sondes de phase transférées. Risque minimax exact sur populations uniformes et menus fixes. Biais filtré sous rampe inférieur à 1,367 point. Profondeur 34 atteinte. Priorité à la mémoire de préparation et aux contrats sous garde indépendante. C23 réservé.
+
+# QuantAge — identifiabilité physique
+
+[Phase X](../runs/20261225-phase-x/summary.md). Le contraste primaire ne reproduit pas une perte stable. La lecture naïve échoue. Une séquence à neuf phases borne le biais à 1,159 point dans le modèle spécifié. Deux correspondances fonctionnelles sur sept au dernier transfert. Trois diagnostics après revue. Arbres rejoués à 33. Prochaine étape sur les écarts au modèle et la garde indépendante. C23 réservé.
+
+# QuantAge — cible physique et largeur des arbres
+
+[Phase IX](../runs/20261223-phase-ix/summary.md). Rectangles et classification à six certifiés en Lean. Borne h−7 pour h≥32 et classification à sept sur papier. Le classement moyen dépend de la cohérence recherchée. Quatre abstentions sur cinq pour les extrémums. Prochaine étape sur les coupes mixtes, la mesure de phase et le transfert indépendant. C23 réservé.
+
+# QuantAge — profondeur et effet du choix de mesure
+
+[Phase VIII](../runs/20261223-phase-viii/summary.md). Perte de largeur au plus 3h. Classification à cinq prouvée en Lean et à six sur papier. Les trois conventions changent les distributions finales. Le code périodique obtient la meilleure moyenne sur douze blocs. Quatre abstentions en transfert, une piste MWIS confirmée après analyse. Garde externe en attente, C23 réservé.
+
+# QuantAge — décisions expérimentales et résidus
+
+[Phase VII](../runs/20261223-phase-vii/summary.md). Deux impulsions admissibles inversent le classement en simulation idéale. Les bornes du texte et de la formule divergent. L’arbitrage reste ouvert. Critère exact du surcoût de protection, classification de R(a,b) pour a ≤ 5 et mauvais préfixe à 30 sites. Suffisance universelle ouverte. Pilote indépendant inchangé. C23 réservé.
+
+# QuantAge — capacité et conventions de mesure
+
+[Phase VI](../runs/20261223-phase-vi/summary.md). Profondeur exacte jusqu’à 65 532 sites. L’obstruction sur résidus généraux laisse ouverte la suffisance aux seuils initiaux. Divergence spatiale et périodique reproduite sous QuTiP. Aucune décision sur la convention souhaitée. Pilote inchangé en attente de garde indépendante. C23 reste réservé.
+
+# QuantAge — profondeur adaptative et lecture du code
+
+[Phase V](../runs/20261223-phase-v/summary.md). Profondeur exacte jusqu’à 2 044 sites. Au-delà, écart d’au plus une question pour toute largeur, récurrence exacte potentiellement coûteuse. Deux callbacks Pulser reconnus. Le [pilote](../phase5/TRIAL.md) attend un dépositaire extérieur. C23 reste réservé.
+
+# QuantAge — sondes sous promesse
+
+[Phase IV et journal](../runs/20261223-phase-iv/summary.md). Le plan fixe détecte les douze erreurs en moins d’appels. L’adaptatif réduit le coût des accords. Borne de masse vérifiée dans Lean. Étendre la preuve aux exclusions de paires. Compétition externe bloquée en attente de garde indépendante. C23 reste réservé.
+
+# QuantAge — identification des observables
+
+[Phase III](../runs/20261223-phase-iii/summary.md). Minimum n pour tous les ordres dès deux sites. La découverte lit toute la référence et ne valide aucun cas correct dans la calibration interne. Garde externe et utilité humaine ouvertes.
+
+# QuantAge — 23 décembre 2026
+
+[Deux erreurs historiques reproduites](../runs/20261223-phase-ii-history/summary.md). Le contrôle de format est insuffisant. La revue ciblée détecte également les deux défauts. Utilité prospective ouverte.
+
 # QuantAge — point du 22 décembre 2026
 
 [Feuille de route v1, preuves et limites](roadmap-2027-v1.md). C19/H19 reste négatif. Les contrôles locaux de mesure avancent sur le fork. La [phase I](phase-i.md) relie le registre et les comptes natifs au modèle formel dans le profil local de diagnostic. La prochaine décision concerne le protocole indépendant de faisabilité. L'efficacité agentique reste ouverte. C23 bloqué, C28 clos, aucun essai confirmatoire autorisé.

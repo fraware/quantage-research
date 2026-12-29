@@ -1,0 +1,62 @@
+[
+  {
+    "id": "E01",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E02",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E03",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E04",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E05",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E06",
+    "experiments": [],
+    "abstention": "syntax",
+    "line": 30
+  },
+  {
+    "id": "E07",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E08",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E09",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  },
+  {
+    "id": "E10",
+    "word": null,
+    "conflicts": [],
+    "experiments": []
+  }
+]

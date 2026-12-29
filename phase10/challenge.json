@@ -1,0 +1,56 @@
+[
+  {
+    "id": "X01",
+    "source": "def ghz_fidelity(\n    self,\n    num_qubits: int | None = None,\n    shots: int = 1024,\n    execution_mode: str = \"noisy\",\n) -> BenchmarkResult:\n    n = num_qubits or self.config.num_qubits\n    sim = TransmonSimulator(self.config, execution_mode=execution_mode)\n    sim.h(0)\n    for i in range(1, n):\n        sim.cnot(0, i)\n    probs = sim.probabilities()\n\n    fidelity = float(probs[0] + probs[(1 << n) - 1])\n\n    return BenchmarkResult(\n        name=\"GHZ State Fidelity\",\n        num_qubits=n,\n        metric_name=\"fidelity\",\n        metric_value=fidelity,\n        raw_data={\n            \"P_000\": float(probs[0]),\n            \"P_111\": float(probs[(1 << n) - 1]),\n        },\n        circuit_stats=sim.circuit_stats(),\n    )\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X02",
+    "source": "def to_density_matrix(state: np.ndarray) -> np.ndarray:\n    s = np.asarray(state, dtype=complex)\n    if s.ndim == 1:\n        return np.outer(s, s.conj())\n    if s.ndim == 2 and s.shape[0] == s.shape[1]:\n        return s\n    raise ValueError(f\"Expected a statevector or square density matrix, got shape {s.shape}.\")\ndef ghz_fidelity(rho: np.ndarray) -> float:\n    rho = to_density_matrix(rho)\n    d = rho.shape[0]\n    return float(0.5 * (rho[0, 0].real + rho[d - 1, d - 1].real) + rho[0, d - 1].real)\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X03",
+    "source": "def parity(p: dict[str, float]) -> float:\n    return sum(v * (-1) ** k.count(\"1\") for k, v in p.items())\n",
+    "n": 3,
+    "target": null
+  },
+  {
+    "id": "X04",
+    "source": "def qiskit_score(self, counts_list) -> float:\n    ideal_dist = {b * self.n: 0.5 for b in [\"0\", \"1\"]}\n\n    fidelity_sum = 0.0\n\n    for counts in counts_list :\n        total_shots = sum(counts.values())\n\n        device_hist = dict()\n\n        for bitstr, count in counts.items() :\n            data_qubits = bitstr[-1:-1-self.n:-1]\n            if data_qubits not in device_hist :\n                device_hist[data_qubits] = 0\n            device_hist[data_qubits] += count\n\n        device_dist = {bitstring: count/total_shots for bitstring, count in device_hist.items()}\n\n        fidelity_sum += hellinger_fidelity(ideal_dist, device_dist)\n\n    return fidelity_sum / len(counts_list)\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X05",
+    "source": "STABILIZERS = [(\"III\", 1), (\"ZZI\", 1), (\"IZZ\", 1), (\"ZIZ\", 1), (\"XXX\", 1), (\"XYY\", -1), (\"YXY\", -1), (\"YYX\", -1)]\ndef fidelity_from_expectations(values):\n    return sum(sign * value for (_, sign), value in zip(STABILIZERS, values)) / 8\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X06",
+    "source": "def ghz_fidelity(counts: dict) -> float:\n    total = sum(int(v) for v in counts.values())\n    if total <= 0:\n        raise RuntimeError(\"No shots returned.\")\n    return (int(counts.get(\"000\", 0)) + int(counts.get(\"111\", 0))) / total\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X07",
+    "source": "def ghz_fidelity(rho: np.ndarray, params: BaseParams) -> float:\n    a = 0\n    b = sum(params.n_levels**k for k in range(params.n_qubits))\n    f = 0.5 * np.real(rho[a, a] + rho[b, b]) + abs(rho[a, b])\n    return float(np.clip(f, 0.0, 1.0))\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X08",
+    "source": "def _parity(counts, mask, shots):\n    return sum(v * (1 - 2 * ((k & mask).bit_count() & 1)) for k, v in counts.items()) / shots\n\n\ndef size_sweep(n, lrc, lrr, schedule, shots, sizes):\n    members = [n - 1] + [t for _, t in schedule]\n    rows = []\n    for k in sizes:\n        sim, _ = prepare(n, lrc, lrr, schedule, k)\n        qs = members[:k]\n        mask = sum(1 << q for q in qs)\n        patches = len({r[0] for q in qs for r in _replicas(sim, q) if r[0] >= 0})\n        seams = sum(1 for q in qs if is_seam(sim, q))\n        z = Counter(sim.measure_shots(list(range(n)), shots))\n        for q in qs:\n            sim.h(q)\n        x = Counter(sim.measure_shots(list(range(n)), shots))\n        del sim\n        pop = sum(v for key, v in z.items() if (key & mask) in (0, mask)) / shots\n        par = _parity(x, mask, shots)\n        rows.append({\"k\": k, \"simulators_spanned\": patches, \"seam_qubits\": seams,\n                     \"population\": pop, \"x_parity\": par, \"fidelity_lower_bound\": 0.5 * (pop + par)})\n    return rows\n",
+    "n": 3,
+    "target": "000"
+  },
+  {
+    "id": "X09",
+    "source": "def parity_phases(n: int, k: int = PHASES) -> list[float]:\n    return [2 * math.pi * j / (n * k) for j in range(k)]\n\n\ndef append_parity_basis(qc: Any, phi: float) -> None:\n    for q in range(qc.num_qubits):\n        qc.rz(-phi, q)\n        qc.h(q)\n\n\ndef parity(p: dict[str, float]) -> float:\n    return sum(v * (-1) ** k.count(\"1\") for k, v in p.items())\ndef ghz_fidelity(z: dict[str, float], parities: list[float], n: int, shots: int | None = None) -> dict[str, float]:\n    k = len(parities)\n    pop = z.get(\"0\" * n, 0.0) + z.get(\"1\" * n, 0.0)\n    s = sum(par * cmath.exp(-2j * math.pi * j / k) for j, par in enumerate(parities))\n    c = 2 / k * abs(s)\n    out = {\"populations\": pop, \"coherence\": c, \"fidelity\": pop / 2 + c / 2}\n    if shots:\n        arg = cmath.phase(s) if abs(s) > 0 else 0.0\n        var_c = (2 / k) ** 2 * sum((1 - par**2) / shots * math.cos(2 * math.pi * j / k + arg) ** 2\n                                   for j, par in enumerate(parities))\n        out[\"se\"] = math.sqrt(pop * (1 - pop) / shots / 4 + var_c / 4)\n    return out\n",
+    "n": 3,
+    "target": "000"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "source": "I10",
+    "line": 62,
+    "call": [
+      "build_measured_circuit",
+      "prepare_bell_circuit"
+    ],
+    "gate": 64,
+    "prefix": 1,
+    "fidelity": 1.0,
+    "at_measurement": 0.25
+  },
+  {
+    "source": "I10",
+    "line": 73,
+    "call": [
+      "build_measured_circuit",
+      "prepare_bell_circuit"
+    ],
+    "gate": 75,
+    "prefix": 2,
+    "fidelity": 1.0,
+    "at_measurement": 1.0
+  },
+  {
+    "source": "I10",
+    "line": 62,
+    "call": [
+      "sample_bell_circuit",
+      "build_measured_circuit",
+      "prepare_bell_circuit"
+    ],
+    "gate": 64,
+    "prefix": 1,
+    "fidelity": 1.0,
+    "at_measurement": 0.25
+  },
+  {
+    "source": "I10",
+    "line": 73,
+    "call": [
+      "sample_bell_circuit",
+      "build_measured_circuit",
+      "prepare_bell_circuit"
+    ],
+    "gate": 75,
+    "prefix": 2,
+    "fidelity": 1.0,
+    "at_measurement": 1.0
+  }
+]

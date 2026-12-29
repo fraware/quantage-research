@@ -1,0 +1,50 @@
+[
+  [
+    61,
+    "shots = st.sidebar.slider(\"Measurement Shots\", 512, 8192, 2048, 512)"
+  ],
+  [
+    93,
+    "ideal_counts = ideal_backend.run(ideal_qc, shots=shots).result().get_counts()"
+  ],
+  [
+    98,
+    "noisy_counts = noisy_backend.run(noisy_qc, shots=shots).result().get_counts()"
+  ],
+  [
+    101,
+    "def compute_fidelity(ideal: dict, noisy: dict, n_shots: int) -> float:"
+  ],
+  [
+    102,
+    "    \"\"\"Bhattacharyya coefficient as fidelity proxy.\"\"\""
+  ],
+  [
+    103,
+    "    all_keys = set(list(ideal.keys()) + list(noisy.keys()))"
+  ],
+  [
+    104,
+    "    ip = np.array([ideal.get(k, 0) / n_shots for k in all_keys])"
+  ],
+  [
+    105,
+    "    noisy_probs = np.array([noisy.get(k, 0) / n_shots for k in all_keys])"
+  ],
+  [
+    106,
+    "    return float(np.sum(np.sqrt(ip * noisy_probs)) ** 2)"
+  ],
+  [
+    109,
+    "fidelity = compute_fidelity(ideal_counts, noisy_counts, shots)"
+  ],
+  [
+    118,
+    "    res = nb.run(tqc, shots=1024).result().get_counts()"
+  ],
+  [
+    119,
+    "    fidelities.append(compute_fidelity(ideal_counts, res, 1024))"
+  ]
+]

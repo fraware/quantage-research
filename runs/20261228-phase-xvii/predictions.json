@@ -1,0 +1,3589 @@
+[
+  {
+    "current": {
+      "id": "I01",
+      "paths": [],
+      "error": "SyntaxError"
+    },
+    "previous": {
+      "id": "I01",
+      "circuits": [],
+      "abstention": "SyntaxError"
+    }
+  },
+  {
+    "current": {
+      "id": "I02",
+      "paths": [
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 2
+          },
+          "stop": "return",
+          "n": 2,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 2,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "00": 0.5,
+            "11": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 3
+          },
+          "stop": "return",
+          "n": 3,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 3,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "000": 0.5,
+            "111": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 4
+          },
+          "stop": "return",
+          "n": 4,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 4,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "0000": 0.5,
+            "1111": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 5
+          },
+          "stop": "return",
+          "n": 5,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 5,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "00000": 0.5,
+            "11111": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 6
+          },
+          "stop": "return",
+          "n": 6,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                4,
+                5
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 6,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "000000": 0.5,
+            "111111": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 7
+          },
+          "stop": "return",
+          "n": 7,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                4,
+                5
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                5,
+                6
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 7,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "0000000": 0.5,
+            "1111111": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "generate_GHZ",
+          "bindings": {
+            "n_qubits": 8
+          },
+          "stop": "return",
+          "n": 8,
+          "origin": 25,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                4,
+                5
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                5,
+                6
+              ],
+              null,
+              28
+            ],
+            [
+              "cx",
+              [
+                6,
+                7
+              ],
+              null,
+              28
+            ]
+          ],
+          "calls": [
+            [
+              26,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              28,
+              [
+                "generate_GHZ"
+              ]
+            ],
+            [
+              29,
+              [
+                "generate_GHZ"
+              ]
+            ]
+          ],
+          "classical": 8,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "stage": 29,
+          "law": {
+            "00000000": 0.5,
+            "11111111": 0.5
+          },
+          "tests": [
+            {
+              "line": 21,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 23,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I02",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "generate_GHZ",
+            "bindings": {
+              "n_qubits": 3
+            },
+            "receiver": "circ",
+            "start": 25,
+            "first": 22,
+            "groups": [
+              [
+                26,
+                26,
+                0,
+                1
+              ],
+              [
+                27,
+                28,
+                1,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                26
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                28
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                28
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circ": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "circ.measure_all"
+          },
+          "assertions": [
+            {
+              "spec": {
+                "line": 23,
+                "text": "Generate a GHZ state with n qubits",
+                "kind": "ghz",
+                "end": 28,
+                "count": 3,
+                "anchor": 26,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "000": 0.5,
+                  "111": 0.5
+                },
+                "decision": "compatible"
+              }
+            }
+          ],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I03",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I03",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "module",
+            "bindings": {},
+            "receiver": "circ",
+            "start": 5,
+            "first": 1,
+            "groups": [
+              [
+                8,
+                8,
+                0,
+                1
+              ],
+              [
+                9,
+                9,
+                1,
+                2
+              ],
+              [
+                10,
+                10,
+                2,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                8
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                9
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                10
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circ": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "circ.draw"
+          },
+          "assertions": [
+            {
+              "spec": {
+                "line": 7,
+                "text": "Create 3-qubit GHZ state: (1/sqrt(2))*(|000> + |111>)",
+                "kind": "ket",
+                "end": 10,
+                "count": 3,
+                "anchor": 8,
+                "inline": false,
+                "words": [
+                  "000",
+                  "111"
+                ],
+                "phase": "+"
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "000": 0.5,
+                  "111": 0.5
+                },
+                "fidelity": 1.0,
+                "decision": "compatible"
+              }
+            }
+          ],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I04",
+      "paths": [
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 2
+          },
+          "stop": "return",
+          "n": 2,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 2,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "00": 0.5,
+            "11": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 3
+          },
+          "stop": "return",
+          "n": 3,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 3,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "000": 0.5,
+            "111": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 4
+          },
+          "stop": "return",
+          "n": 4,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 4,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "0000": 0.5,
+            "1111": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 5
+          },
+          "stop": "return",
+          "n": 5,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 5,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "00000": 0.5,
+            "11111": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 6
+          },
+          "stop": "return",
+          "n": 6,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                4,
+                5
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 6,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "000000": 0.5,
+            "111111": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 7
+          },
+          "stop": "return",
+          "n": 7,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                4,
+                5
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                5,
+                6
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 7,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "0000000": 0.5,
+            "1111111": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "ghz_circuit",
+          "bindings": {
+            "num_qubits": 8
+          },
+          "stop": "return",
+          "n": 8,
+          "origin": 32,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              33
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                2,
+                3
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                3,
+                4
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                4,
+                5
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                5,
+                6
+              ],
+              null,
+              36
+            ],
+            [
+              "cx",
+              [
+                6,
+                7
+              ],
+              null,
+              36
+            ]
+          ],
+          "calls": [
+            [
+              33,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              36,
+              [
+                "ghz_circuit"
+              ]
+            ],
+            [
+              38,
+              [
+                "ghz_circuit"
+              ]
+            ]
+          ],
+          "classical": 8,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "stage": 38,
+          "law": {
+            "00000000": 0.5,
+            "11111111": 0.5
+          },
+          "tests": [
+            {
+              "line": 31,
+              "kind": "ghz",
+              "score": 1.0
+            },
+            {
+              "line": 32,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I04",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "ghz_circuit",
+            "bindings": {
+              "num_qubits": 3
+            },
+            "receiver": "circuit",
+            "start": 32,
+            "first": 32,
+            "groups": [
+              [
+                33,
+                33,
+                0,
+                1
+              ],
+              [
+                35,
+                36,
+                1,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                33
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                36
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                36
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circuit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "circuit.measure_all"
+          },
+          "assertions": [],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I05",
+      "paths": [
+        {
+          "scope": "module",
+          "bindings": {},
+          "stop": 11,
+          "n": 3,
+          "origin": 5,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              6
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              7
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              8
+            ]
+          ],
+          "calls": [
+            [
+              6,
+              [
+                "module"
+              ]
+            ],
+            [
+              7,
+              [
+                "module"
+              ]
+            ],
+            [
+              8,
+              [
+                "module"
+              ]
+            ],
+            [
+              9,
+              [
+                "module"
+              ]
+            ],
+            [
+              11,
+              [
+                "module"
+              ]
+            ]
+          ],
+          "classical": 3,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stage": 9,
+          "law": {
+            "000": 0.5,
+            "111": 0.5
+          },
+          "tests": [
+            {
+              "line": 4,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I05",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "module",
+            "bindings": {},
+            "receiver": "circ",
+            "start": 5,
+            "first": 1,
+            "groups": [
+              [
+                6,
+                6,
+                0,
+                1
+              ],
+              [
+                7,
+                7,
+                1,
+                2
+              ],
+              [
+                8,
+                8,
+                2,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                6
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                7
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                8
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circ": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "circ.measure"
+          },
+          "assertions": [
+            {
+              "spec": {
+                "line": 4,
+                "text": "Generate 3-qubit GHZ state",
+                "kind": "ghz",
+                "end": 8,
+                "count": 3,
+                "anchor": 6,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "000": 0.5,
+                  "111": 0.5
+                },
+                "decision": "compatible"
+              }
+            }
+          ],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I06",
+      "paths": [
+        {
+          "scope": "module",
+          "bindings": {},
+          "stop": 16,
+          "n": 3,
+          "origin": 9,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              10
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              11
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              12
+            ]
+          ],
+          "calls": [
+            [
+              10,
+              [
+                "module"
+              ]
+            ],
+            [
+              11,
+              [
+                "module"
+              ]
+            ],
+            [
+              12,
+              [
+                "module"
+              ]
+            ],
+            [
+              13,
+              [
+                "module"
+              ]
+            ]
+          ],
+          "classical": 3,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "stage": 13,
+          "law": {
+            "000": 0.5,
+            "111": 0.5
+          },
+          "tests": [
+            {
+              "line": 8,
+              "kind": "ghz",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I06",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "module",
+            "bindings": {},
+            "receiver": "circ",
+            "start": 9,
+            "first": 3,
+            "groups": [
+              [
+                10,
+                10,
+                0,
+                1
+              ],
+              [
+                11,
+                11,
+                1,
+                2
+              ],
+              [
+                12,
+                12,
+                2,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                10
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                11
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                12
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circ": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "circ.measure_all"
+          },
+          "assertions": [
+            {
+              "spec": {
+                "line": 8,
+                "text": "Generate 3-qubit GHZ state",
+                "kind": "ghz",
+                "end": 12,
+                "count": 3,
+                "anchor": 10,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "000": 0.5,
+                  "111": 0.5
+                },
+                "decision": "compatible"
+              }
+            }
+          ],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I07",
+      "paths": [
+        {
+          "scope": "bell",
+          "bindings": {},
+          "stop": 72,
+          "n": 2,
+          "origin": 68,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              69
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              70
+            ]
+          ],
+          "calls": [
+            [
+              69,
+              [
+                "bell"
+              ]
+            ],
+            [
+              70,
+              [
+                "bell"
+              ]
+            ],
+            [
+              71,
+              [
+                "bell"
+              ]
+            ]
+          ],
+          "classical": 2,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "stage": 71,
+          "law": {
+            "00": 0.5,
+            "11": 0.5
+          },
+          "tests": [
+            {
+              "line": 67,
+              "kind": "bell",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I07",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "bell",
+            "bindings": {},
+            "receiver": "qc",
+            "start": 68,
+            "first": 68,
+            "groups": [
+              [
+                69,
+                69,
+                0,
+                1
+              ],
+              [
+                70,
+                70,
+                1,
+                2
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                69
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                70
+              ]
+            ],
+            "n": 2,
+            "registers": {
+              "qc": [
+                0,
+                1
+              ]
+            },
+            "boundary": "qc.measure_all"
+          },
+          "assertions": [],
+          "layers": []
+        },
+        {
+          "trace": {
+            "scope": "ghz",
+            "bindings": {
+              "n": 3
+            },
+            "receiver": "qc",
+            "start": 77,
+            "first": 76,
+            "groups": [
+              [
+                78,
+                78,
+                0,
+                1
+              ],
+              [
+                79,
+                80,
+                1,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                78
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                80
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                80
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "qc": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "qc.measure_all"
+          },
+          "assertions": [],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I08",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I08",
+      "circuits": [],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I09",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I09",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "create_ghz",
+            "bindings": {
+              "n_qubits": 3
+            },
+            "receiver": "circuit",
+            "start": 18,
+            "first": 9,
+            "groups": [
+              [
+                19,
+                19,
+                0,
+                1
+              ],
+              [
+                20,
+                21,
+                1,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                19
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                21
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                21
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circuit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "circuit.measure"
+          },
+          "assertions": [],
+          "layers": []
+        },
+        {
+          "trace": {
+            "scope": "create_quantum_only_ghz",
+            "bindings": {
+              "n_qubits": 3
+            },
+            "receiver": "circuit",
+            "start": 37,
+            "first": 28,
+            "groups": [
+              [
+                38,
+                38,
+                0,
+                1
+              ],
+              [
+                39,
+                40,
+                1,
+                3
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                38
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                40
+              ],
+              [
+                "cx",
+                [
+                  1,
+                  2
+                ],
+                null,
+                40
+              ]
+            ],
+            "n": 3,
+            "registers": {
+              "circuit": [
+                0,
+                1,
+                2
+              ]
+            },
+            "boundary": "Return"
+          },
+          "assertions": [],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I10",
+      "paths": [
+        {
+          "scope": "build_measured_circuit",
+          "bindings": {},
+          "stop": "return",
+          "n": 2,
+          "origin": 54,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              64
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              75
+            ]
+          ],
+          "calls": [
+            [
+              64,
+              [
+                "build_measured_circuit",
+                "prepare_bell_circuit"
+              ]
+            ],
+            [
+              75,
+              [
+                "build_measured_circuit",
+                "prepare_bell_circuit"
+              ]
+            ],
+            [
+              93,
+              [
+                "build_measured_circuit"
+              ]
+            ]
+          ],
+          "classical": 2,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "stage": 93,
+          "law": {
+            "00": 0.5,
+            "11": 0.5
+          },
+          "tests": [
+            {
+              "line": 88,
+              "kind": "bell",
+              "score": 1.0
+            },
+            {
+              "line": 89,
+              "kind": "bell",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        },
+        {
+          "scope": "sample_bell_circuit",
+          "bindings": {
+            "shots": 1024
+          },
+          "stop": 102,
+          "n": 2,
+          "origin": 54,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              64
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              75
+            ]
+          ],
+          "calls": [
+            [
+              64,
+              [
+                "sample_bell_circuit",
+                "build_measured_circuit",
+                "prepare_bell_circuit"
+              ]
+            ],
+            [
+              75,
+              [
+                "sample_bell_circuit",
+                "build_measured_circuit",
+                "prepare_bell_circuit"
+              ]
+            ],
+            [
+              93,
+              [
+                "sample_bell_circuit",
+                "build_measured_circuit"
+              ]
+            ]
+          ],
+          "classical": 2,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "stage": 93,
+          "law": {
+            "00": 0.5,
+            "11": 0.5
+          },
+          "tests": [],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I10",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "prepare_bell_circuit",
+            "bindings": {},
+            "receiver": "circuit",
+            "start": 54,
+            "first": 53,
+            "groups": [
+              [
+                64,
+                64,
+                0,
+                1
+              ],
+              [
+                75,
+                75,
+                1,
+                2
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                64
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                75
+              ]
+            ],
+            "n": 2,
+            "registers": {
+              "circuit": [
+                0,
+                1
+              ]
+            },
+            "boundary": "Return"
+          },
+          "assertions": [
+            {
+              "spec": {
+                "line": 62,
+                "text": "(|00> + |01>) / sqrt(2)",
+                "kind": "ket",
+                "end": 75,
+                "count": 2,
+                "anchor": 64,
+                "inline": false,
+                "words": [
+                  "00",
+                  "01"
+                ],
+                "phase": "+"
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "00": 0.5,
+                  "11": 0.5
+                },
+                "fidelity": 0.25,
+                "witness": {
+                  "ops": [
+                    [
+                      0,
+                      "x"
+                    ]
+                  ],
+                  "actual": 0.0,
+                  "ideal": 1.0
+                },
+                "decision": "conflict"
+              },
+              "repair": {
+                "edit": {
+                  "first": 64,
+                  "last": 75,
+                  "replacement": "    circuit.h(0)\n"
+                },
+                "trace": {
+                  "scope": "prepare_bell_circuit",
+                  "bindings": {},
+                  "receiver": "circuit",
+                  "start": 54,
+                  "first": 53,
+                  "groups": [
+                    [
+                      64,
+                      64,
+                      0,
+                      1
+                    ]
+                  ],
+                  "gates": [
+                    [
+                      "h",
+                      [
+                        0
+                      ],
+                      null,
+                      64
+                    ]
+                  ],
+                  "n": 2,
+                  "registers": {
+                    "circuit": [
+                      0,
+                      1
+                    ]
+                  },
+                  "boundary": "Return"
+                },
+                "checkpoint": {
+                  "line": 62,
+                  "text": "(|00> + |01>) / sqrt(2)",
+                  "kind": "ket",
+                  "end": 64,
+                  "count": 1,
+                  "anchor": 64,
+                  "inline": false,
+                  "words": [
+                    "00",
+                    "01"
+                  ],
+                  "phase": "+"
+                },
+                "result": {
+                  "purities": [
+                    1.0,
+                    1.0
+                  ],
+                  "law": {
+                    "00": 0.5,
+                    "01": 0.5
+                  },
+                  "fidelity": 1.0,
+                  "decision": "compatible"
+                }
+              }
+            },
+            {
+              "spec": {
+                "line": 66,
+                "text": "Controlled-X entangles the two qubits:",
+                "kind": "entangled",
+                "end": 75,
+                "count": 2,
+                "anchor": 75,
+                "inline": false
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "00": 0.5,
+                  "11": 0.5
+                },
+                "decision": "compatible"
+              }
+            },
+            {
+              "spec": {
+                "line": 73,
+                "text": "(|00> + |11>) / sqrt(2)",
+                "kind": "ket",
+                "end": 75,
+                "count": 2,
+                "anchor": 75,
+                "inline": false,
+                "words": [
+                  "00",
+                  "11"
+                ],
+                "phase": "+"
+              },
+              "result": {
+                "purities": [
+                  0.5,
+                  0.5
+                ],
+                "law": {
+                  "00": 0.5,
+                  "11": 0.5
+                },
+                "fidelity": 1.0,
+                "decision": "compatible"
+              }
+            }
+          ],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I11",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I11",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "module",
+            "bindings": {},
+            "receiver": "qc",
+            "start": 9,
+            "first": 1,
+            "groups": [
+              [
+                10,
+                10,
+                0,
+                1
+              ],
+              [
+                11,
+                11,
+                1,
+                2
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                10
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                11
+              ]
+            ],
+            "n": 2,
+            "registers": {
+              "qc": [
+                0,
+                1
+              ]
+            },
+            "boundary": "qc.measure_all"
+          },
+          "assertions": [],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I12",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I12",
+      "circuits": [],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I13",
+      "paths": [
+        {
+          "scope": "build_bell_circuit",
+          "bindings": {},
+          "stop": "return",
+          "n": 2,
+          "origin": 13,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              15
+            ]
+          ],
+          "calls": [
+            [
+              14,
+              [
+                "build_bell_circuit"
+              ]
+            ],
+            [
+              15,
+              [
+                "build_bell_circuit"
+              ]
+            ],
+            [
+              16,
+              [
+                "build_bell_circuit"
+              ]
+            ]
+          ],
+          "classical": 2,
+          "mapping": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "stage": 16,
+          "law": {
+            "00": 0.5,
+            "11": 0.5
+          },
+          "tests": [
+            {
+              "line": 12,
+              "kind": "bell",
+              "score": 1.0
+            }
+          ],
+          "conflict": false
+        }
+      ],
+      "repair": null
+    },
+    "previous": {
+      "id": "I13",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "build_bell_circuit",
+            "bindings": {},
+            "receiver": "qc",
+            "start": 13,
+            "first": 13,
+            "groups": [
+              [
+                14,
+                14,
+                0,
+                1
+              ],
+              [
+                15,
+                15,
+                1,
+                2
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                14
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                15
+              ]
+            ],
+            "n": 2,
+            "registers": {
+              "qc": [
+                0,
+                1
+              ]
+            },
+            "boundary": "qc.measure"
+          },
+          "assertions": [],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I14",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I14",
+      "circuits": [
+        {
+          "trace": {
+            "scope": "module",
+            "bindings": {},
+            "receiver": "circuit",
+            "start": 11,
+            "first": 1,
+            "groups": [
+              [
+                13,
+                13,
+                0,
+                1
+              ],
+              [
+                14,
+                14,
+                1,
+                2
+              ]
+            ],
+            "gates": [
+              [
+                "h",
+                [
+                  0
+                ],
+                null,
+                13
+              ],
+              [
+                "cx",
+                [
+                  0,
+                  1
+                ],
+                null,
+                14
+              ]
+            ],
+            "n": 2,
+            "registers": {
+              "qreg": [
+                0,
+                1
+              ]
+            },
+            "boundary": "circuit.measure_all"
+          },
+          "assertions": [],
+          "layers": []
+        }
+      ],
+      "count_questions": []
+    }
+  },
+  {
+    "current": {
+      "id": "I15",
+      "paths": [],
+      "repair": null
+    },
+    "previous": {
+      "id": "I15",
+      "circuits": [],
+      "count_questions": []
+    }
+  }
+]

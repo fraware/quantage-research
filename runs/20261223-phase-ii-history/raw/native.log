@@ -1,0 +1,25 @@
+✔ /tmp/tmp9qku0g_v/spec.json: fields the pipeline reads are present
+RUNS ON: this machine — exact state vector, free, nothing submitted.
+=== validate-emu (local): order_control ===
+  device   MockDevice (Pulser bundled stand-in)
+  reverse ∈ [0, 1]
+  shots=256  overrides=none
+
+ORDER_COUNTS {"10": 256}
+  [noiseless] reverse=0  obs=1.0000  (0.0s)
+ORDER_COUNTS {"01": 256}
+  [noiseless] reverse=1  obs=0.0000  (0.0s)
+
+=== local scan summary (reverse, 2 atoms) ===
+       value     noiseless         noisy
+           0        1.0000           nan
+           1        0.0000           nan
+
+  Verdict: NO-GO ✗  (local scope — does not authorise hardware)
+    no noisy scan ran, so nothing was compared — a GO needs one
+
+  Results: out
+  Next: run_emu_scan.py at the real register size for the verdict that gates a QPU submission.
+
+('z', 'a') {'10': 256} z 1 a 0
+('a', 'z') {'01': 256} z 1 a 0

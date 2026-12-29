@@ -1,0 +1,11 @@
+{
+  "seed": 132712,
+  "scalar_evaluations": 69632,
+  "fourier_modes": 528,
+  "gauge_fixed_ranks": {
+    "3": 4,
+    "5": 16,
+    "7": 36
+  },
+  "last_query_menus": 144
+}

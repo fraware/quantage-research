@@ -1,0 +1,48 @@
+[
+  {
+    "id": "C01",
+    "word": null,
+    "conflicts": []
+  },
+  {
+    "id": "C02",
+    "word": null,
+    "conflicts": []
+  },
+  {
+    "id": "C03",
+    "word": "1111111111",
+    "conflicts": []
+  },
+  {
+    "id": "C04",
+    "word": null,
+    "conflicts": []
+  },
+  {
+    "id": "C05",
+    "word": null,
+    "conflicts": []
+  },
+  {
+    "id": "C06",
+    "word": null,
+    "conflicts": []
+  },
+  {
+    "id": "C07",
+    "word": null,
+    "conflicts": []
+  },
+  {
+    "id": "C08",
+    "word": null,
+    "conflicts": [
+      {
+        "line": 15,
+        "applied": "cz",
+        "comment": "cx"
+      }
+    ]
+  }
+]

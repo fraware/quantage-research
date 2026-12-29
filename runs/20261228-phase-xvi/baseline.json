@@ -1,0 +1,3482 @@
+[
+  {
+    "id": "G01",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_bell_pair_2d",
+          "args": {},
+          "start": 28,
+          "end": 30,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              29
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              30
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 11,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 17,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 21,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 26,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 27,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 27,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 29,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 30,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 35,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 38,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 47,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 49,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 54,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 58,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 70,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 71,
+            "kind": "bell",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_pair_4d",
+          "args": {},
+          "start": 36,
+          "end": 42,
+          "n": 4,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              39
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              40
+            ],
+            [
+              "cx",
+              [
+                0,
+                2
+              ],
+              null,
+              41
+            ],
+            [
+              "cx",
+              [
+                1,
+                3
+              ],
+              null,
+              42
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "conditional": true
+        },
+        "law": {
+          "0000": 0.25,
+          "0101": 0.25,
+          "1010": 0.25,
+          "1111": 0.25
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 11,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 17,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 21,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 23,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 26,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 27,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 29,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 30,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 35,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 38,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 47,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 49,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 54,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 58,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 70,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 71,
+            "kind": "bell",
+            "verdict": "review"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_pair_8d",
+          "args": {},
+          "start": 52,
+          "end": 60,
+          "n": 6,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              56
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              56
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              56
+            ],
+            [
+              "cx",
+              [
+                0,
+                3
+              ],
+              null,
+              60
+            ],
+            [
+              "cx",
+              [
+                1,
+                4
+              ],
+              null,
+              60
+            ],
+            [
+              "cx",
+              [
+                2,
+                5
+              ],
+              null,
+              60
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000000": 0.125,
+          "001001": 0.125,
+          "010010": 0.125,
+          "011011": 0.125,
+          "100100": 0.125,
+          "101101": 0.125,
+          "110110": 0.125,
+          "111111": 0.125
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 11,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 17,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 21,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 23,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 26,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 27,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 29,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 30,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 35,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 38,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 47,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 49,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 54,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 58,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 70,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 71,
+            "kind": "bell",
+            "verdict": "review"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 9,
+          "end": 18,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              15
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ]
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 8,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 8,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 11,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 14,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_bell_pair",
+          "args": {},
+          "start": 15,
+          "end": 19,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              18
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              19
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 2,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 5,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 11,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 17,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 19,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "quantum_superposition_demo",
+          "args": {},
+          "start": 64,
+          "end": 71,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              68
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "purities": [
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 10,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 12,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 12,
+            "kind": "entangled",
+            "verdict": "review"
+          },
+          {
+            "line": 20,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "entangled",
+            "verdict": "review"
+          },
+          {
+            "line": 32,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 34,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 37,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 40,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 47,
+            "kind": "entangled",
+            "verdict": "review"
+          },
+          {
+            "line": 57,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 59,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 62,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 67,
+            "kind": "ket",
+            "words": [
+              "0",
+              "1"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 67,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 85,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "quantum_interference_demo",
+          "args": {},
+          "start": 83,
+          "end": 92,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              86
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              89
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "0": 1.0
+        },
+        "purities": [
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 10,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 12,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 12,
+            "kind": "entangled",
+            "verdict": "review"
+          },
+          {
+            "line": 20,
+            "kind": "superposition",
+            "verdict": "conflict"
+          },
+          {
+            "line": 23,
+            "kind": "entangled",
+            "verdict": "review"
+          },
+          {
+            "line": 32,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 34,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 37,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 40,
+            "kind": "ghz",
+            "verdict": "review"
+          },
+          {
+            "line": 47,
+            "kind": "entangled",
+            "verdict": "review"
+          },
+          {
+            "line": 57,
+            "kind": "superposition",
+            "verdict": "conflict"
+          },
+          {
+            "line": 59,
+            "kind": "superposition",
+            "verdict": "conflict"
+          },
+          {
+            "line": 62,
+            "kind": "superposition",
+            "verdict": "conflict"
+          },
+          {
+            "line": 67,
+            "kind": "ket",
+            "words": [
+              "0",
+              "1"
+            ],
+            "phase": "+",
+            "verdict": "conflict",
+            "fidelity": 0.5,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -0.0
+            }
+          },
+          {
+            "line": 67,
+            "kind": "superposition",
+            "verdict": "conflict"
+          },
+          {
+            "line": 85,
+            "kind": "superposition",
+            "verdict": "conflict"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_state",
+          "args": {},
+          "start": 18,
+          "end": 24,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              21
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              24
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 10,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 12,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 12,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 15,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 20,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 32,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 37,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 40,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 47,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 57,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 59,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 62,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 67,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 85,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_ghz_state",
+          "args": {
+            "num_qubits": 3
+          },
+          "start": 42,
+          "end": 49,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              45
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              49
+            ],
+            [
+              "cx",
+              [
+                0,
+                2
+              ],
+              null,
+              49
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 10,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 12,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 12,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 20,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 32,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 34,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 37,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 40,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 47,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 57,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 59,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 62,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 67,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 85,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 29,
+          "end": 32,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              30
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              31
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ]
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 1,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 5,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "experiments": []
+  },
+  {
+    "id": "G07",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_bell_state",
+          "args": {
+            "num_qubits": 2
+          },
+          "start": 14,
+          "end": 18,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              15
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              17
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ]
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 12,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 13,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 14,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 42,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 43,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 44,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 61,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 61,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 66,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 68,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 69,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 71,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_superposition",
+          "args": {
+            "num_qubits": 3
+          },
+          "start": 44,
+          "end": 46,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              46
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              46
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              46
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.125,
+          "001": 0.125,
+          "010": 0.125,
+          "011": 0.125,
+          "100": 0.125,
+          "101": 0.125,
+          "110": 0.125,
+          "111": 0.125
+        },
+        "purities": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 12,
+            "kind": "bell",
+            "verdict": "conflict"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "conflict"
+          },
+          {
+            "line": 13,
+            "kind": "entangled",
+            "verdict": "conflict"
+          },
+          {
+            "line": 14,
+            "kind": "bell",
+            "verdict": "conflict"
+          },
+          {
+            "line": 42,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 43,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 44,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 61,
+            "kind": "bell",
+            "verdict": "conflict"
+          },
+          {
+            "line": 61,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 66,
+            "kind": "bell",
+            "verdict": "conflict"
+          },
+          {
+            "line": 68,
+            "kind": "bell",
+            "verdict": "conflict"
+          },
+          {
+            "line": 69,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 71,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "phi_plus",
+          "args": {},
+          "start": 11,
+          "end": 13,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              13
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 1,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 18,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "x"
+                ],
+                [
+                  1,
+                  "x"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          },
+          {
+            "line": 27,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "+",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          },
+          {
+            "line": 36,
+            "kind": "ket",
+            "words": [
+              "10",
+              "01"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          },
+          {
+            "line": 36,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 42,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "phi_minus",
+          "args": {},
+          "start": 19,
+          "end": 22,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              20
+            ],
+            [
+              "z",
+              [
+                0
+              ],
+              null,
+              21
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              22
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 1,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 18,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "-",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 27,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "+",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          },
+          {
+            "line": 36,
+            "kind": "ket",
+            "words": [
+              "10",
+              "01"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          },
+          {
+            "line": 36,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 42,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "psi_plus",
+          "args": {},
+          "start": 28,
+          "end": 31,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              29
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              30
+            ],
+            [
+              "x",
+              [
+                1
+              ],
+              null,
+              31
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "01": 0.5,
+          "10": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 1,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 18,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": -1.0,
+              "ideal": 1.0
+            }
+          },
+          {
+            "line": 27,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 36,
+            "kind": "ket",
+            "words": [
+              "10",
+              "01"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "x"
+                ],
+                [
+                  1,
+                  "x"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          },
+          {
+            "line": 36,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 42,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "x"
+                ],
+                [
+                  1,
+                  "x"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": -1.0
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "psi_minus",
+          "args": {},
+          "start": 47,
+          "end": 51,
+          "n": 2,
+          "gates": [
+            [
+              "x",
+              [
+                0
+              ],
+              null,
+              48
+            ],
+            [
+              "x",
+              [
+                1
+              ],
+              null,
+              49
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              50
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              51
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "01": 0.5,
+          "10": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 1,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 18,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "-",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ],
+                [
+                  1,
+                  "z"
+                ]
+              ],
+              "actual": -1.0,
+              "ideal": 1.0
+            }
+          },
+          {
+            "line": 27,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "+",
+            "verdict": "conflict",
+            "fidelity": 0.0,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "x"
+                ],
+                [
+                  1,
+                  "x"
+                ]
+              ],
+              "actual": -1.0,
+              "ideal": 1.0
+            }
+          },
+          {
+            "line": 36,
+            "kind": "ket",
+            "words": [
+              "10",
+              "01"
+            ],
+            "phase": "-",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 36,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 42,
+            "kind": "ket",
+            "words": [
+              "01",
+              "10"
+            ],
+            "phase": "-",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G09",
+    "experiments": []
+  },
+  {
+    "id": "G10",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "ghz",
+          "args": {
+            "n": 3
+          },
+          "start": 15,
+          "end": 18,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              16
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              18
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              18
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 2,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 4,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 6,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 14,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 25,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 27,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 31,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 35,
+            "kind": "ghz",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G11",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "bell",
+          "args": {},
+          "start": 20,
+          "end": 23,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              21
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              22
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ]
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 9,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 27,
+            "kind": "ghz",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "ghz",
+          "args": {
+            "n": 3
+          },
+          "start": 28,
+          "end": 31,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              29
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              31
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              31
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 9,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 27,
+            "kind": "ghz",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G12",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "ghz",
+          "args": {
+            "n": 3
+          },
+          "start": 13,
+          "end": 16,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              16
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              16
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 11,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 12,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 13,
+            "kind": "ghz",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "deutsch_jozsa",
+          "args": {
+            "n": 3,
+            "tipo": "balanceado"
+          },
+          "start": 45,
+          "end": 51,
+          "n": 4,
+          "gates": [
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              46
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              47
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              47
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              47
+            ],
+            [
+              "h",
+              [
+                3
+              ],
+              null,
+              47
+            ],
+            [
+              "cx",
+              [
+                0,
+                3
+              ],
+              null,
+              49
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                3
+              ],
+              null,
+              50
+            ],
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              51
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "conditional": true
+        },
+        "law": {
+          "0001": 1.0
+        },
+        "purities": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 11,
+            "kind": "ghz",
+            "verdict": "conflict"
+          },
+          {
+            "line": 12,
+            "kind": "ghz",
+            "verdict": "conflict"
+          },
+          {
+            "line": 13,
+            "kind": "ghz",
+            "verdict": "conflict"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "somador_completo",
+          "args": {},
+          "start": 61,
+          "end": 65,
+          "n": 4,
+          "gates": [
+            [
+              "ccx",
+              [
+                0,
+                1,
+                3
+              ],
+              null,
+              62
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              63
+            ],
+            [
+              "ccx",
+              [
+                1,
+                2,
+                3
+              ],
+              null,
+              64
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              65
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "conditional": true
+        },
+        "law": {
+          "0000": 1.0
+        },
+        "purities": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 11,
+            "kind": "ghz",
+            "verdict": "conflict"
+          },
+          {
+            "line": 12,
+            "kind": "ghz",
+            "verdict": "conflict"
+          },
+          {
+            "line": 13,
+            "kind": "ghz",
+            "verdict": "conflict"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G13",
+    "experiments": []
+  },
+  {
+    "id": "G14",
+    "experiments": []
+  },
+  {
+    "id": "G15",
+    "experiments": []
+  },
+  {
+    "id": "G16",
+    "experiments": []
+  },
+  {
+    "id": "G17",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "collapse_two_states",
+          "args": {},
+          "start": 46,
+          "end": 50,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              49
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              50
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 48,
+            "kind": "bell",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "collapse_four_states",
+          "args": {},
+          "start": 84,
+          "end": 88,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              87
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              88
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.25,
+          "01": 0.25,
+          "10": 0.25,
+          "11": 0.25
+        },
+        "purities": [
+          1.0,
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 48,
+            "kind": "bell",
+            "verdict": "conflict"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G18",
+    "experiments": []
+  },
+  {
+    "id": "G19",
+    "experiments": []
+  },
+  {
+    "id": "G20",
+    "experiments": []
+  },
+  {
+    "id": "G21",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "main",
+          "args": {},
+          "start": 17,
+          "end": 20,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              18
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              19
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              20
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 16,
+            "kind": "ket",
+            "words": [
+              "000",
+              "111"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 16,
+            "kind": "ghz",
+            "verdict": "compatible"
+          },
+          {
+            "line": 32,
+            "kind": "ket",
+            "words": [
+              "000",
+              "111"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G22",
+    "experiments": []
+  },
+  {
+    "id": "G23",
+    "experiments": []
+  },
+  {
+    "id": "G24",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_bell_pair",
+          "args": {},
+          "start": 13,
+          "end": 15,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              15
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 2,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 3,
+            "kind": "ket",
+            "words": [
+              "00",
+              "11"
+            ],
+            "phase": "+",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 9,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 11,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 25,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 26,
+            "kind": "bell",
+            "verdict": "compatible"
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_circuit_for_teleport",
+          "args": {},
+          "start": 25,
+          "end": 28,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              27
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "110": 0.5
+        },
+        "purities": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 2,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 3,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 9,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 11,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 13,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 19,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 23,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 25,
+            "kind": "bell",
+            "verdict": "review"
+          },
+          {
+            "line": 26,
+            "kind": "bell",
+            "verdict": "review"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G25",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_quantum_circuit",
+          "args": {},
+          "start": 13,
+          "end": 15,
+          "n": 1,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ]
+          ],
+          "read": [
+            0
+          ]
+        },
+        "law": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "purities": [
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 4,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 14,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G26",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "prepare_bell_state",
+          "args": {},
+          "start": 63,
+          "end": 65,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              64
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              65
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 61,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 62,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 62,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G27",
+    "experiments": []
+  },
+  {
+    "id": "G28",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_entangled_pair",
+          "args": {},
+          "start": 10,
+          "end": 12,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              11
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              12
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 8,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 9,
+            "kind": "bell",
+            "verdict": "compatible"
+          },
+          {
+            "line": 9,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 12,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 22,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 23,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 24,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 30,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 31,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G29",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "create_entangled_pair",
+          "args": {},
+          "start": 12,
+          "end": 14,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              13
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              14
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ],
+          "conditional": true
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 10,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 11,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 14,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 43,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 44,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 47,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G30",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "quantum_entanglement",
+          "args": {
+            "qubits": 2,
+            "classical_bits": 2
+          },
+          "start": 36,
+          "end": 46,
+          "n": 2,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              39
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              43
+            ]
+          ],
+          "read": [
+            0,
+            1
+          ]
+        },
+        "law": {
+          "00": 0.5,
+          "11": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 4,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 5,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 6,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 14,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 16,
+            "kind": "entangled",
+            "verdict": "compatible"
+          },
+          {
+            "line": 38,
+            "kind": "superposition",
+            "verdict": "compatible"
+          },
+          {
+            "line": 58,
+            "kind": "entangled",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "caps": {
+    "calls": 64,
+    "cpu_ms": 120000,
+    "human_ms": 1800000
+  },
+  "files": {
+    "phase3/custody.py": "3ca1255b8ec9e464cc72e49b4d4937599431b7167fea1007b69199c4bda9eb03",
+    "phase4/adaptive.py": "ad41658dc939b130df519db1fe595db667e89d7ad6a3b78fcda84aab8c1997e3",
+    "phase4/competition.py": "90e3c6da507e8874660ccdb0acf1acb7d9c4066b1515712b7429d302a5ff38de",
+    "phase5/TRIAL.md": "f60f947eb2d4be54ff45de8d3f577808c688f02e5e5a5e7803802bcf574d7c42",
+    "phase5/review.py": "4bd5f89919acc611b8cd9b56caa1195d92f17b3bef915cf0ba75635bb40b8cce",
+    "phase5/structure.py": "2970f5d6cb1ca69cdfbeea2dc421c6fa8428c5834a6b34a1742b487bbcabd4e8",
+    "qualification/native_order.py": "2f090abb0a2043b1541142b80bced003ebf8c860805a0f6fcf6a078cd81858dc",
+    "quantage/rydberg_contract.py": "4e134b34b2a4c233e24169df3bb60f97ff0295281fac127824b258d6b99c048c",
+    "runs/20261223-phase-iii/pairs.json": "bd4f52af87b48f92b25989533552923e7ea453bbe55496981b4d16cd6faa648e"
+  },
+  "protocol": "cce5c50bd1881042dc005cf7b5b29588254c74427b1ad297d0a866f6ce414407"
+}

@@ -1,0 +1,12 @@
+{
+  "widths": 7,
+  "common_law": {
+    "000": 0.5,
+    "111": 0.5
+  },
+  "transformed": {
+    "010": 1.0
+  },
+  "repair": "    q = QuantumCircuit(n,n)\n    q.h(0)\n",
+  "unsupported": "abstain"
+}

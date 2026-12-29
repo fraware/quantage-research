@@ -1,0 +1,9 @@
+# P9-01 · 23 décembre 2026
+
+Base 9236c5ed4bbed19c4e7e496ac396feb0bf67e08f. Axe many_body. La préférence observée dans la phase VIII survit-elle aux changements de géométrie et aux imperfections de contrôle et de lecture ? Développement public, simulateurs seuls, sans C23, frais, contact ni QPU.
+
+Huit sites espacés de 5 µm. Trois géométries avec ordre alternant les couleurs du damier, périmètre 3 × 3, rectangle 4 × 2, carré 3 × 3 privé d'un coin. Trois conditions fixées, idéale, erreurs de lecture indépendantes 0→1 de 1 % et 1→0 de 5 %, puis même lecture avec amplitude effectivement réduite de 4 % à toutes les évaluations. Ce sont des tests de sensibilité hypothétiques. La condition de lecture ne modifie pas la dynamique. 
+
+Huit blocs de graines 9100 à 9107 partagés entre toutes les cellules, mêmes 30 propositions initiales et mêmes pools que la méthode de phase VIII avec nouveaux tirages. 120 appels de mille tirs par recherche. Trois objectifs de covariance et un contrôle uniforme commun dont on garde les trois gagnants. Après gel, vérifier chaque sélection sur le simulateur natif idéal ou avec amplitude réduite selon la condition, sans erreurs de lecture lors du calcul de l'état. Critère principal, masse exacte des deux damiers en base de calcul. Critères secondaires, fidélité à leur superposition de phase relative nulle et proportion moyenne de liaisons de plus courte distance en défaut. Rapporter tous les cas, contrastes appariés par graine et interaction avec la géométrie. Aucune conclusion de supériorité générale sur huit blocs.
+
+Chercher une réserve constante pour les arbres et formaliser les rectangles et le cas à six. Distinguer une borne sur la largeur, l'égalité universelle et les hypothèses externes. Développer une représentation commune des équations et du code avec tests hors domaine. Les sources de développement ne constituent pas une évaluation indépendante.

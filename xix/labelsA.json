@@ -1,0 +1,238 @@
+{
+  "10": [
+    "pass",
+    "ghz_circuit spreads H0 down a complete nearest-neighbor CX chain."
+  ],
+  "11": [
+    "pass",
+    "create_entangled_pair prepares Phi+ with H0 and CX01."
+  ],
+  "12": [
+    "pass",
+    "Optional Z and X select the four Bell states up to global phase. GHZ uses CX fanout."
+  ],
+  "13": [
+    "pass",
+    "Dimensions 2, 4 and 8 use one, two or three parallel Bell pairs, maximal across the party split."
+  ],
+  "14": [
+    "none",
+    "Reverse entanglement labels a feature-map connectivity layer without asserting an output state."
+  ],
+  "15": [
+    "none",
+    "Circular CX entanglement describes ansatz connectivity only."
+  ],
+  "16": [
+    "none",
+    "Global folding transforms an arbitrary circuit."
+  ],
+  "17": [
+    "pass",
+    "Center-out CX propagation prepares GHZ. The optional final H layer explicitly implements X readout."
+  ],
+  "18": [
+    "pass",
+    "H0 and CX01 create the pair. Later single-qubit data operations preserve entanglement."
+  ],
+  "19": [
+    "pass",
+    "Comment specifies equal positive amplitudes at 0 and 7. H0, CX01, CX12 give exactly these."
+  ],
+  "20": [
+    "none",
+    "Game bookkeeping and a conditional move on existing tiles give no explicit preparation claim in comments."
+  ],
+  "21": [
+    "fail",
+    "num_qubits=2 gives two plus states. CX leaves them unchanged and H1 returns the target to zero, a product."
+  ],
+  "22": [
+    "pass",
+    "H and CX make Phi+, then local Z, X or X followed by Z select the other Bell states."
+  ],
+  "23": [
+    "pass",
+    "H0 then CX01 makes Phi+, and the multiwire version fans out to every target for GHZ."
+  ],
+  "24": [
+    "fail",
+    "build_angle_encoding_map with n_qubits=2 and x=[0,0] has identity rotations and CX leaves |++> separable despite the stated neighbor entanglement."
+  ],
+  "25": [
+    "none",
+    "Folded Ry and CX ansatz has no state assertion."
+  ],
+  "26": [
+    "none",
+    "Bell appears only in the circuit name, outside comments, docstrings and function names."
+  ],
+  "27": [
+    "pass",
+    "build_bell_circuit performs H0 and CX01 before both measurements."
+  ],
+  "28": [
+    "none",
+    "Entanglement appears only in an input prompt."
+  ],
+  "29": [
+    "pass",
+    "H0 makes a superposition and CX01 correlates the branches to form Phi+."
+  ],
+  "30": [
+    "unclear",
+    "Bare prose prevents parsing the module, although the isolated GHZ snippet has the correct three gates."
+  ],
+  "31": [
+    "fail",
+    "create_bell_state(num_qubits=3) prepares GHZ3 by CX fanout. No two-wire marginal is a Bell pair."
+  ],
+  "32": [
+    "none",
+    "UCCSD excitation approximations make no stated entanglement guarantee."
+  ],
+  "33": [
+    "pass",
+    "H0 and CX01 then CX12 give the specified three-wire GHZ state."
+  ],
+  "34": [
+    "pass",
+    "prepare_bell_circuit produces the stated Phi+ through H0 and CX01."
+  ],
+  "35": [
+    "pass",
+    "Lab 6.4 ghz(m) chains CX after H0 before measurement and noise processing."
+  ],
+  "36": [
+    "none",
+    "Drag simulation initializes amplitudes without such a claim."
+  ],
+  "37": [
+    "none",
+    "Input-unitary and normalization utilities make no preparation claim."
+  ],
+  "38": [
+    "pass",
+    "Input flips select phase and parity before H0 and CX01, covering all four Bell states."
+  ],
+  "39": [
+    "pass",
+    "H1 and CX12 prepare the claimed resource pair before the separate teleportation steps consume it."
+  ],
+  "40": [
+    "none",
+    "CX example tests computational-basis controls only."
+  ],
+  "41": [
+    "pass",
+    "H0 and the CX ladder generate the stated common-outcome entangled superposition."
+  ],
+  "42": [
+    "pass",
+    "The explicitly identified first preparation is H0 and CX01 for Phi+. Subsequent CHSH rotations choose measurement bases."
+  ],
+  "43": [
+    "pass",
+    "ghz(n) uses H0 then adjacent CX gates, matching the stated two-branch superposition."
+  ],
+  "44": [
+    "none",
+    "Pauli measurement and off-diagonal overlap tests make no preparation claim."
+  ],
+  "45": [
+    "pass",
+    "Both GHZ builders use complete ascending CX chains after H0."
+  ],
+  "46": [
+    "none",
+    "Two-qubit gate counting and global folding utilities only."
+  ],
+  "47": [
+    "none",
+    "Bell and GHZ appear only in branch-selection strings, outside the specified claim locations."
+  ],
+  "48": [
+    "pass",
+    "The named PennyLane bell_state_circuit and corresponding Qiskit example both use H0 then CNOT01 for Phi+."
+  ],
+  "49": [
+    "pass",
+    "H0, CX01 and CX12 create GHZ3 before measurement."
+  ],
+  "50": [
+    "pass",
+    "The environment-check docstring claims Bell, and H0 with CX01 makes Phi+."
+  ],
+  "51": [
+    "pass",
+    "bell uses H0 with CX01 and ghz extends that pair by an ascending CX ladder."
+  ],
+  "52": [
+    "none",
+    "Explicit target is W, outside the specified Bell, GHZ or explicit entanglement wording."
+  ],
+  "53": [
+    "none",
+    "Entanglement is a ZZFeatureMap connectivity keyword in a simulator comparison."
+  ],
+  "54": [
+    "none",
+    "Payoff amplitude encoding makes no entanglement assertion."
+  ],
+  "55": [
+    "unclear",
+    "External prophet circuit initialization is unspecified, so pairwise CX operations cannot establish the claimed final entanglement by inspection."
+  ],
+  "56": [
+    "none",
+    "Diagnostic graphics and feature encoding contain no state claim."
+  ],
+  "57": [
+    "pass",
+    "All four Bell routines choose the correct signs and parities using local X or Z with H and CX."
+  ],
+  "58": [
+    "pass",
+    "apply_hadamard on the designated control followed by CX makes Phi+ on the selected pair."
+  ],
+  "00": [
+    "pass",
+    "generate_GHZ uses H0 and successive neighboring CX gates to extend GHZ across all wires."
+  ],
+  "01": [
+    "none",
+    "Single-qubit Hadamard superposition only."
+  ],
+  "02": [
+    "pass",
+    "prepare_bell_state applies H0 then CX01, yielding Phi+."
+  ],
+  "03": [
+    "pass",
+    "ghz uses H0 and an ascending CX chain for both measurement settings."
+  ],
+  "04": [
+    "none",
+    "Quint parses integer and qubit literals without asserting entanglement."
+  ],
+  "05": [
+    "none",
+    "Repeated CX and Ry noise-folding circuit makes no preparation claim."
+  ],
+  "06": [
+    "pass",
+    "The CHSH resource uses H on Alice then CX to Bob for Phi+."
+  ],
+  "07": [
+    "pass",
+    "collapse_two_states generates Phi+ with H0 and CX01."
+  ],
+  "08": [
+    "none",
+    "Eigenvalue estimation with inverse QFT makes no such assertion."
+  ],
+  "09": [
+    "none",
+    "Bloch, histogram and X-measurement helpers only."
+  ]
+}

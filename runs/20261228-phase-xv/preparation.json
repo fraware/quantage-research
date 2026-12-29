@@ -1,0 +1,211 @@
+[
+  {
+    "id": "E01",
+    "experiments": []
+  },
+  {
+    "id": "E02",
+    "experiments": []
+  },
+  {
+    "id": "E03",
+    "experiments": []
+  },
+  {
+    "id": "E04",
+    "experiments": []
+  },
+  {
+    "id": "E05",
+    "experiments": []
+  },
+  {
+    "id": "E06",
+    "experiments": [],
+    "abstention": "syntax"
+  },
+  {
+    "id": "E07",
+    "experiments": []
+  },
+  {
+    "id": "E08",
+    "experiments": []
+  },
+  {
+    "id": "E09",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 20,
+          "end": 28,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              22
+            ],
+            [
+              "p",
+              [
+                1
+              ],
+              1.5707963267948966,
+              24
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              26
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              28
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "010": 0.5
+        },
+        "purities": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "claims": [
+          {
+            "line": 18,
+            "kind": "ket",
+            "words": [
+              "000",
+              "111"
+            ],
+            "phase": "+i",
+            "verdict": "conflict",
+            "fidelity": 0.25,
+            "witness": {
+              "ops": [
+                [
+                  0,
+                  "z"
+                ]
+              ],
+              "actual": 1.0,
+              "ideal": 0.0
+            }
+          },
+          {
+            "line": 22,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "E10",
+    "experiments": [
+      {
+        "trace": {
+          "scope": "module",
+          "args": {},
+          "start": 5,
+          "end": 9,
+          "n": 3,
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              6
+            ],
+            [
+              "p",
+              [
+                0
+              ],
+              1.5707963267948966,
+              7
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              8
+            ],
+            [
+              "cx",
+              [
+                0,
+                2
+              ],
+              null,
+              9
+            ]
+          ],
+          "read": [
+            0,
+            1,
+            2
+          ],
+          "conditional": true
+        },
+        "law": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "purities": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "claims": [
+          {
+            "line": 4,
+            "kind": "ket",
+            "words": [
+              "000",
+              "111"
+            ],
+            "phase": "+i",
+            "verdict": "compatible",
+            "fidelity": 1.0
+          },
+          {
+            "line": 6,
+            "kind": "superposition",
+            "verdict": "compatible"
+          }
+        ]
+      }
+    ]
+  }
+]

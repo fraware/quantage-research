@@ -1,0 +1,3405 @@
+[
+  {
+    "id": "G01",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_bell_pair_2d",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 28,
+          "first": 27,
+          "groups": [
+            [
+              29,
+              29,
+              0,
+              1
+            ],
+            [
+              30,
+              30,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              29
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              30
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 27,
+              "text": "Create standard 2D Bell state |\u03a6+\u27e9 = (|00\u27e9 + |11\u27e9)/\u221a2",
+              "kind": "ket",
+              "end": 30,
+              "count": 2,
+              "anchor": 29,
+              "inline": false,
+              "words": [
+                "00",
+                "11"
+              ],
+              "phase": "+"
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 29,
+              "text": "Put first qubit in superposition",
+              "kind": "superposition",
+              "end": 29,
+              "count": 1,
+              "anchor": 29,
+              "inline": true
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0
+              ],
+              "law": {
+                "00": 0.5,
+                "01": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 30,
+              "text": "Create entanglement",
+              "kind": "entangled",
+              "end": 30,
+              "count": 2,
+              "anchor": 30,
+              "inline": true
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_pair_4d",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 36,
+          "first": 35,
+          "groups": [
+            [
+              39,
+              39,
+              0,
+              1
+            ],
+            [
+              40,
+              40,
+              1,
+              2
+            ],
+            [
+              41,
+              41,
+              2,
+              3
+            ],
+            [
+              42,
+              42,
+              3,
+              4
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              39
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              40
+            ],
+            [
+              "cx",
+              [
+                0,
+                2
+              ],
+              null,
+              41
+            ],
+            [
+              "cx",
+              [
+                1,
+                3
+              ],
+              null,
+              42
+            ]
+          ],
+          "n": 4,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 38,
+              "text": "Create 4D entangled state",
+              "kind": "entangled",
+              "end": 42,
+              "count": 4,
+              "anchor": 39,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "law": {
+                "0000": 0.25,
+                "0101": 0.25,
+                "1010": 0.25,
+                "1111": 0.25
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_pair_8d",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 52,
+          "first": 48,
+          "groups": [
+            [
+              55,
+              56,
+              0,
+              3
+            ],
+            [
+              59,
+              60,
+              3,
+              6
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              56
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              56
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              56
+            ],
+            [
+              "cx",
+              [
+                0,
+                3
+              ],
+              null,
+              60
+            ],
+            [
+              "cx",
+              [
+                1,
+                4
+              ],
+              null,
+              60
+            ],
+            [
+              "cx",
+              [
+                2,
+                5
+              ],
+              null,
+              60
+            ]
+          ],
+          "n": 6,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 54,
+              "text": "Initialize Alice's qubits in equal superposition",
+              "kind": "superposition",
+              "end": 56,
+              "count": 3,
+              "anchor": 55,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000000": 0.125,
+                "000001": 0.125,
+                "000010": 0.125,
+                "000011": 0.125,
+                "000100": 0.125,
+                "000101": 0.125,
+                "000110": 0.125,
+                "000111": 0.125
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 58,
+              "text": "Create maximal entanglement between Alice and Bob",
+              "kind": "entangled",
+              "end": 60,
+              "count": 6,
+              "anchor": 59,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "law": {
+                "000000": 0.125,
+                "001001": 0.125,
+                "010010": 0.125,
+                "011011": 0.125,
+                "100100": 0.125,
+                "101101": 0.125,
+                "110110": 0.125,
+                "111111": 0.125
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "module",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 9,
+          "first": 1,
+          "groups": [
+            [
+              12,
+              12,
+              0,
+              1
+            ],
+            [
+              15,
+              15,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              15
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 8,
+              "text": "Create a Bell State circuit (quantum entanglement)",
+              "kind": "bell",
+              "end": 15,
+              "count": 2,
+              "anchor": 12,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 8,
+              "text": "Create a Bell State circuit (quantum entanglement)",
+              "kind": "entangled",
+              "end": 15,
+              "count": 2,
+              "anchor": 12,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 11,
+              "text": "Create superposition on qubit 0",
+              "kind": "superposition",
+              "end": 12,
+              "count": 1,
+              "anchor": 12,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0
+              ],
+              "law": {
+                "00": 0.5,
+                "01": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 14,
+              "text": "Create entanglement between qubit 0 and qubit 1",
+              "kind": "entangled",
+              "end": 15,
+              "count": 2,
+              "anchor": 15,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_bell_pair",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 15,
+          "first": 12,
+          "groups": [
+            [
+              18,
+              18,
+              0,
+              1
+            ],
+            [
+              19,
+              19,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              18
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              19
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 13,
+              "text": "Returns a QuantumCircuit with a Bell pair prepared.",
+              "kind": "bell",
+              "end": 19,
+              "count": 2,
+              "anchor": 18,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 17,
+              "text": "Create entanglement",
+              "kind": "entangled",
+              "end": 19,
+              "count": 2,
+              "anchor": 18,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 19,
+              "text": "CNOT to entangle with Bob",
+              "kind": "entangled",
+              "end": 19,
+              "count": 2,
+              "anchor": 19,
+              "inline": true
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_bell_state",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 18,
+          "first": 11,
+          "groups": [
+            [
+              21,
+              21,
+              0,
+              1
+            ],
+            [
+              24,
+              24,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              21
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              24
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure_all"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 12,
+              "text": "Creates a Bell state (maximally entangled two-qubit state).",
+              "kind": "bell",
+              "end": 24,
+              "count": 2,
+              "anchor": 21,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 12,
+              "text": "Creates a Bell state (maximally entangled two-qubit state).",
+              "kind": "entangled",
+              "end": 24,
+              "count": 2,
+              "anchor": 21,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 15,
+              "text": "QuantumCircuit: Circuit that creates |\u03a6+\u27e9 = (|00\u27e9 + |11\u27e9)/\u221a2",
+              "kind": "ket",
+              "end": 24,
+              "count": 2,
+              "anchor": 21,
+              "inline": false,
+              "words": [
+                "00",
+                "11"
+              ],
+              "phase": "+"
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 20,
+              "text": "Apply Hadamard gate to first qubit (creates superposition)",
+              "kind": "superposition",
+              "end": 21,
+              "count": 1,
+              "anchor": 21,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0
+              ],
+              "law": {
+                "00": 0.5,
+                "01": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 23,
+              "text": "Apply CNOT gate (creates entanglement)",
+              "kind": "entangled",
+              "end": 24,
+              "count": 2,
+              "anchor": 24,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_ghz_state",
+          "bindings": {
+            "num_qubits": 3
+          },
+          "receiver": "qc",
+          "start": 42,
+          "first": 33,
+          "groups": [
+            [
+              45,
+              45,
+              0,
+              1
+            ],
+            [
+              48,
+              49,
+              1,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              45
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              49
+            ],
+            [
+              "cx",
+              [
+                0,
+                2
+              ],
+              null,
+              49
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "qc.measure_all"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 37,
+              "text": "num_qubits (int): Number of qubits in the GHZ state",
+              "kind": "ghz",
+              "end": 49,
+              "count": 3,
+              "anchor": 45,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "law": {
+                "000": 0.5,
+                "111": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 40,
+              "text": "QuantumCircuit: Circuit that creates |GHZ\u27e9 = (|00...0\u27e9 + |11...1\u27e9)/\u221a2",
+              "kind": "ghz",
+              "end": 49,
+              "count": 3,
+              "anchor": 45,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "law": {
+                "000": 0.5,
+                "111": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 47,
+              "text": "Apply CNOT gates to create entanglement",
+              "kind": "entangled",
+              "end": 49,
+              "count": 3,
+              "anchor": 48,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "law": {
+                "000": 0.5,
+                "111": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "quantum_superposition_demo",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 64,
+          "first": 58,
+          "groups": [
+            [
+              68,
+              68,
+              0,
+              1
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              68
+            ]
+          ],
+          "n": 1,
+          "registers": {
+            "qc": [
+              0
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 59,
+              "text": "Demonstrates quantum superposition with a single qubit.",
+              "kind": "superposition",
+              "end": 68,
+              "count": 1,
+              "anchor": 68,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0
+              ],
+              "law": {
+                "0": 0.5,
+                "1": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 62,
+              "text": "QuantumCircuit: Circuit showing superposition",
+              "kind": "superposition",
+              "end": 68,
+              "count": 1,
+              "anchor": 68,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0
+              ],
+              "law": {
+                "0": 0.5,
+                "1": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 67,
+              "text": "Apply Hadamard gate to create superposition |+\u27e9 = (|0\u27e9 + |1\u27e9)/\u221a2",
+              "kind": "ket",
+              "end": 68,
+              "count": 1,
+              "anchor": 68,
+              "inline": false,
+              "words": [
+                "0",
+                "1"
+              ],
+              "phase": "+"
+            },
+            "result": {
+              "purities": [
+                1.0
+              ],
+              "law": {
+                "0": 0.5,
+                "1": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "quantum_interference_demo",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 83,
+          "first": 77,
+          "groups": [
+            [
+              86,
+              86,
+              0,
+              1
+            ],
+            [
+              89,
+              89,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              86
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              89
+            ]
+          ],
+          "n": 1,
+          "registers": {
+            "qc": [
+              0
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 85,
+              "text": "Create superposition",
+              "kind": "superposition",
+              "end": 86,
+              "count": 1,
+              "anchor": 86,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0
+              ],
+              "law": {
+                "0": 0.5,
+                "1": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "module",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 29,
+          "first": 9,
+          "groups": [
+            [
+              30,
+              30,
+              0,
+              1
+            ],
+            [
+              31,
+              31,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              30
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              31
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure_all"
+        },
+        "assertions": []
+      },
+      {
+        "trace": {
+          "scope": "module",
+          "bindings": {},
+          "receiver": "qc_2",
+          "start": 42,
+          "first": 9,
+          "groups": [
+            [
+              43,
+              43,
+              0,
+              1
+            ],
+            [
+              44,
+              44,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              43
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              44
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc_2": [
+              0,
+              1
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "circuits": []
+  },
+  {
+    "id": "G07",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_bell_state",
+          "bindings": {
+            "num_qubits": 2
+          },
+          "receiver": "qc",
+          "start": 14,
+          "first": 13,
+          "groups": [
+            [
+              15,
+              15,
+              0,
+              1
+            ],
+            [
+              16,
+              17,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              15
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              17
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 13,
+              "text": "Create a Bell state (entangled state).",
+              "kind": "bell",
+              "end": 17,
+              "count": 2,
+              "anchor": 15,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 13,
+              "text": "Create a Bell state (entangled state).",
+              "kind": "entangled",
+              "end": 17,
+              "count": 2,
+              "anchor": 15,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_superposition",
+          "bindings": {
+            "num_qubits": 3
+          },
+          "receiver": "qc",
+          "start": 44,
+          "first": 43,
+          "groups": [
+            [
+              45,
+              46,
+              0,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              46
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              46
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              46
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 43,
+              "text": "Create equal superposition of all basis states.",
+              "kind": "superposition",
+              "end": 46,
+              "count": 3,
+              "anchor": 45,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "law": {
+                "000": 0.125,
+                "001": 0.125,
+                "010": 0.125,
+                "011": 0.125,
+                "100": 0.125,
+                "101": 0.125,
+                "110": 0.125,
+                "111": 0.125
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "phi_plus",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 11,
+          "first": 11,
+          "groups": [
+            [
+              12,
+              12,
+              0,
+              1
+            ],
+            [
+              13,
+              13,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              12
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              13
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": []
+      },
+      {
+        "trace": {
+          "scope": "phi_minus",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 19,
+          "first": 18,
+          "groups": [
+            [
+              20,
+              20,
+              0,
+              1
+            ],
+            [
+              21,
+              21,
+              1,
+              2
+            ],
+            [
+              22,
+              22,
+              2,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              20
+            ],
+            [
+              "z",
+              [
+                0
+              ],
+              null,
+              21
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              22
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 18,
+              "text": "Construct |Phi-> = (|00> - |11>) / sqrt(2).",
+              "kind": "ket",
+              "end": 22,
+              "count": 3,
+              "anchor": 20,
+              "inline": false,
+              "words": [
+                "00",
+                "11"
+              ],
+              "phase": "-"
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "psi_plus",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 28,
+          "first": 27,
+          "groups": [
+            [
+              29,
+              29,
+              0,
+              1
+            ],
+            [
+              30,
+              30,
+              1,
+              2
+            ],
+            [
+              31,
+              31,
+              2,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              29
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              30
+            ],
+            [
+              "x",
+              [
+                1
+              ],
+              null,
+              31
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 27,
+              "text": "Construct |Psi+> = (|01> + |10>) / sqrt(2).",
+              "kind": "ket",
+              "end": 31,
+              "count": 3,
+              "anchor": 29,
+              "inline": false,
+              "words": [
+                "01",
+                "10"
+              ],
+              "phase": "+"
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "01": 0.5,
+                "10": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "psi_minus",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 47,
+          "first": 36,
+          "groups": [
+            [
+              48,
+              48,
+              0,
+              1
+            ],
+            [
+              49,
+              49,
+              1,
+              2
+            ],
+            [
+              50,
+              50,
+              2,
+              3
+            ],
+            [
+              51,
+              51,
+              3,
+              4
+            ]
+          ],
+          "gates": [
+            [
+              "x",
+              [
+                0
+              ],
+              null,
+              48
+            ],
+            [
+              "x",
+              [
+                1
+              ],
+              null,
+              49
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              50
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              51
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 42,
+              "text": "1/\\sqrt{2} (|01> - |10>).",
+              "kind": "ket",
+              "end": 51,
+              "count": 4,
+              "anchor": 48,
+              "inline": false,
+              "words": [
+                "01",
+                "10"
+              ],
+              "phase": "-"
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "01": 0.5,
+                "10": 0.5
+              },
+              "fidelity": 1.0,
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G09",
+    "circuits": []
+  },
+  {
+    "id": "G10",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "ghz",
+          "bindings": {
+            "n": 3
+          },
+          "receiver": "qc",
+          "start": 15,
+          "first": 15,
+          "groups": [
+            [
+              16,
+              16,
+              0,
+              1
+            ],
+            [
+              17,
+              18,
+              1,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              16
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              18
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              18
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G11",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "bell",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 20,
+          "first": 20,
+          "groups": [
+            [
+              21,
+              21,
+              0,
+              1
+            ],
+            [
+              22,
+              22,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              21
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              22
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure_all"
+        },
+        "assertions": []
+      },
+      {
+        "trace": {
+          "scope": "ghz",
+          "bindings": {
+            "n": 3
+          },
+          "receiver": "qc",
+          "start": 28,
+          "first": 28,
+          "groups": [
+            [
+              29,
+              29,
+              0,
+              1
+            ],
+            [
+              30,
+              31,
+              1,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              29
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              31
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              31
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "qc.measure_all"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G12",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "ghz",
+          "bindings": {
+            "n": 3
+          },
+          "receiver": "qc",
+          "start": 13,
+          "first": 12,
+          "groups": [
+            [
+              14,
+              14,
+              0,
+              1
+            ],
+            [
+              15,
+              16,
+              1,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              16
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              16
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 12,
+              "text": "Estado GHZ: (|0...0> + |1...1>)/sqrt(2).",
+              "kind": "ghz",
+              "end": 16,
+              "count": 3,
+              "anchor": 14,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "law": {
+                "000": 0.5,
+                "111": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "deutsch_jozsa",
+          "bindings": {
+            "n": 3,
+            "tipo": "balanceado"
+          },
+          "receiver": "qc",
+          "start": 45,
+          "first": 39,
+          "groups": [
+            [
+              46,
+              46,
+              0,
+              1
+            ],
+            [
+              47,
+              47,
+              1,
+              5
+            ],
+            [
+              48,
+              49,
+              5,
+              6
+            ],
+            [
+              50,
+              50,
+              6,
+              10
+            ],
+            [
+              51,
+              51,
+              10,
+              11
+            ]
+          ],
+          "gates": [
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              46
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              47
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              47
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              47
+            ],
+            [
+              "h",
+              [
+                3
+              ],
+              null,
+              47
+            ],
+            [
+              "cx",
+              [
+                0,
+                3
+              ],
+              null,
+              49
+            ],
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                2
+              ],
+              null,
+              50
+            ],
+            [
+              "h",
+              [
+                3
+              ],
+              null,
+              50
+            ],
+            [
+              "x",
+              [
+                3
+              ],
+              null,
+              51
+            ]
+          ],
+          "n": 4,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": []
+      },
+      {
+        "trace": {
+          "scope": "somador_completo",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 61,
+          "first": 56,
+          "groups": [
+            [
+              62,
+              62,
+              0,
+              1
+            ],
+            [
+              63,
+              63,
+              1,
+              2
+            ],
+            [
+              64,
+              64,
+              2,
+              3
+            ],
+            [
+              65,
+              65,
+              3,
+              4
+            ]
+          ],
+          "gates": [
+            [
+              "ccx",
+              [
+                0,
+                1,
+                3
+              ],
+              null,
+              62
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              63
+            ],
+            [
+              "ccx",
+              [
+                1,
+                2,
+                3
+              ],
+              null,
+              64
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              65
+            ]
+          ],
+          "n": 4,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G13",
+    "circuits": []
+  },
+  {
+    "id": "G14",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "build",
+          "bindings": {
+            "n_qubits": 3
+          },
+          "receiver": "qc",
+          "start": 15,
+          "first": 15,
+          "groups": [
+            [
+              19,
+              19,
+              0,
+              1
+            ]
+          ],
+          "gates": [
+            [
+              "x",
+              [
+                0
+              ],
+              null,
+              19
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G15",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "module",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 14,
+          "first": 1,
+          "groups": [
+            [
+              15,
+              15,
+              0,
+              1
+            ],
+            [
+              16,
+              16,
+              1,
+              6
+            ],
+            [
+              17,
+              17,
+              6,
+              11
+            ]
+          ],
+          "gates": [
+            [
+              "x",
+              [
+                0
+              ],
+              null,
+              15
+            ],
+            [
+              "ry",
+              [
+                1
+              ],
+              0.9553166181245093,
+              10
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              10
+            ],
+            [
+              "ry",
+              [
+                1
+              ],
+              -0.9553166181245093,
+              10
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              10
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              11
+            ],
+            [
+              "ry",
+              [
+                2
+              ],
+              0.7853981633974483,
+              10
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              10
+            ],
+            [
+              "ry",
+              [
+                2
+              ],
+              -0.7853981633974483,
+              10
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              10
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              11
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G16",
+    "circuits": []
+  },
+  {
+    "id": "G17",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "collapse_two_states",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 46,
+          "first": 44,
+          "groups": [
+            [
+              49,
+              49,
+              0,
+              1
+            ],
+            [
+              50,
+              50,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              49
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              50
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "q": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 48,
+              "text": "create a Bell state",
+              "kind": "bell",
+              "end": 50,
+              "count": 2,
+              "anchor": 49,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "collapse_four_states",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 84,
+          "first": 82,
+          "groups": [
+            [
+              87,
+              87,
+              0,
+              1
+            ],
+            [
+              88,
+              88,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              87
+            ],
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              88
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "q": [
+              0,
+              1
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G18",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "chsh_circuit",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 21,
+          "first": 21,
+          "groups": [
+            [
+              22,
+              22,
+              0,
+              1
+            ],
+            [
+              23,
+              23,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              22
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              23
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "unresolved"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 20,
+              "text": "generate bell state first",
+              "kind": "bell",
+              "end": 23,
+              "count": 2,
+              "anchor": 22,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G19",
+    "circuits": []
+  },
+  {
+    "id": "G20",
+    "circuits": []
+  },
+  {
+    "id": "G21",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "main",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 17,
+          "first": 13,
+          "groups": [
+            [
+              18,
+              18,
+              0,
+              1
+            ],
+            [
+              19,
+              19,
+              1,
+              2
+            ],
+            [
+              20,
+              20,
+              2,
+              3
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              18
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              19
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              20
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "print"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G22",
+    "circuits": []
+  },
+  {
+    "id": "G23",
+    "circuits": []
+  },
+  {
+    "id": "G24",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_bell_pair",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 13,
+          "first": 10,
+          "groups": [
+            [
+              14,
+              14,
+              0,
+              1
+            ],
+            [
+              15,
+              15,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              15
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "qc": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 11,
+              "text": "Standard Bell pair circuit on qubits 0 and 1.",
+              "kind": "bell",
+              "end": 15,
+              "count": 2,
+              "anchor": 14,
+              "inline": false,
+              "pair": [
+                0,
+                1
+              ]
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      },
+      {
+        "trace": {
+          "scope": "create_bell_circuit_for_teleport",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 25,
+          "first": 20,
+          "groups": [
+            [
+              27,
+              27,
+              0,
+              1
+            ],
+            [
+              28,
+              28,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                1
+              ],
+              null,
+              27
+            ],
+            [
+              "cx",
+              [
+                1,
+                2
+              ],
+              null,
+              28
+            ]
+          ],
+          "n": 3,
+          "registers": {
+            "qc": [
+              0,
+              1,
+              2
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "id": "G25",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_quantum_circuit",
+          "bindings": {},
+          "receiver": "qc",
+          "start": 13,
+          "first": 13,
+          "groups": [
+            [
+              14,
+              14,
+              0,
+              1
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              14
+            ]
+          ],
+          "n": 1,
+          "registers": {
+            "qc": [
+              0
+            ]
+          },
+          "boundary": "qc.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 14,
+              "text": "Apply Hadamard gate for superposition",
+              "kind": "superposition",
+              "end": 14,
+              "count": 1,
+              "anchor": 14,
+              "inline": true
+            },
+            "result": {
+              "purities": [
+                1.0
+              ],
+              "law": {
+                "0": 0.5,
+                "1": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G26",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "prepare_bell_state",
+          "bindings": {},
+          "receiver": "circuit",
+          "start": 63,
+          "first": 62,
+          "groups": [
+            [
+              64,
+              64,
+              0,
+              1
+            ],
+            [
+              65,
+              65,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              64
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              65
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "circuit": [
+              0,
+              1
+            ]
+          },
+          "boundary": "circuit.measure_all"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 62,
+              "text": "Prepare a Bell state (entangled state).",
+              "kind": "bell",
+              "end": 65,
+              "count": 2,
+              "anchor": 64,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 62,
+              "text": "Prepare a Bell state (entangled state).",
+              "kind": "entangled",
+              "end": 65,
+              "count": 2,
+              "anchor": 64,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G27",
+    "circuits": []
+  },
+  {
+    "id": "G28",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_entangled_pair",
+          "bindings": {},
+          "receiver": "circuit",
+          "start": 10,
+          "first": 9,
+          "groups": [
+            [
+              11,
+              11,
+              0,
+              1
+            ],
+            [
+              12,
+              12,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              11
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              12
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "circuit": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 9,
+              "text": "Create an entangled pair of qubits using a Bell state.",
+              "kind": "bell",
+              "end": 12,
+              "count": 2,
+              "anchor": 11,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 9,
+              "text": "Create an entangled pair of qubits using a Bell state.",
+              "kind": "entangled",
+              "end": 12,
+              "count": 2,
+              "anchor": 11,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 12,
+              "text": "Apply CNOT gate to create entanglement",
+              "kind": "entangled",
+              "end": 12,
+              "count": 2,
+              "anchor": 12,
+              "inline": true
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G29",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "create_entangled_pair",
+          "bindings": {},
+          "receiver": "circuit",
+          "start": 12,
+          "first": 11,
+          "groups": [
+            [
+              13,
+              13,
+              0,
+              1
+            ],
+            [
+              14,
+              14,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              13
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              14
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "circuit": [
+              0,
+              1
+            ]
+          },
+          "boundary": "Return"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 11,
+              "text": "Create a quantum circuit that generates an entangled pair of qubits.",
+              "kind": "entangled",
+              "end": 14,
+              "count": 2,
+              "anchor": 13,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          },
+          {
+            "spec": {
+              "line": 14,
+              "text": "Apply CNOT gate to create entanglement",
+              "kind": "entangled",
+              "end": 14,
+              "count": 2,
+              "anchor": 14,
+              "inline": true
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G30",
+    "circuits": [
+      {
+        "trace": {
+          "scope": "quantum_entanglement",
+          "bindings": {
+            "qubits": 2
+          },
+          "receiver": "circuit",
+          "start": 36,
+          "first": 15,
+          "groups": [
+            [
+              39,
+              39,
+              0,
+              1
+            ],
+            [
+              41,
+              43,
+              1,
+              2
+            ]
+          ],
+          "gates": [
+            [
+              "h",
+              [
+                0
+              ],
+              null,
+              39
+            ],
+            [
+              "cx",
+              [
+                0,
+                1
+              ],
+              null,
+              43
+            ]
+          ],
+          "n": 2,
+          "registers": {
+            "circuit": [
+              0,
+              1
+            ]
+          },
+          "boundary": "circuit.measure"
+        },
+        "assertions": [
+          {
+            "spec": {
+              "line": 38,
+              "text": "Adding a H gate on qubit 0 (now q0 in superposition)",
+              "kind": "superposition",
+              "end": 43,
+              "count": 2,
+              "anchor": 39,
+              "inline": false
+            },
+            "result": {
+              "purities": [
+                0.5,
+                0.5
+              ],
+              "law": {
+                "00": 0.5,
+                "11": 0.5
+              },
+              "decision": "compatible"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

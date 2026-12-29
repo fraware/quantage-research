@@ -1,0 +1,116 @@
+{
+  "flags_by_truth_and_costs": {
+    "discovery": {
+      "ambiguous": 1,
+      "calls": 86,
+      "correct": 0,
+      "cpu_ns": 4118137,
+      "equal": 0,
+      "inconclusive": 9,
+      "incorrect": 2,
+      "reference_calls": 1312,
+      "wall_ns": 4115905
+    },
+    "endpoints": {
+      "ambiguous": 1,
+      "calls": 23,
+      "correct": 0,
+      "cpu_ns": 72949,
+      "equal": 0,
+      "inconclusive": 10,
+      "incorrect": 1,
+      "reference_calls": 23,
+      "wall_ns": 73899
+    },
+    "exhaustive": {
+      "ambiguous": 1,
+      "calls": 89,
+      "correct": 0,
+      "cpu_ns": 92417,
+      "equal": 0,
+      "inconclusive": 10,
+      "incorrect": 1,
+      "reference_calls": 89,
+      "wall_ns": 91405
+    },
+    "sparse": {
+      "ambiguous": 1,
+      "calls": 89,
+      "correct": 0,
+      "cpu_ns": 241829,
+      "equal": 0,
+      "inconclusive": 11,
+      "incorrect": 0,
+      "reference_calls": 89,
+      "wall_ns": 240778
+    }
+  },
+  "pair_bounds": {
+    "2": [
+      2,
+      2,
+      "optimal",
+      0
+    ],
+    "3": [
+      3,
+      3,
+      "optimal",
+      0
+    ],
+    "4": [
+      4,
+      4,
+      "optimal",
+      0
+    ],
+    "5": [
+      5,
+      5,
+      "optimal",
+      4
+    ],
+    "6": [
+      6,
+      6,
+      "optimal",
+      3566
+    ],
+    "7": [
+      6,
+      7,
+      "limit",
+      100000
+    ],
+    "8": [
+      6,
+      8,
+      "limit",
+      100000
+    ],
+    "9": [
+      6,
+      9,
+      "limit",
+      100000
+    ],
+    "10": [
+      7,
+      9,
+      "limit",
+      100000
+    ],
+    "11": [
+      7,
+      9,
+      "limit",
+      100000
+    ],
+    "12": [
+      7,
+      9,
+      "limit",
+      100000
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "status": "complete",
+  "question": "Le système distingue-t-il une erreur de préparation d’une mesure insensible ou d’un changement d’étape ?",
+  "next_action": "Lier les assertions à une étape et à un registre, puis organiser le pilote sous garde indépendante. Obtenir les données de calibration et de dérive. C23 réservé."
+}

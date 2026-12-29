@@ -1,0 +1,5 @@
+{
+  "status": "complete",
+  "question": "Une lecture distingue-t-elle le bruit étudié et quelle est la marge après préparation continue ?",
+  "next_action": "Tester des modèles de bruit extraits des appels réels sous garde indépendante. Établir la pertinence des états préparés et les limites dissipatives. C23 réservé."
+}

@@ -1,0 +1,12 @@
+{
+  "scale": 1000000000000,
+  "reference": [
+    874276435301,
+    874276435616
+  ],
+  "read_error_upper": 26502213944,
+  "prefix_error_upper": 17212,
+  "suffix_error_upper": 6186139321,
+  "bias_upper": 32688370475,
+  "nominal_zero_lower": 841588064826
+}

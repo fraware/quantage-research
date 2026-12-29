@@ -1,0 +1,11 @@
+{
+  "capacity_vectors": 1364,
+  "signed_allocations": 1118480,
+  "compatible_targets": 47650,
+  "supports": 20480,
+  "singleton_supports": 6188,
+  "physical": {
+    "histograms_with_multiplicity": 255,
+    "two_site_matrices": 20415
+  }
+}

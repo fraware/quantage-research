@@ -1,0 +1,243 @@
+[
+  {
+    "menu": [
+      "XXX",
+      "XXZ",
+      "XZX",
+      "XZZ",
+      "ZXX",
+      "ZXZ",
+      "ZZX",
+      "ZZZ"
+    ],
+    "prior": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "replace": "0",
+    "flip": "0",
+    "h": 4,
+    "nominal": "63/1024",
+    "first": "XZZ",
+    "fixed": "27/256",
+    "schedule": [
+      "XXX",
+      "XXX",
+      "XZZ",
+      "XZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "1253590781/17179869184",
+    "advantage_certified": true,
+    "consistency_threshold": "1/4"
+  },
+  {
+    "menu": [
+      "XXX",
+      "XZZ"
+    ],
+    "prior": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "replace": "0",
+    "flip": "0",
+    "h": 4,
+    "nominal": "63/1024",
+    "first": "XZZ",
+    "fixed": "27/256",
+    "schedule": [
+      "XXX",
+      "XXX",
+      "XZZ",
+      "XZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "1253590781/17179869184",
+    "advantage_certified": true,
+    "consistency_threshold": "1/4"
+  },
+  {
+    "menu": [
+      "XXX",
+      "XXZ",
+      "XZX",
+      "XZZ",
+      "ZXX",
+      "ZXZ",
+      "ZZX",
+      "ZZZ"
+    ],
+    "prior": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "replace": "0",
+    "flip": "0",
+    "h": 4,
+    "nominal": "79/2048",
+    "first": "XZZ",
+    "fixed": "31/512",
+    "schedule": [
+      "XXX",
+      "XXX",
+      "XZZ",
+      "XZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "876816765/17179869184",
+    "advantage_certified": true,
+    "consistency_threshold": "1/4"
+  },
+  {
+    "menu": [
+      "XXX",
+      "XXZ",
+      "XZX",
+      "XZZ",
+      "ZXX",
+      "ZXZ",
+      "ZZX",
+      "ZZZ"
+    ],
+    "prior": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "replace": "1/10",
+    "flip": "1/20",
+    "h": 4,
+    "nominal": "812781629/6400000000",
+    "first": "XZZ",
+    "fixed": "508256017/3200000000",
+    "schedule": [
+      "XXX",
+      "XZZ",
+      "XZZ",
+      "XZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "1873319849354683/13421772800000000",
+    "advantage_certified": true,
+    "consistency_threshold": "81/400"
+  },
+  {
+    "menu": [
+      "XXX",
+      "XZZ"
+    ],
+    "prior": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "replace": "1/10",
+    "flip": "1/20",
+    "h": 4,
+    "nominal": "832103567/6400000000",
+    "first": "XZZ",
+    "fixed": "508256017/3200000000",
+    "schedule": [
+      "XXX",
+      "XZZ",
+      "XZZ",
+      "XZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "1913333173887259/13421772800000000",
+    "advantage_certified": true,
+    "consistency_threshold": "81/400"
+  },
+  {
+    "menu": [
+      "XXX",
+      "ZZZ"
+    ],
+    "prior": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "replace": "1/10",
+    "flip": "1/20",
+    "h": 4,
+    "nominal": "28395505009/204800000000",
+    "first": "ZZZ",
+    "fixed": "4118215349/25600000000",
+    "schedule": [
+      "XXX",
+      "ZZZ",
+      "ZZZ",
+      "ZZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "2018408116324249/13421772800000000",
+    "advantage_certified": true,
+    "consistency_threshold": "81/400"
+  },
+  {
+    "menu": [
+      "ZZZ"
+    ],
+    "prior": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "replace": "1/10",
+    "flip": "1/20",
+    "h": 4,
+    "nominal": "8982976639/51200000000",
+    "first": "ZZZ",
+    "fixed": "8982976639/51200000000",
+    "schedule": [
+      "ZZZ",
+      "ZZZ",
+      "ZZZ",
+      "ZZZ"
+    ],
+    "radius": "1/256",
+    "worst_for_selected": "2493955636482141/13421772800000000",
+    "advantage_certified": false,
+    "consistency_threshold": "0"
+  },
+  {
+    "menu": [
+      "XXX",
+      "XZZ"
+    ],
+    "prior": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "replace": "0",
+    "flip": "0",
+    "h": 4,
+    "nominal": "63/1024",
+    "first": "XZZ",
+    "fixed": "27/256",
+    "schedule": [
+      "XXX",
+      "XXX",
+      "XZZ",
+      "XZZ"
+    ],
+    "radius": "1/16",
+    "worst_for_selected": "61421/262144",
+    "advantage_certified": false,
+    "consistency_threshold": "1/4"
+  }
+]

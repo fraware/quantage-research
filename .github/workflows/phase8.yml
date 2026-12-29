@@ -1,0 +1,78 @@
+name: Phase VIII certificates
+on:
+  pull_request:
+    paths: ["formal/**", "phase8/**", "phase7/**", "phase6/**", "runs/20261223-phase-viii/**", ".github/workflows/phase8.yml", "lean-toolchain"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Check constructive witnesses
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP"
+          for file in Protected Growing Five Residual Counting Geometry Rows Hook Clique; do
+            lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
+            if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
+          done
+          grep -F "'QuantAge.HookProof.five' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/Hook.txt"
+          grep -F "'QuantAge.Clique.completion' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/Clique.txt"
+          grep -F "'QuantAge.Protected.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/Protected.txt"
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pasqal-io/Pulser
+          ref: 03458f54d67d189f8f06217510838ad9c171d981
+          path: after
+          sparse-checkout: tutorials
+          persist-credentials: false
+      - run: |
+          (cd runs/20261223-phase-viii && sha256sum -c SHA256SUMS)
+          mkdir evidence
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          python -m phase8.audit > evidence/archive-audit.json
+          python -m phase8.native after evidence
+          python -m phase8.audit --path evidence > evidence/native-audit.json
+          python -m phase8.blind after > evidence/blind.json
+          diff runs/20261223-phase-viii/blind.json evidence/blind.json
+          python -m phase8.mwis after > evidence/mwis.json
+          diff runs/20261223-phase-viii/mwis.json evidence/mwis.json
+          python -m phase8.mwis after --native | tee evidence/mwis-native.json
+          python -m unittest discover -s phase8
+          python -m phase8.growth
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: matched-winners
+          path: evidence/
+          retention-days: 30

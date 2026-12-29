@@ -1,0 +1,252 @@
+name: Phase XI verification
+on:
+  pull_request:
+    paths: ["xix/**", "runs/20261229-phase-xix/**", "core/**", "runs/20261229-phase-xviii/**", "phase17/**", "runs/20261228-phase-xvii/**", "phase16/**", "runs/20261228-phase-xvi/**", "phase15/**", "runs/20261228-phase-xv/**", "phase14/**", "runs/20261228-phase-xiv/**", "phase13/**", "runs/20261227-phase-xiii/**", "phase12/**", "runs/20261227-phase-xii/**", "formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONHASHSEED: "4"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m xix.generate | diff formal/AllCopies.lean -
+          python -m pip install pulser==1.9.0 qutip==5.3.1
+          python -m pip freeze > evidence/packages.txt
+          sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
+          sha256sum -c runs/20261227-phase-xii/*.sha256
+          sha256sum -c runs/20261229-phase-xviii/freeze.sha256
+          sha256sum -c runs/20261229-phase-xix/freeze.sha256
+          for m in review audit pairs robust physical; do
+            python -m xix.$m > evidence/$m-19.json
+            diff xix/$m.json evidence/$m-19.json
+          done
+          python -m xix.parity | diff xix/parity.txt -
+          python -m xix.verify
+          python -m xix.compression
+          python -m xix.limit > evidence/limit-19.json
+          python -m phase15.custody selftest
+          python -m core.qualify --records > evidence/records18.jsonl
+          diff runs/20261229-phase-xviii/records.jsonl evidence/records18.jsonl
+          python -m core.qualify --patch | diff runs/20261229-phase-xviii/H05.patch -
+          python -m core.independent > evidence/independent-18.json
+          for module in interval cost qualify calibration experiment decision horizons fixed checks; do
+            python -m core.$module > evidence/$module-18.json
+            diff core/$module.json evidence/$module-18.json
+          done
+          sha256sum -c runs/20261228-phase-xvii/freeze.sha256
+          d=runs/20261228-phase-xvii
+          sha256sum -c $d/fold.freeze $d/retained.sha256
+          grep -h "  runs/" $d/{results,fold}.sha256 | sha256sum -c -
+          for module in oracle regression robust audit stages profiles transfer histogram preflight; do
+            python -m phase17.$module > evidence/$module-17.json
+            diff phase17/$module.json evidence/$module-17.json
+          done
+          d=runs/20261228-phase-xvi
+          sha256sum -c $d/freeze.sha256 $d/h.freeze
+          grep -h "  runs/" $d/{results,h}.sha256 | sha256sum -c -
+          for m in check flow witness gate; do
+            OPENBLAS_NUM_THREADS=1 python -m phase16.$m > evidence/$m.json
+            diff phase16/$m.json evidence/$m.json
+          done
+          python -m phase16.controls --native > evidence/controls16.json
+          python -m phase16.bridge > evidence/bridge16.json
+          diff phase16/bridge.json evidence/bridge16.json
+          python -m phase16.binomial > evidence/binomial16.json
+          diff phase16/binomial.json evidence/binomial16.json
+          python -m phase16.certificate > evidence/certificate16.json
+          diff phase16/certificate.json evidence/certificate16.json
+          bash phase15/replay.sh evidence/phase15
+          mkdir evidence/phase14
+          d=runs/20261228-phase-xiv
+          sha256sum -c "$d"/*.sha256
+          python -m phase14.discover phase13/examples.json > evidence/phase14/development.json
+          python -m phase14.discover phase14/examples.json > evidence/phase14/predictions.json
+          python -m phase13.extract phase14/examples.json > evidence/phase14/baseline.json
+          python -m phase13.questions phase14/examples.json > evidence/phase14/questions.json
+          for name in development predictions baseline questions; do
+            diff "$d/$name.json" "evidence/phase14/$name.json"
+          done
+          python -m phase14.feedback > evidence/phase14/feedback.json
+          python -m phase14.post > evidence/phase14/post.json
+          diff phase14/post.json evidence/phase14/post.json
+          python -m phase14.check > evidence/phase14/check14.json
+          diff phase14/check.json evidence/phase14/check14.json
+          python -m phase14.proof > evidence/phase14/proof.json
+          diff phase14/proof.json evidence/phase14/proof.json
+          python -m phase14.physical > evidence/phase14/physical.json
+          diff phase14/physical.json evidence/phase14/physical.json
+          python -m phase14.physical --native > evidence/phase14/layout14.json
+          python -m phase14.physical --surrogate > evidence/phase14/surrogate.json
+          diff phase14/layout.json evidence/phase14/layout14.json
+          python -m phase14.compare evidence/phase14
+          python -m phase12.verify > evidence/verification.json
+          diff runs/20261227-phase-xii/verification.json evidence/verification.json
+          python -m phase12.adaptive_check > evidence/adaptive_check.json
+          python -m phase12.memory > evidence/memory.json
+          diff phase12/memory.json evidence/memory.json
+          python -m phase12.memory --probe > evidence/probe.json
+          sha256sum -c runs/20261227-phase-xiii/*.sha256
+          python -m phase13.extract phase13/examples.json > evidence/predicted13.json
+          diff runs/20261227-phase-xiii/predictions.json evidence/predicted13.json
+          python -m phase13.questions phase13/examples.json > evidence/refit.json
+          diff runs/20261227-phase-xiii/refit.json evidence/refit.json
+          python -m phase13.questions phase13/second.json > evidence/second.json
+          diff runs/20261227-phase-xiii/second.json evidence/second.json
+          python -m phase13.audit > evidence/audit.json
+          python -m phase13.contrast > evidence/contrast.json
+          python -m phase13.theory > evidence/theory.json
+          diff phase13/theory.json evidence/theory.json
+          python -m phase13.prep_witness > evidence/prep_witness.json
+          diff phase13/prep_witness.json evidence/prep_witness.json
+          python -m phase13.native > evidence/optimized.json
+          python -m phase13.prep_cert --workers 3 > evidence/prep_cert.json
+          diff phase13/prep_cert.json evidence/prep_cert.json
+          python -m phase12.memory --native > evidence/concatenated.json
+          python -m phase11.reason phase11/blind.json > evidence/predictions.json
+          diff runs/20261225-phase-xi/predictions.json evidence/predictions.json
+          python -m phase11.transfer phase11/fresh.json > evidence/fresh_predictions.json
+          diff runs/20261225-phase-xi/fresh_predictions.json evidence/fresh_predictions.json
+          python -m phase11.circuits phase11/gates.json > evidence/gate_predictions.json
+          diff runs/20261225-phase-xi/gate_predictions.json evidence/gate_predictions.json
+          python -m phase11.dense phase11/gates.json evidence/gate_predictions.json > evidence/gate_dense.json
+          python -m phase11.extension > evidence/extension.json
+          diff runs/20261225-phase-xi/extension.json evidence/extension.json
+          python -m phase11.complex_id > evidence/complex.json
+          python -m unittest discover -s phase11
+          python -m phase11.filter_native > evidence/filter_native.json
+          python -m phase11.filter_native --repair > evidence/filter_repair.json
+          python -m phase11.filter_certificate --workers 3 --rows "$RUNNER_TEMP/rows.json" > evidence/filter_certificate.json
+          python -m phase11.adversary "$RUNNER_TEMP/rows.json" evidence/filter_certificate.json > evidence/adversary.json
+          diff runs/20261225-phase-xi/filter_certificate.json evidence/filter_certificate.json
+          diff runs/20261225-phase-xi/adversary.json evidence/adversary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-xi
+          path: evidence/
+          retention-days: 30
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP"
+          python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
+          for file in FixedCount FixedRisk FixedBayes AllCopies Reduction Decision Histogram Profiles Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+            lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
+            if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
+          done
+  noise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir noise
+          python -m pip install qiskit==2.2.3 qiskit-aer==0.17.2
+          python -m pip freeze > noise/environment.txt
+          python -m phase13.aer > noise/aer.json
+          python -m core.native > noise/native18.json
+          python -m phase17.native > noise/native17.json
+          python -m phase16.native > noise/native16.json
+          python -m phase15.native > noise/native15.json
+          python -m phase14.native > noise/qpe.json
+          diff phase14/qpe.json noise/qpe.json
+          python -m phase12.native
+          python -m phase11.noise --native > noise/noise.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r02
+          path: noise/
+          retention-days: 30
+  ramp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONHASHSEED: "4"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir evidence
+          python scripts/check.py
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python -m phase13.prep --workers 3 > evidence/prep.json
+          python -m phase12.continuous > evidence/continuous.json
+          python -m phase11.filter_drift --workers 3 > evidence/filter_drift.json
+          diff runs/20261225-phase-xi/filter_drift.json evidence/filter_drift.json
+          python -m phase11.filter_check > evidence/filter_check.json
+          python -m phase11.filter_limits > evidence/filter_limits.json
+          diff runs/20261225-phase-xi/filter_limits.json evidence/filter_limits.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ramp
+          path: evidence/
+          retention-days: 30
+  notebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir notebook
+          python -m pip install qiskit==2.3.0 qiskit-aer==0.17.2 numpy==2.0.2 scipy==1.16.3
+          python -m pip freeze > notebook/packages.txt
+          python -m phase13.aer > notebook/reconstruction.json
+          python -m phase13.null > notebook/notebook_null.json
+          cat notebook/notebook_null.json
+          python -m phase13.check_replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook
+          path: notebook/
+          retention-days: 30

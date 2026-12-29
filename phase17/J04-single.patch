@@ -1,0 +1,13 @@
+--- a/layerwise_zne.py
++++ b/layerwise_zne.py
+@@ -100,8 +100,8 @@
+         # --- Layer-wise ZNE: non-uniform per-layer folding ---
+         # Keep the *average* scale factor roughly equal to s.
+         # If s=1, we must do [1, 1] no matter what.
+-        if s == 1:
+-            per_layer_factors = [1] * n_layers
++        if s == 1 or n_layers == 1:
++            per_layer_factors = [s] * n_layers
+         else:
+             # Shift 2 units of depth from late to early layers
+             shift = 2

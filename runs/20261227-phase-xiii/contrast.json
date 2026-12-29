@@ -1,0 +1,47 @@
+{
+  "seed": 271213,
+  "shots": 8192,
+  "repetitions": 1000,
+  "threshold": 0.75,
+  "union_bound": 0.03562082474464605,
+  "original_family_flags": 3,
+  "original_b_flags": 2,
+  "controls": [
+    {
+      "n": 1,
+      "label": "time_only_Z",
+      "expected": 2.831068712794149e-15,
+      "flags": 1
+    },
+    {
+      "n": 1,
+      "label": "basis_only",
+      "expected": 0.0,
+      "flags": 0
+    },
+    {
+      "n": 1,
+      "label": "time_and_basis",
+      "expected": 20.379324282203815,
+      "flags": 1000
+    },
+    {
+      "n": 2,
+      "label": "time_only_Z",
+      "expected": -1.3766765505351941e-14,
+      "flags": 2
+    },
+    {
+      "n": 2,
+      "label": "basis_only",
+      "expected": 6.661338147750939e-16,
+      "flags": 0
+    },
+    {
+      "n": 2,
+      "label": "time_and_basis",
+      "expected": 19.772020418594145,
+      "flags": 1000
+    }
+  ]
+}

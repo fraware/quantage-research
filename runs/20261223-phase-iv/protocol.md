@@ -1,0 +1,7 @@
+# P4-01 · 23 décembre 2026
+
+Base 71c28aed5ec76e89b7d0097d47535a563b69421a. Priorité many_body. La stratégie précédente consommait 1 312 consultations de référence et ne validait aucune des quatre implémentations correctes. Peut-on certifier l'accord à moindre coût sous une promesse explicite ?
+
+Développement exclusivement. Formaliser la borne de masse et une vérification de certificats. Étudier l'identification simultanée sous bruit et précision finie. Geler une politique adaptative avant génération d'une série interne. Comparer à une stratégie non adaptative de séparation et à une énumération. Budget par essai de 16 appels au total, chaque observation de référence ou du candidat coûtant une unité. Mesurer séparément le coût interne de calcul. Préserver les échecs, les cas corrects, les ambiguïtés et les sorties indécises. Sous la promesse explicite de monômes positifs de taille un ou deux, une égalité est certifiée si toutes les hypothèses compatibles concordent. Vérifier tout témoin par exécution des deux côtés. Hors promesse, exiger un témoin ou une couverture exhaustive pour une conclusion inconditionnelle.
+
+Comparer aussi sur les douze cas déjà exposés, sans leur attribuer le statut de test inédit. Aucun gain humain déduit de ces expériences. Les dossiers externes et la compétition entre experts exigent un dépositaire indépendant. Aucune dépense, QPU, donnée réservée ni communication externe.

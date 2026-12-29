@@ -1,0 +1,271 @@
+[
+  {
+    "id": "A01",
+    "parse": true,
+    "checks": [],
+    "questions": []
+  },
+  {
+    "id": "A02",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 21,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 21,
+        "gate": "cx",
+        "channel": 1,
+        "arity": 2
+      },
+      {
+        "kind": "sweep",
+        "line": 28,
+        "axis": "_",
+        "read": false,
+        "fits": []
+      }
+    ],
+    "questions": [
+      {
+        "kind": "registration",
+        "line": 21,
+        "gate": "cx",
+        "channel": 1,
+        "arity": 2
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 40,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 40,
+        "gate": "x",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 40,
+        "gate": "z",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 41,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "A04",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 64,
+        "gate": "swap",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "registration",
+        "line": 65,
+        "gate": "swap",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "registration",
+        "line": 66,
+        "gate": "swap",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "registration",
+        "line": 67,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "sweep",
+        "line": 71,
+        "axis": "sd",
+        "read": true,
+        "fits": []
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "A05",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 82,
+        "gate": "u",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 83,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "registration",
+        "line": 83,
+        "gate": "cz",
+        "channel": 2,
+        "arity": 2
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "A06",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 50,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "A07",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 6,
+        "gate": "rz",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 6,
+        "gate": "sx",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 6,
+        "gate": "x",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 10,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      }
+    ],
+    "questions": []
+  },
+  {
+    "id": "A08",
+    "parse": true,
+    "checks": [
+      {
+        "kind": "registration",
+        "line": 19,
+        "gate": "h",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 19,
+        "gate": "id",
+        "channel": 1,
+        "arity": 1
+      },
+      {
+        "kind": "registration",
+        "line": 20,
+        "gate": "cx",
+        "channel": 2,
+        "arity": 2
+      },
+      {
+        "kind": "sweep",
+        "line": 47,
+        "axis": "t",
+        "read": false,
+        "fits": [
+          91,
+          92,
+          93
+        ]
+      },
+      {
+        "kind": "sweep",
+        "line": 69,
+        "axis": "t",
+        "read": false,
+        "fits": [
+          91,
+          92,
+          93
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "kind": "sweep",
+        "line": 47,
+        "axis": "t",
+        "read": false,
+        "fits": [
+          91,
+          92,
+          93
+        ]
+      },
+      {
+        "kind": "sweep",
+        "line": 69,
+        "axis": "t",
+        "read": false,
+        "fits": [
+          91,
+          92,
+          93
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,366 @@
+[
+  {
+    "width": 2,
+    "settings": 4,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "9/16",
+        "fixed_error": "1/2",
+        "fixed": [
+          "XZ"
+        ],
+        "adaptive_error": "1/2",
+        "first": "XZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "27/64",
+        "fixed_error": "3/8",
+        "fixed": [
+          "ZZ",
+          "XX"
+        ],
+        "adaptive_error": "5/16",
+        "first": "XZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "87/256",
+        "fixed_error": "1/4",
+        "fixed": [
+          "XZ",
+          "XZ",
+          "XX"
+        ],
+        "adaptive_error": "3/16",
+        "first": "XZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "303/1024",
+        "fixed_error": "21/128",
+        "fixed": [
+          "ZZ",
+          "ZZ",
+          "XX",
+          "XX"
+        ],
+        "adaptive_error": "7/64",
+        "first": "XZ"
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "settings": 7,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "1/2",
+        "fixed_error": "7/16",
+        "fixed": [
+          "XZZ"
+        ],
+        "adaptive_error": "7/16",
+        "first": "XZZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "3/8",
+        "fixed_error": "9/32",
+        "fixed": [
+          "XZZ",
+          "XXX"
+        ],
+        "adaptive_error": "15/64",
+        "first": "XZZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "5/16",
+        "fixed_error": "23/128",
+        "fixed": [
+          "XZZ",
+          "XZZ",
+          "XXX"
+        ],
+        "adaptive_error": "31/256",
+        "first": "XZZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "9/32",
+        "fixed_error": "27/256",
+        "fixed": [
+          "XZZ",
+          "XZZ",
+          "XXX",
+          "XXX"
+        ],
+        "adaptive_error": "63/1024",
+        "first": "XZZ"
+      }
+    ]
+  },
+  {
+    "width": 4,
+    "settings": 11,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "1/2",
+        "fixed_error": "7/16",
+        "fixed": [
+          "XZZZ"
+        ],
+        "adaptive_error": "7/16",
+        "first": "XZZZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "3/8",
+        "fixed_error": "9/32",
+        "fixed": [
+          "XZZZ",
+          "XXXX"
+        ],
+        "adaptive_error": "15/64",
+        "first": "XZZZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "5/16",
+        "fixed_error": "23/128",
+        "fixed": [
+          "XZZZ",
+          "XZZZ",
+          "XXXX"
+        ],
+        "adaptive_error": "31/256",
+        "first": "XZZZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "9/32",
+        "fixed_error": "27/256",
+        "fixed": [
+          "XZZZ",
+          "XZZZ",
+          "XXXX",
+          "XXXX"
+        ],
+        "adaptive_error": "63/1024",
+        "first": "XZZZ"
+      }
+    ]
+  },
+  {
+    "width": 5,
+    "settings": 15,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "1/2",
+        "fixed_error": "7/16",
+        "fixed": [
+          "XZZZZ"
+        ],
+        "adaptive_error": "7/16",
+        "first": "XZZZZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "3/8",
+        "fixed_error": "9/32",
+        "fixed": [
+          "XZZZZ",
+          "XXXXX"
+        ],
+        "adaptive_error": "15/64",
+        "first": "XZZZZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "5/16",
+        "fixed_error": "23/128",
+        "fixed": [
+          "XZZZZ",
+          "XZZZZ",
+          "XXXXX"
+        ],
+        "adaptive_error": "31/256",
+        "first": "XZZZZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "9/32",
+        "fixed_error": "27/256",
+        "fixed": [
+          "XZZZZ",
+          "XZZZZ",
+          "XXXXX",
+          "XXXXX"
+        ],
+        "adaptive_error": "63/1024",
+        "first": "XZZZZ"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "settings": 19,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "1/2",
+        "fixed_error": "7/16",
+        "fixed": [
+          "XZZZZZ"
+        ],
+        "adaptive_error": "7/16",
+        "first": "XZZZZZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "3/8",
+        "fixed_error": "9/32",
+        "fixed": [
+          "XZZZZZ",
+          "XXXXXX"
+        ],
+        "adaptive_error": "15/64",
+        "first": "XZZZZZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "5/16",
+        "fixed_error": "23/128",
+        "fixed": [
+          "XZZZZZ",
+          "XZZZZZ",
+          "XXXXXX"
+        ],
+        "adaptive_error": "31/256",
+        "first": "XZZZZZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "9/32",
+        "fixed_error": "27/256",
+        "fixed": [
+          "XZZZZZ",
+          "XZZZZZ",
+          "XXXXXX",
+          "XXXXXX"
+        ],
+        "adaptive_error": "63/1024",
+        "first": "XZZZZZ"
+      }
+    ]
+  },
+  {
+    "width": 7,
+    "settings": 23,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "1/2",
+        "fixed_error": "7/16",
+        "fixed": [
+          "XZZZZZZ"
+        ],
+        "adaptive_error": "7/16",
+        "first": "XZZZZZZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "3/8",
+        "fixed_error": "9/32",
+        "fixed": [
+          "XZZZZZZ",
+          "XXXXXXX"
+        ],
+        "adaptive_error": "15/64",
+        "first": "XZZZZZZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "5/16",
+        "fixed_error": "23/128",
+        "fixed": [
+          "XZZZZZZ",
+          "XZZZZZZ",
+          "XXXXXXX"
+        ],
+        "adaptive_error": "31/256",
+        "first": "XZZZZZZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "9/32",
+        "fixed_error": "27/256",
+        "fixed": [
+          "XZZZZZZ",
+          "XZZZZZZ",
+          "XXXXXXX",
+          "XXXXXXX"
+        ],
+        "adaptive_error": "63/1024",
+        "first": "XZZZZZZ"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "settings": 27,
+    "results": [
+      {
+        "shots": 1,
+        "z_error": "1/2",
+        "fixed_error": "7/16",
+        "fixed": [
+          "XZZZZZZZ"
+        ],
+        "adaptive_error": "7/16",
+        "first": "XZZZZZZZ"
+      },
+      {
+        "shots": 2,
+        "z_error": "3/8",
+        "fixed_error": "9/32",
+        "fixed": [
+          "XZZZZZZZ",
+          "XXXXXXXX"
+        ],
+        "adaptive_error": "15/64",
+        "first": "XZZZZZZZ"
+      },
+      {
+        "shots": 3,
+        "z_error": "5/16",
+        "fixed_error": "23/128",
+        "fixed": [
+          "XZZZZZZZ",
+          "XZZZZZZZ",
+          "XXXXXXXX"
+        ],
+        "adaptive_error": "31/256",
+        "first": "XZZZZZZZ"
+      },
+      {
+        "shots": 4,
+        "z_error": "9/32",
+        "fixed_error": "27/256",
+        "fixed": [
+          "XZZZZZZZ",
+          "XZZZZZZZ",
+          "XXXXXXXX",
+          "XXXXXXXX"
+        ],
+        "adaptive_error": "63/1024",
+        "first": "XZZZZZZZ"
+      }
+    ]
+  }
+]

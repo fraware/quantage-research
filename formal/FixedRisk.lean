@@ -116,4 +116,135 @@ theorem pureZ (ss : List N) (K p l d : Nat) (hs : ∀ s ∈ ss, s = N.zzz) :
     rw [hs.1]
     simp [run,push,ih _ _ _ hs.2,Nat.pow_succ,cross] <;> grind
 
+theorem baseline (f : N → Nat) (c : Nat) (ss : List N) (hf : ∀ s, c ≤ f s) :
+    c^ss.length ≤ prod f ss := by
+  induction ss with
+  | nil => simp [prod]
+  | cons s ss ih =>
+    simp only [prod,List.length_cons,Nat.pow_succ]
+    rw [Nat.mul_comm]
+    exact Nat.mul_le_mul (hf s) ih
+
+theorem restrictProd (f : N → Nat) (c : Nat) (ss : List N)
+    (hf : ∀ s, c ≤ f s) (h : prod f ss < 2*c^ss.length) :
+    ∀ s ∈ ss, f s < 2*c := by
+  induction ss with
+  | nil => simp
+  | cons s ss ih =>
+    simp only [prod,List.length_cons,Nat.pow_succ] at h
+    have low := baseline f c ss hf
+    have low' := hf s
+    simp only [List.forall_mem_cons]
+    constructor
+    · by_contra ht
+      have hh := Nat.mul_le_mul (show 2*c ≤ f s by omega) low
+      grind
+    · apply ih
+      by_contra ht
+      have hh := Nat.mul_le_mul low' (show 2*c^ss.length ≤ prod f ss by omega)
+      grind
+
+theorem xvalue (K M : Nat) (kp : 1 ≤ K) (mp : 1 ≤ M) :
+    cross K (M*M) M 1 = K*K + (K-1)*min M K := by
+  have hm := Nat.mul_le_mul mp mp
+  have hk : K ≤ K*(M*M) := by simpa using Nat.mul_le_mul_left K hm
+  have h : K ≤ max (K*(M*M)) M := by omega
+  unfold cross
+  rw [Nat.mul_one, Nat.min_eq_right h, Nat.min_eq_right (show 1 ≤ max (K*(M*M)) M by omega),
+      Nat.min_eq_right mp]
+  have e : K-1+1 = K := Nat.sub_add_cancel kp
+  have g := congrArg (fun t => t*t) e
+  grind
+
+theorem zvalue (K M : Nat) (kp : 1 ≤ K) (mp : 1 ≤ M) :
+    K*K + (K-1)*min M K ≤ cross K M 1 M := by
+  have h : M ≤ K*M := by simpa using Nat.mul_le_mul_right M kp
+  have t := Nat.mul_le_mul_left (K-1) (Nat.min_le_left M K)
+  have hk : K ≤ K*M := by simpa using Nat.mul_le_mul_left K mp
+  unfold cross
+  rw [Nat.max_eq_left (show 1 ≤ K*M by omega), Nat.min_self,
+      Nat.min_eq_right h, Nat.min_eq_left (show 1 ≤ K*M by omega), Nat.min_eq_left mp]
+  have e : K-1+1 = K := Nat.sub_add_cancel kp
+  have g := congrArg (fun t => t*t) e
+  grind
+
+def risk (ss : List N) (K : Nat) :=
+  run ss (cd K) 1 1 1 + run ss (pl K) 1 1 1 + run ss (cross K) 1 1 1
+
+theorem riskLower (ss : List N) (K : Nat) (kp : 1 ≤ K) :
+    numerator K (2^ss.length) ≤ risk ss K := by
+  let M := 2^ss.length
+  have mp : 1 ≤ M := Nat.one_le_pow _ _ (by decide)
+  have ha : M ≤ prod A ss := baseline A 2 ss (by intro s; cases s <;> decide)
+  have hb : M ≤ prod B ss := baseline B 2 ss (by intro s; cases s <;> decide)
+  have hu : 1 ≤ prod U ss := by simpa using baseline U 1 ss (by intro s; cases s <;> decide)
+  have hv : 1 ≤ prod V ss := by simpa using baseline V 1 ss (by intro s; cases s <;> decide)
+  have hc := boundCross ss K 1 1 1 kp
+  rw [evalLD, Nat.mul_one, Nat.mul_one] at hc
+  have hm : M ≤ prod A ss*K := by simpa using Nat.mul_le_mul ha kp
+  have hpl := Nat.mul_le_mul_right K
+      (show M ≤ min (prod A ss*K) (prod B ss) by omega)
+  have hld := Nat.mul_le_mul_left (K*K) (show 1 ≤ min (prod U ss) (prod V ss) by omega)
+  have bonus := Nat.mul_le_mul (Nat.sub_le K 1) (Nat.min_le_left M K)
+  have bonus' := Nat.mul_le_mul (Nat.sub_le K 1) (Nat.min_le_right M K)
+  unfold numerator risk
+  rw [evalCD,evalPL]
+  simp only [Nat.mul_one] at *
+  change K*M*M + K*M + K*K + (K-1)*min M K ≤ K*M*M +
+    min (prod A ss*K) (prod B ss)*K + run ss (cross K) 1 1 1
+  by_cases hk : K = 1
+  · subst K; simp at *; omega
+  by_cases h : 2*M ≤ prod B ss
+  · have hh := Nat.mul_le_mul ha (show 2 ≤ K by omega)
+    rw [Nat.mul_comm M 2] at hh
+    have := Nat.mul_le_mul_right K (show 2*M ≤ min (prod A ss*K) (prod B ss) by omega)
+    grind
+  have noRev := restrictProd B 2 ss (by intro s; cases s <;> decide) (by omega)
+  by_cases hz : prod U ss < 2
+  · have only := restrictProd U 1 ss (by intro s; cases s <;> decide) (by simpa using hz)
+    have allz : ∀ s ∈ ss, s = N.zzz := by
+      intro s hs
+      have z := only s hs
+      cases s <;> first | rfl | contradiction | exact absurd z (by decide)
+    rw [pureZ _ _ _ _ _ allz,Nat.one_mul,Nat.one_mul]
+    have := zvalue K M kp mp
+    grind
+  by_cases hx : prod V ss < 2
+  · have only := restrictProd V 1 ss (by intro s; cases s <;> decide) (by simpa using hx)
+    have allx : ∀ s ∈ ss, s = N.xzz := by
+      intro s hs
+      have x := only s hs
+      have b := noRev s hs
+      cases s <;> simp [V,B] at x b ⊢
+    rw [pureX _ _ _ _ _ allx,Nat.one_mul,Nat.one_mul,xvalue _ _ kp mp]
+    grind
+  have := Nat.mul_le_mul_left (K*K) (show 2 ≤ min (prod U ss) (prod V ss) by omega)
+  grind
+
+theorem allX (m : Nat) (K : Nat) (kp : 1 ≤ K) :
+    risk (List.replicate m N.xzz) K = numerator K (2^m) := by
+  let ss := List.replicate m N.xzz
+  have hh : ∀ s ∈ ss, s = N.xzz := by simp [ss]
+  have hb : prod B (List.replicate m N.xzz) = 2^m := by
+    induction m with
+    | zero => rfl
+    | succ m ih => rw [List.replicate_succ, prod, ih, Nat.pow_succ, Nat.mul_comm]; rfl
+  have ha := baseline A 2 ss (by intro s; cases s <;> decide)
+  rw [show ss.length = m by simp [ss]] at ha
+  have hp : 2^m ≤ prod A ss*K := by simpa using Nat.mul_le_mul ha kp
+  unfold risk numerator
+  rw [evalCD,evalPL,pureX _ _ _ _ _ hh,hb,List.length_replicate]
+  simp only [Nat.mul_one,Nat.one_mul]
+  rw [Nat.min_eq_right hp,xvalue K _ kp (Nat.one_le_pow _ _ (by decide))]
+  grind
+
+theorem fixedOptimal (h k : Nat) (ss : List N) (len : k + ss.length = h) :
+    risk (List.replicate (h-target h) N.xzz) (2^target h) ≤ risk ss (2^k) := by
+  rw [allX _ _ (Nat.one_le_pow _ _ (by decide))]
+  have hh := bestCount h k (by omega)
+  unfold score at hh
+  rw [show h-k = ss.length by omega] at hh
+  exact Nat.le_trans hh (riskLower _ _ (Nat.one_le_pow _ _ (by decide)))
+
+#print axioms fixedOptimal
 end QuantAge.FixedCount

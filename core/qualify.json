@@ -1,0 +1,382 @@
+{
+  "totals": {
+    "abstain": 48,
+    "compatible": 8,
+    "conditional conflict": 2,
+    "contradiction": 1
+  },
+  "baseline": {
+    "abstain": 59
+  },
+  "results": {
+    "G01": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G02": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G03": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G04": [
+      "compatible",
+      "selected predicates only",
+      8
+    ],
+    "G06": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G07": [
+      "abstain",
+      "scope or stage needs review",
+      14
+    ],
+    "G08": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G09": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G10": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G11": [
+      "abstain",
+      "unbound statement",
+      8
+    ],
+    "G13": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G14": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G16": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G17": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G18": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G19": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G21": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G22": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G23": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G25": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G26": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G27": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G28": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "G29": [
+      "conditional conflict",
+      "local preparation interpretation",
+      0
+    ],
+    "G30": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H01": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H02": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H04": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H05": [
+      "contradiction",
+      "ideal nonproduct claim",
+      7
+    ],
+    "H06": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H07": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H08": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H09": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H10": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H11": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H12": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H15": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H16": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H17": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H18": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H19": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "H20": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "I01": [
+      "abstain",
+      "SyntaxError",
+      0
+    ],
+    "I02": [
+      "conditional conflict",
+      "literal copy count",
+      7
+    ],
+    "I03": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "I04": [
+      "compatible",
+      "selected predicates only",
+      7
+    ],
+    "I05": [
+      "compatible",
+      "selected predicates only",
+      1
+    ],
+    "I08": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "I09": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "I10": [
+      "compatible",
+      "selected predicates only",
+      2
+    ],
+    "I11": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "I13": [
+      "compatible",
+      "selected predicates only",
+      1
+    ],
+    "I14": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "J02": [
+      "compatible",
+      "ideal exposure and action on supported paths",
+      0
+    ],
+    "J03": [
+      "compatible",
+      "ideal exposure and action on supported paths",
+      0
+    ],
+    "J04": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "J05": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "J06": [
+      "abstain",
+      "no supported claim",
+      0
+    ],
+    "J07": [
+      "compatible",
+      "ideal exposure and action on supported paths",
+      0
+    ]
+  },
+  "repairs": {
+    "H05": {
+      "line": 54,
+      "before": "        qc.cx(i, i + 1)\r\n",
+      "after": "        qc.cz(i, i + 1)\r\n",
+      "sha256": "97c533e0ce8036adad254e335bb5fa55b6cb3f93e6d137676a4db05753542804",
+      "comparisons": [
+        {
+          "width": 2,
+          "state": "all cuts entangled",
+          "law": {
+            "00": "1/2",
+            "11": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        },
+        {
+          "width": 3,
+          "state": "all cuts entangled",
+          "law": {
+            "000": "1/2",
+            "111": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        },
+        {
+          "width": 4,
+          "state": "all cuts entangled",
+          "law": {
+            "0000": "1/2",
+            "1111": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        },
+        {
+          "width": 5,
+          "state": "all cuts entangled",
+          "law": {
+            "00000": "1/2",
+            "11111": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        },
+        {
+          "width": 6,
+          "state": "all cuts entangled",
+          "law": {
+            "000000": "1/2",
+            "111111": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        },
+        {
+          "width": 7,
+          "state": "all cuts entangled",
+          "law": {
+            "0000000": "1/2",
+            "1111111": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        },
+        {
+          "width": 8,
+          "state": "all cuts entangled",
+          "law": {
+            "00000000": "1/2",
+            "11111111": "1/2"
+          },
+          "probe_probability_after": "1/4"
+        }
+      ],
+      "scope": "ideal measured prefixes only, changed output law"
+    }
+  }
+}

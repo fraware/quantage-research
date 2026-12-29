@@ -150,9 +150,20 @@ theorem endpoints (bs : List Int) (p x a : Int) (hb : valid bs)
   have h : lower p x (total bs) ≤ upper p x a (total bs) := by
     unfold lower upper
     split <;> split <;> omega
-  exact ⟨⟨_, sufficient bs p x a _ hb ⟨le_rfl, h⟩⟩,
-         ⟨_, sufficient bs p x a _ hb ⟨h, le_rfl⟩⟩⟩
+  exact ⟨⟨_, sufficient bs p x a (lower p x (total bs)) hb ⟨by omega, h⟩⟩,
+         ⟨_, sufficient bs p x a (upper p x a (total bs)) hb ⟨h, by omega⟩⟩⟩
 
+-- Given compatibility, distinguish a singleton interval from irreducible ambiguity.
+theorem singleton (bs : List Int) (p x a : Int) (hb : valid bs)
+    (ha : 0 ≤ a) (hx : mag x ≤ a + total bs) :
+    lower p x (total bs) = upper p x a (total bs) ↔
+      a = 0 ∨ total bs = 0 ∨ mag x = a + total bs := by
+  have ht := nonneg bs hb
+  have hm : 0 ≤ mag x := by unfold mag; split <;> omega
+  unfold lower upper
+  split <;> split <;> omega
+
+#print axioms singleton
 #print axioms construct
 #print axioms compatible
 #print axioms sharp

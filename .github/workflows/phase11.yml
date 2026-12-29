@@ -1,7 +1,7 @@
 name: Phase XI verification
 on:
   pull_request:
-    paths: ["core/**", "runs/20261229-phase-xviii/**", "phase17/**", "runs/20261228-phase-xvii/**", "phase16/**", "runs/20261228-phase-xvi/**", "phase15/**", "runs/20261228-phase-xv/**", "phase14/**", "runs/20261228-phase-xiv/**", "phase13/**", "runs/20261227-phase-xiii/**", "phase12/**", "runs/20261227-phase-xii/**", "formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
+    paths: ["xix/**", "runs/20261229-phase-xix/**", "core/**", "runs/20261229-phase-xviii/**", "phase17/**", "runs/20261228-phase-xvii/**", "phase16/**", "runs/20261228-phase-xvi/**", "phase15/**", "runs/20261228-phase-xv/**", "phase14/**", "runs/20261228-phase-xiv/**", "phase13/**", "runs/20261227-phase-xiii/**", "phase12/**", "runs/20261227-phase-xii/**", "formal/**", "phase11/**", "phase10/**", "runs/20261225-phase-xi/**", ".github/workflows/phase11.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,7 @@ jobs:
       - run: |
           mkdir evidence
           python scripts/check.py
+          python -m xix.generate | diff formal/AllCopies.lean -
           python -m pip install pulser==1.9.0 qutip==5.3.1
           python -m pip freeze > evidence/packages.txt
           sha256sum -c runs/20261225-phase-xi/{blind.freeze,fresh.freeze,seal.sha256,fresh.sha256,gates.freeze,gates.sha256}
@@ -147,7 +148,7 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="$RUNNER_TEMP"
           python -m phase10.recheck runs/20261225-phase-x/b*.gz runs/20261225-phase-xi/b*.gz
-          for file in Decision Histogram Profiles Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
+          for file in AllCopies Decision Histogram Profiles Sharp Weight Fanout Corner OneSided Calibration JointReadout PhaseBlind Intervention RandomReadout Protected Growing Five Residual Counting Geometry Rows Hook SixSite SevenLower; do
             lean -o "$RUNNER_TEMP/$file.olean" "formal/$file.lean" | tee "$RUNNER_TEMP/$file.txt"
             if grep -F 'sorryAx' "$RUNNER_TEMP/$file.txt"; then exit 1; fi
           done
@@ -200,6 +201,7 @@ jobs:
       - run: |
           mkdir evidence
           python scripts/check.py
+          python -m xix.generate | diff formal/AllCopies.lean -
           python -m pip install numpy==2.3.5 scipy==1.17.0
           python -m phase13.prep --workers 3 > evidence/prep.json
           python -m phase12.continuous > evidence/continuous.json

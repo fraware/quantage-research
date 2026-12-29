@@ -3,11 +3,12 @@
 Run from the repository root with Python 3.12. The LP proposal uses SciPy. Environment versions are captured by the native CI job. Only the source shuffle uses randomness, seeded with 1919. Archived observer expressions and comments are data. Code from reviewed implementations is never imported. No paid calls, credentials or hardware are needed.
 
     sha256sum -c runs/20261229-phase-xix/freeze.sha256
-    for m in review audit pairs robust; do
+    for m in review audit pairs robust physical; do
       python -m xix.$m | diff xix/$m.json - || exit 1
     done
     python -m xix.parity | diff xix/parity.txt -
     python -m xix.verify
+    python -m xix.compression
     python -m xix.limit > /tmp/limit-replay.json
     python -m xix.generate | diff formal/AllCopies.lean -
     python -m phase15.custody selftest

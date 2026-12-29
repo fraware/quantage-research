@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "radius": "1/20",
+  "transfer": "1/50",
+  "attempts_per_block": 1400,
+  "tests": {
+    "cat": "positive GHZ",
+    "dephased": "mixture",
+    "overlap": "unresolved",
+    "alien": "outside model",
+    "short": "insufficient"
+  }
+}

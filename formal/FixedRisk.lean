@@ -136,11 +136,11 @@ theorem restrictProd (f : N → Nat) (c : Nat) (ss : List N)
     have low' := hf s
     simp only [List.forall_mem_cons]
     constructor
-    · by_contra ht
+    · apply Nat.lt_of_not_ge; intro ht
       have hh := Nat.mul_le_mul (show 2*c ≤ f s by omega) low
       grind
     · apply ih
-      by_contra ht
+      apply Nat.lt_of_not_ge; intro ht
       have hh := Nat.mul_le_mul low' (show 2*c^ss.length ≤ prod f ss by omega)
       grind
 
@@ -206,7 +206,7 @@ theorem riskLower (ss : List N) (K : Nat) (kp : 1 ≤ K) :
       intro s hs
       have z := only s hs
       cases s <;> first | rfl | contradiction | exact absurd z (by decide)
-    rw [pureZ _ _ _ _ _ allz,Nat.one_mul,Nat.one_mul]
+    rw [pureZ _ _ _ _ _ allz,Nat.one_mul]
     have := zvalue K M kp mp
     grind
   by_cases hx : prod V ss < 2
@@ -216,7 +216,7 @@ theorem riskLower (ss : List N) (K : Nat) (kp : 1 ≤ K) :
       have x := only s hs
       have b := noRev s hs
       cases s <;> simp [V,B] at x b ⊢
-    rw [pureX _ _ _ _ _ allx,Nat.one_mul,Nat.one_mul,xvalue _ _ kp mp]
+    rw [pureX _ _ _ _ _ allx,Nat.one_mul,xvalue _ _ kp mp]
     grind
   have := Nat.mul_le_mul_left (K*K) (show 2 ≤ min (prod U ss) (prod V ss) by omega)
   grind
@@ -224,11 +224,11 @@ theorem riskLower (ss : List N) (K : Nat) (kp : 1 ≤ K) :
 theorem allX (m : Nat) (K : Nat) (kp : 1 ≤ K) :
     risk (List.replicate m N.xzz) K = numerator K (2^m) := by
   let ss := List.replicate m N.xzz
-  have hh : ∀ s ∈ ss, s = N.xzz := by simp [ss]
   have hb : prod B (List.replicate m N.xzz) = 2^m := by
     induction m with
     | zero => rfl
     | succ m ih => rw [List.replicate_succ, prod, ih, Nat.pow_succ, Nat.mul_comm]; rfl
+  have hh : ∀ s ∈ ss, s = N.xzz := by simp [ss]
   have ha := baseline A 2 ss (by intro s; cases s <;> decide)
   rw [show ss.length = m by simp [ss]] at ha
   have hp : 2^m ≤ prod A ss*K := by simpa using Nat.mul_le_mul ha kp

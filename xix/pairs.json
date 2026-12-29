@@ -1,0 +1,156 @@
+[
+  {
+    "case": "G04",
+    "scope": "create_bell_state",
+    "paths": [
+      {
+        "width": 2,
+        "stage": 27,
+        "pairs": 1,
+        "best": "1",
+        "state": "all cuts entangled"
+      }
+    ],
+    "mixed_domain": false
+  },
+  {
+    "case": "G04",
+    "scope": "create_ghz_state",
+    "paths": [
+      {
+        "width": 2,
+        "stage": 52,
+        "pairs": 1,
+        "best": "1",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 3,
+        "stage": 52,
+        "pairs": 3,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 4,
+        "stage": 52,
+        "pairs": 6,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 5,
+        "stage": 52,
+        "pairs": 10,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 6,
+        "stage": 52,
+        "pairs": 15,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 7,
+        "stage": 52,
+        "pairs": 21,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 8,
+        "stage": 52,
+        "pairs": 28,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      }
+    ],
+    "mixed_domain": true
+  },
+  {
+    "case": "G07",
+    "scope": "create_bell_state",
+    "paths": [
+      {
+        "width": 2,
+        "stage": 18,
+        "pairs": 1,
+        "best": "1",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 3,
+        "stage": 18,
+        "pairs": 3,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 4,
+        "stage": 18,
+        "pairs": 6,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 5,
+        "stage": 18,
+        "pairs": 10,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 6,
+        "stage": 18,
+        "pairs": 15,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 7,
+        "stage": 18,
+        "pairs": 21,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      },
+      {
+        "width": 8,
+        "stage": 18,
+        "pairs": 28,
+        "best": "1/2",
+        "state": "all cuts entangled"
+      }
+    ],
+    "mixed_domain": true
+  },
+  {
+    "case": "G11",
+    "scope": "bell",
+    "paths": [
+      {
+        "width": 2,
+        "stage": 23,
+        "pairs": 1,
+        "best": "1",
+        "state": "all cuts entangled"
+      }
+    ],
+    "mixed_domain": false
+  },
+  {
+    "case": "I13",
+    "scope": "build_bell_circuit",
+    "paths": [
+      {
+        "width": 2,
+        "stage": 16,
+        "pairs": 1,
+        "best": "1",
+        "state": "all cuts entangled"
+      }
+    ],
+    "mixed_domain": false
+  }
+]

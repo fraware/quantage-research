@@ -66,7 +66,6 @@ theorem fibers (a b z i j k : Bool) (xs ds : List Bool)
     wide a b z i j (compress z k xs) xs (if z then ds else []) = law a b z i j k := by
   cases z
   · simp [wide,compress,law,zfactor,compatibleBit]
-    cases a <;> cases b <;> cases i <;> cases j <;> cases k <;> cases parityBits xs <;> rfl
   · simp [wide,compress,ok,law]
 
 theorem impossible (a b i j k : Bool) (xs ds : List Bool)

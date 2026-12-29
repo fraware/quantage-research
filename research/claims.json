@@ -1629,5 +1629,100 @@
     ],
     "verification_report": "runs/20261229-phase-xviii/summary.md",
     "limitations": "Même modèle que P18-EXACT. Preuve hors Lean, vérification exhaustive jusqu’à huit tirs."
+  },
+  {
+    "id": "P19-QUAL",
+    "status": "refuted",
+    "statement": "Le système gelé franchit le seuil interne de qualification.",
+    "evidence": [
+      "xix/REVIEW.md",
+      "xix/review.json",
+      "xix/labelsA.json",
+      "xix/labelsB.json"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Cas connus seulement. Lecteurs modèles, pas experts externes. Deux alertes conditionnelles."
+  },
+  {
+    "id": "P19-TREE",
+    "status": "verified",
+    "statement": "Optimalité adaptative à tout horizon sur la table à huit actions.",
+    "evidence": [
+      "formal/AllCopies.lean",
+      "xix/generate.py"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Quatre hypothèses idéales équiprobables. Probabilités physiques admises."
+  },
+  {
+    "id": "P19-COUNT",
+    "status": "verified",
+    "statement": "La formule du risque fixe est minimisée par floor(2h/3) réglages XXX.",
+    "evidence": [
+      "formal/FixedCount.lean",
+      "xix/compression.py"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Formule normalisée de Phase XVIII. Ne garantit pas une mesure physique."
+  },
+  {
+    "id": "P19-DRIFT",
+    "status": "verified",
+    "statement": "La limite minimax sous dérive conditionnelle convexe est déterminée par les intersections communes des lois.",
+    "evidence": [
+      "xix/GENERAL.md",
+      "xix/PRIOR.md",
+      "xix/limit.json",
+      "xix/verify.py"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Preuve écrite. Ensembles compacts convexes, alphabets finis, décision terminale randomisée privée."
+  },
+  {
+    "id": "P19-GAP",
+    "status": "verified",
+    "statement": "À quatre tirs, une stratégie adaptative bat tout plan fixe au pire cas dans le scénario 4:2:1:1 perturbé au rayon 1/256.",
+    "evidence": [
+      "xix/robust.py",
+      "xix/robust.json"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Trois sites, remplacement et inversion hypothétiques. Optimalité minimax finie non revendiquée."
+  },
+  {
+    "id": "P19-PARITY",
+    "status": "verified",
+    "statement": "La séparation minimale en variation totale vaut max(0,1−Σ(fᵢ+gᵢ))/2 pour les deux lois de parité.",
+    "evidence": [
+      "xix/HARDWARE.md",
+      "xix/parity.py"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Marginales conditionnelles par entrée, somme par site au plus un. Aucune mesure sur dispositif."
+  },
+  {
+    "id": "P19-TRIAL",
+    "status": "inconclusive",
+    "statement": "Le gain scientifique en conditions externes reste indéterminé.",
+    "evidence": [
+      "xix/REVIEW.md",
+      "xix/physical.json"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Aucun expert recruté, aucune observation externe."
+  },
+  {
+    "id": "P19-FIXED",
+    "status": "verified",
+    "statement": "Dans la récurrence de vraisemblance groupée, le plan fixe XXX et XZZ atteint le minimum sur toutes les listes réduites de même longueur totale.",
+    "evidence": [
+      "formal/FixedBayes.lean",
+      "formal/FixedRisk.lean",
+      "formal/FixedCount.lean",
+      "formal/Reduction.lean",
+      "xix/compression.py"
+    ],
+    "verification_report": "runs/20261229-phase-xix/summary.md",
+    "limitations": "Dérivation physique des lois, regroupement des lignes proportionnelles et permutation des tirs fixes justifiés hors Lean."
   }
 ]

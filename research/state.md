@@ -1,5 +1,7 @@
 # QuantAge — état et étape de la mesure
 
+[Phase XIX](../runs/20261229-phase-xix/summary.md). Qualification interne bloquée. Accord des lecteurs sur 58/59 cas connus, une seule contradiction établie parmi trois alertes communes. Optimalité adaptative à tout horizon dans Lean et discrimination robuste sous dérive conditionnelle. Pilote externe 0/24. Aucun QPU.
+
 [Phase XVIII](../runs/20261229-phase-xviii/summary.md). H05 retrouvé sur les sept tailles testées. Quatorze résultats de portée limitée sur 59 fichiers connus. Exposants optimaux 1 et 2/3 pour la discrimination à quatre hypothèses. Qualification indépendante et calibration physique en attente. C23 réservé.
 
 [Phase XVII](../runs/20261228-phase-xvii/summary.md). Zéro réparation prospective complète. Intervalle GHZ et garanties de déviation dans Lean. Six profils suffisent pour annuler les termes quadratiques avec contraste imposé. Les réponses conjointes historiques ne valident pas le dispositif cible. Pilote externe en attente. C23 réservé.

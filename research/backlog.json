@@ -46,7 +46,7 @@
       "préparation d’états",
       "corrélations et transitions sur petites tailles"
     ],
-    "next_action": "Fermer la chaîne préparation, filtre et lecture. Tester la perte de discrimination sous garde indépendante. Étudier les menus adaptatifs bruités et la suffisance à sept. Préserver C23.",
+    "next_action": "P20-01. Arbitrage indépendant des quantificateurs et domaines sur les sources déjà vues. Exiger une qualification avant ouverture. Établir le transfert physique. C23 réservé.",
     "completed_cycles": [
       "C13",
       "P2-RYD-00",
@@ -72,7 +72,8 @@
     ],
     "blocked_cycles": [
       "P2-RYD-00",
-      "P2-RYD-01"
+      "P2-RYD-01",
+      "P19-01"
     ]
   },
   {

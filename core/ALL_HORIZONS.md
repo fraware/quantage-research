@@ -50,3 +50,33 @@ The row O gives V_h(O) ≥ 4δ−δ². Under the stated policy P is always ident
     Σ[j=1..h] 4^(1−j) (3/4) 2^(j−h) = 3δ(1−δ).
 
 The total is 4δ−δ². Divide by four to normalize the prior. The formula includes h = 0 with decision P. It establishes an exact finite-horizon result for the ideal causal experiment, independent of the separate asymptotic fixed-schedule comparison.
+
+## Exact fixed designs at every horizon
+
+Fix k copies in setting XXX and m = h−k in other settings. Put y = 2^(−k), z = 2^(−m) and u = yz. The **minimum unnormalized fixed error** is
+
+    F(k) = y + u + z² + (1−y) min(u,z²).
+
+Divide by four for the uniform prior. It is attained with m copies of XZZ and k copies of XXX followed by the maximum-likelihood decision. This decision uses all four likelihoods, including on histories where the XZZ outcomes are all zero.
+
+**Proof.** Write P,L,C,D for the four likelihoods of a particular complete outcome string. The unnormalized error sums these three terms over strings:
+
+    min(P,L) + min(C,D) + min(max(P,L),max(C,D)).
+
+The second sum is y because the all-X outcomes under C impose k independent even-parity constraints on the D law. The first sum is at least u. The third is at least the L,D overlap, hence at least z². The missing term is at most min(u,z²), so either doubling the first or the third lower bound suffices.
+
+1. For each reduced setting P and L are uniform on nested supports with size ratio two. On ZXX and ZXZ the smaller support belongs to L, and on the other six it belongs to P. If b shots use the former settings, the first sum is exactly 2^(−max(b,h−b)) by multiplying support sizes and taking the lesser constant density on the intersection. This is at least 2u if both orientations occur. If k = 0 the missing term vanishes. For k > 0, XXX supplies the P-smaller orientation. Thus only b = 0 remains.
+2. Any non-XXX shot outside XZZ and ZZZ in the remaining menu gives one-shot L,D overlap 1/2, doubling the z² product bound. If a > 0 shots use XZZ and b′ > 0 use ZZZ, their only common L,D outcome per shot is 000. The L,D probabilities there are (1/2,1/4) on XZZ and (1/4,1/2) on ZZZ. Their product overlap is z² times min(2^a,2^b′), again enough.
+3. For pure XZZ or pure ZZZ on the m other shots, only the all-zero outcome on these shots contributes to the third sum. On the k XXX shots take the D law as reference. Let E denote all first bits zero, and H all parities even. Under D these events are independent, each of probability y. Relative to D, the four likelihood multipliers for these k shots are (1_E/y,1,1_H/y,1).
+4. With XZZ the other shots contribute masses (1,z,z²,z²) at all zeros. On E the third sum receives y z²(2−y), since P dominates both cat likelihoods. On the complement of E it receives (1−y)² z² + (1−y) min(u,z²). Adding gives exactly the desired third term z² + (1−y) min(u,z²). Both pair bounds are attained.
+5. With ZZZ those masses are (z,z²,z,z). The third contribution is y z(2−y) + (1−y)z². Subtracting z² leaves yz(2−y−z), at least (1−y)u. This completes the fixed-design proof.
+
+**Optimal count.** Use k = floor(2h/3). This count is unique except for h = 3 where k = 1 and k = 2 tie. Here is a direct check. Write w = z². For k ≤ h/2 the objective is y + u + 2w − yw. For k ≥ h/2 it is y + 2u + w − yu. Moving from k to k+1 halves y and quadruples w.
+
+* If both counts are in the lower region the change is −y/2 + 6w − yw, strictly negative since y/w = 2^(2h−3k) ≥ 16.
+* If both are in the upper region the change is −y(1−u)/2 + 3w. For h ≥ 3 this is negative exactly when 2h−3k ≥ 3, since 4 < 6/(1−u) < 8. At h = 2 the upper-region move from 1 to 2 increases the objective.
+* The odd-horizon crossing from (h−1)/2 to (h+1)/2 changes the objective by −y/2 + 2u. It is positive at h = 1, zero at h = 3 and negative thereafter. At h = 0 only k = 0 is admissible.
+
+These comparisons give the stated minimizer. The nearest-integer construction in the exponent argument remains sufficient for that asymptotic result. Exact fixed optimization uses the floor and the full likelihood decision.
+
+The [integer replay](fixed.py) evaluates every one of the 12,870 schedule multisets through eight shots including the empty design. It checks attainment separately at each k and checks minimizers of the formula through h = 100. The proofs above cover arbitrary h and remain outside Lean.

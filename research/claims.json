@@ -1617,5 +1617,17 @@
     ],
     "verification_report": "runs/20261229-phase-xviii/summary.md",
     "limitations": "Quatre hypothèses idéales équiprobables, largeur ≥ 3, bases locales X/Z, adaptation entre tirs. Induction hors Lean."
+  },
+  {
+    "id": "P18-FIXED",
+    "status": "verified",
+    "statement": "Un plan fixe optimal utilise floor(2h/3) réglages XXX et le reste XZZ dans le modèle réduit, avec décision par maximum de vraisemblance.",
+    "evidence": [
+      "core/ALL_HORIZONS.md",
+      "core/fixed.py",
+      "core/fixed.json"
+    ],
+    "verification_report": "runs/20261229-phase-xviii/summary.md",
+    "limitations": "Même modèle que P18-EXACT. Preuve hors Lean, vérification exhaustive jusqu’à huit tirs."
   }
 ]
